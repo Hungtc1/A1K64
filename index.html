@@ -47,6 +47,7 @@
   <style>
     html { font-size: 16.5px; }
     @media (max-width: 640px) { html { font-size: 17px; } }
+    @media (min-width: 1600px) { html { font-size: 17.5px; } }
     html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; overflow-x: clip; }
     #adminStudentTable { border-collapse: separate; border-spacing: 0; }
     #adminStudentTable th, #adminStudentTable td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
@@ -87,7 +88,7 @@
 
   <!-- ==================== HEADER ==================== -->
   <header class="w-full bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 text-white shadow-md sticky top-0 z-30 border-b border-white/15">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+    <div class="w-full max-w-[1920px] mx-auto px-2.5 sm:px-4 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center font-extrabold text-base sm:text-lg tracking-tight shrink-0 shadow-inner">
           A1
@@ -134,7 +135,7 @@
     </div>
 
     <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-      <div class="max-w-5xl mx-auto px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center justify-center gap-1.5 sm:gap-2.5">
+      <div class="w-full max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 py-1.5 sm:py-2 flex items-center justify-center gap-1.5 sm:gap-2.5">
         <button onclick="handleNavTabClick('today')" id="nav-today"
           class="flex-1 sm:flex-initial sm:min-w-[155px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold uppercase whitespace-nowrap border-2 transition">
           HÔM NAY
@@ -156,7 +157,7 @@
 
     <!-- THANH MENU CON GVCN: luôn nổi và sát ngay dưới thanh menu chính khi đăng nhập -->
     <div id="adminStickySubNav" class="hidden bg-slate-50/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800">
-      <div class="max-w-5xl mx-auto px-2.5 sm:px-3 py-1.5 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto">
+      <div class="w-full max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 py-1.5 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto">
         <button onclick="switchAdminSubTab('fees')" id="admin-tab-fees"
           class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 transition">
           1. Khoản thu &amp; Lịch sử thu
@@ -178,7 +179,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-2.5 sm:px-4 pt-2 pb-5 sm:pt-4 sm:pb-6 space-y-3 sm:space-y-5 flex flex-col justify-start">
+  <main class="flex-1 w-full max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-5 sm:pt-3.5 sm:pb-6 space-y-3 sm:space-y-4 flex flex-col justify-start">
 
     <!-- ==================== TAB 1: HÔM NAY ==================== -->
     <section id="view-today" class="space-y-3 sm:space-y-5 fade-in">
@@ -296,11 +297,11 @@
               <h3 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white">THỜI KHÓA BIỂU CHÍNH KHÓA A1K64</h3>
               <p id="tkbEffectiveNote" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold">Áp dụng theo phân công chuyên môn nhà trường</p>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-              <button type="button" onclick="shiftClassTkbWeek(-1)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-extrabold hover:bg-blue-50 transition">&larr; Tuần trước</button>
-              <span id="classTkbWeekRangeLabel" class="px-3 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/70 text-navy-900 dark:text-blue-200 border border-blue-300 dark:border-blue-800 text-xs font-extrabold"></span>
-              <button type="button" onclick="shiftClassTkbWeek(1)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-extrabold hover:bg-blue-50 transition">Tuần sau &rarr;</button>
-              <button type="button" onclick="resetClassTkbWeekToCurrent()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">Tuần này</button>
+            <div class="flex flex-nowrap items-center justify-center gap-1 sm:gap-2 pt-1 overflow-x-auto max-w-full">
+              <button type="button" onclick="shiftClassTkbWeek(-1)" class="shrink-0 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-[10px] sm:text-xs font-extrabold hover:bg-blue-50 transition">&larr; <span class="hidden sm:inline">Tuần </span>trước</button>
+              <span id="classTkbWeekRangeLabel" class="shrink-0 whitespace-nowrap px-2 sm:px-3 py-1 rounded-lg bg-blue-100 dark:bg-blue-950/70 text-navy-900 dark:text-blue-200 border border-blue-300 dark:border-blue-800 text-[10px] sm:text-xs font-extrabold"></span>
+              <button type="button" onclick="shiftClassTkbWeek(1)" class="shrink-0 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-[10px] sm:text-xs font-extrabold hover:bg-blue-50 transition"><span class="hidden sm:inline">Tuần </span>sau &rarr;</button>
+              <button type="button" onclick="resetClassTkbWeekToCurrent()" class="shrink-0 whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] sm:text-xs font-extrabold transition">Tuần này</button>
             </div>
             <span class="hidden md:inline-block text-xs font-extrabold px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-400 dark:border-amber-700">
               Cột nổi bật = Hôm nay
@@ -332,14 +333,34 @@
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">LỊCH BỒI DƯỠNG HỌC SINH GIỎI K64</h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold">Xếp gọn theo từng đội tuyển môn (Buổi chiều 14h00)</p>
           </div>
-          <div id="bdhsgTeamsList" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <div id="bdhsgTeamsList" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </div>
 
       <div id="schedule-work-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-violet-200 dark:border-violet-800/80 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-violet-50/90 dark:bg-slate-800 border-b border-violet-200 dark:border-violet-700 text-center">
-          <h3 id="weeklyTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">LỊCH CÔNG TÁC TUẦN</h3>
-          <p id="weeklySubtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold">Kế hoạch hoạt động nhà trường &amp; lớp A1K64</p>
+        <div class="px-3 sm:px-5 py-3.5 sm:py-4 bg-violet-50/90 dark:bg-slate-800 border-b border-violet-200 dark:border-violet-700 text-center space-y-2">
+          <div>
+            <h3 id="weeklyTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">LỊCH CÔNG TÁC TUẦN</h3>
+            <p id="weeklySubtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold">Kế hoạch hoạt động nhà trường &amp; lớp A1K64</p>
+          </div>
+          <!-- Thanh chọn tuần Lịch công tác tuần: luôn hiển thị đúng 1 hàng trên điện thoại -->
+          <div class="flex flex-nowrap items-center justify-center gap-1 sm:gap-2 pt-0.5 overflow-x-auto max-w-full">
+            <button type="button" onclick="shiftWeeklyWorkWeek(-1)"
+              class="shrink-0 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-[10px] sm:text-xs font-extrabold hover:bg-violet-50 transition">
+              &larr; <span class="hidden sm:inline">Tuần </span>trước
+            </button>
+            <span id="weeklyWorkWeekRangeLabel"
+              class="shrink-0 whitespace-nowrap px-2 sm:px-3 py-1 rounded-lg bg-violet-100 dark:bg-violet-950/70 text-violet-950 dark:text-violet-200 border border-violet-300 dark:border-violet-800 text-[10px] sm:text-xs font-extrabold">
+            </span>
+            <button type="button" onclick="shiftWeeklyWorkWeek(1)"
+              class="shrink-0 whitespace-nowrap px-1.5 sm:px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-[10px] sm:text-xs font-extrabold hover:bg-violet-50 transition">
+              <span class="hidden sm:inline">Tuần </span>sau &rarr;
+            </button>
+            <button type="button" onclick="resetWeeklyWorkWeekToCurrent()"
+              class="shrink-0 whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] sm:text-xs font-extrabold transition">
+              Tuần này
+            </button>
+          </div>
         </div>
 
         <div id="workUploadedImageBox" class="hidden p-4 sm:p-5 bg-violet-50/40 dark:bg-slate-800/60 border-b border-violet-200 dark:border-violet-700 text-center"></div>
@@ -854,7 +875,7 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Nội dung chữ Thông báo ghim đầu trang</h3>
-          <div class="space-y-3 max-w-2xl">
+          <div class="space-y-3 max-w-3xl">
             <div>
               <label class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">Tiêu đề ngắn gọn:</label>
               <input type="text" id="editNoticeTitle"
@@ -970,7 +991,7 @@
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">Mã PIN quản trị được bảo vệ bằng thuật toán băm SHA-256 + Salt.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
           <div class="md:col-span-2">
             <label class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">
               1. Link Google Apps Script Lớp (<span class="font-mono text-navy-800 dark:text-blue-300">Sheet_Lop_A1K64</span>):
@@ -1055,7 +1076,7 @@
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-10">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
       <span>&copy; 2026 Lớp A1K64 – Trường THPT Thanh Chương 1</span>
       <span>Bảo mật thông tin học sinh • Siêu mượt trên Mobile</span>
     </div>
@@ -1094,12 +1115,12 @@
 
   <!-- ==================== MODAL 2: ADMIN PIN GATE ==================== -->
   <div id="adminPinModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4 border-2 border-amber-300 dark:border-slate-700 fade-in">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md sm:max-w-[460px] w-full p-5 sm:p-6 shadow-2xl space-y-4 border-2 border-amber-300 dark:border-slate-700 fade-in">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">XÁC THỰC GÓC GVCN</h3>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">XÁC THỰC GÓC GVCN</h3>
         <button onclick="closeModal('adminPinModal')" aria-label="Đóng" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-slate-700 dark:text-slate-200">&times;</button>
       </div>
-      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">Nhập mã PIN quản trị dành riêng cho giáo viên chủ nhiệm.</p>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium sm:whitespace-nowrap">Nhập mã PIN quản trị dành riêng cho giáo viên chủ nhiệm.</p>
       <div class="relative">
         <input type="password" id="pinModalInput" maxlength="16" placeholder="Nhập mật mã"
           onkeydown="if(event.key==='Enter') verifyAdminPin()"
@@ -1647,6 +1668,7 @@
     let personalDayIndex = getTodayWeekIndexMonSun();
     let classTkbWeekOffset = 0;
     let personalTkbWeekOffset = 0;
+    let weeklyWorkWeekOffset = 0;
     let activeQrInfo = null;
     let activePasteSlot = "notice";
     let pendingHashCode = "";
@@ -1753,7 +1775,34 @@
       const eligible = versions
         .filter(v => v && v.startDate && v.startDate <= refDate && v.data)
         .sort((a, b) => b.startDate.localeCompare(a.startDate));
-      return eligible.length > 0 ? eligible[0].data : appData.tkbMain;
+      let tkb = eligible.length > 0 ? eligible[0].data : appData.tkbMain;
+      if (tkb && Array.isArray(tkb.times) && tkb.times.length > 5) {
+        const blocks = [];
+        let curIndices = [];
+        for (let i = 0; i < tkb.times.length; i++) {
+          const lbl = String((tkb.rowLabels && tkb.rowLabels[i]) || "").trim().toLowerCase();
+          const isTiet1 = lbl === "1" || lbl === "tiết 1" || lbl === "tiet 1";
+          if (i > 0 && isTiet1 && curIndices.length > 0) {
+            blocks.push(curIndices);
+            curIndices = [];
+          }
+          curIndices.push(i);
+        }
+        if (curIndices.length > 0) blocks.push(curIndices);
+        if (blocks.length > 1) {
+          const chosen = classTkbWeekOffset > 0 ? blocks[blocks.length - 1] : blocks[0];
+          tkb = {
+            ...tkb,
+            times: chosen.map(idx => tkb.times[idx]),
+            rowLabels: chosen.map(idx => (tkb.rowLabels && tkb.rowLabels[idx]) || `Tiết ${idx + 1}`),
+            days: (tkb.days || []).map(d => ({
+              ...d,
+              lessons: chosen.map(idx => (d.lessons && d.lessons[idx]) || "—")
+            }))
+          };
+        }
+      }
+      return tkb;
     }
 
     function getEffectivePersonalRows(referenceIsoDate) {
@@ -1765,7 +1814,6 @@
         .filter(v => v && v.startDate && v.startDate <= refDate && Array.isArray(v.rows))
         .sort((a, b) => b.startDate.localeCompare(a.startDate));
       let rows = eligible.length > 0 ? eligible[0].rows : (appData.personalSchedule.rows || []);
-      // Chặn trường hợp dữ liệu cũ còn gộp nhiều tuần (ví dụ cả Chiều - Tiết 1..5 và Sáng - Tiết 1..5)
       if (rows.length > 8) {
         const blocks = [];
         let current = [];
@@ -1809,6 +1857,16 @@
       personalTkbWeekOffset = 0;
       personalDayIndex = getTodayWeekIndexMonSun();
       renderPersonalSchedule();
+    }
+
+    function shiftWeeklyWorkWeek(delta) {
+      weeklyWorkWeekOffset += delta;
+      renderScheduleView();
+    }
+
+    function resetWeeklyWorkWeekToCurrent() {
+      weeklyWorkWeekOffset = 0;
+      renderScheduleView();
     }
 
     async function saveCurrentTkbAsVersion() {
@@ -2065,17 +2123,21 @@
       return Number(item.dayIndex) === targetWorkDayIdx;
     }
 
-    function isWeeklyWorkItemInCurrentWeek(item) {
+    function isWeeklyWorkItemInWeek(item, offsetWeeks = 0) {
       if (!item) return false;
       const itemDdMm = extractDayMonthFromLabel(item.dayLabel);
-      if (!itemDdMm) return true;
-      const mon = getMondayOfWeekOffset(0);
+      if (!itemDdMm) return offsetWeeks === 0;
+      const mon = getMondayOfWeekOffset(offsetWeeks);
       for (let i = 0; i < 7; i++) {
         const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
         const ddMm = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
         if (ddMm === itemDdMm) return true;
       }
       return false;
+    }
+
+    function isWeeklyWorkItemInCurrentWeek(item) {
+      return isWeeklyWorkItemInWeek(item, 0);
     }
 
     function getCurrentMonthYear() {
@@ -2798,24 +2860,30 @@
       }
 
       document.getElementById("weeklyTitle").textContent = appData.weeklyWork.weekTitle || "LỊCH CÔNG TÁC TUẦN";
+      const workWeekLbl = document.getElementById("weeklyWorkWeekRangeLabel");
+      if (workWeekLbl) {
+        const tag = weeklyWorkWeekOffset === 0 ? " (Tuần hiện tại)" : weeklyWorkWeekOffset > 0 ? " (Tuần tới)" : " (Tuần trước)";
+        workWeekLbl.textContent = `Tuần ${getWeekRangeText(weeklyWorkWeekOffset)}${tag}`;
+      }
       const curWorkDayIdx = isSundayToday() ? 6 : todayIdx;
-      const weeklyItemsForView = (appData.weeklyWork.items || []).filter(it => isWeeklyWorkItemInCurrentWeek(it));
-      const listToRender = weeklyItemsForView.length > 0 ? weeklyItemsForView : (appData.weeklyWork.items || []);
-      document.getElementById("weeklyTimelineList").innerHTML = listToRender.map(item => {
-        const isToday = isWeeklyWorkItemForToday(item, curWorkDayIdx);
-        return `
-          <div class="p-4 rounded-xl border-2 ${isToday ? "border-amber-400 bg-amber-50/70 dark:bg-amber-950/30" : "border-violet-200/80 dark:border-slate-800 bg-violet-50/30 dark:bg-slate-800/50"} space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(item.dayLabel)}</span>
-                ${isToday ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500 text-white">Hôm nay</span>` : ""}
+      const weeklyItemsForView = (appData.weeklyWork.items || []).filter(it => isWeeklyWorkItemInWeek(it, weeklyWorkWeekOffset));
+      document.getElementById("weeklyTimelineList").innerHTML = weeklyItemsForView.length === 0
+        ? `<p class="text-sm text-slate-600 dark:text-slate-400 font-semibold text-center py-4">Chưa có lịch công tác được cập nhật cho tuần ${getWeekRangeText(weeklyWorkWeekOffset)}.</p>`
+        : weeklyItemsForView.map(item => {
+            const isToday = weeklyWorkWeekOffset === 0 && isWeeklyWorkItemForToday(item, curWorkDayIdx);
+            return `
+              <div class="p-4 rounded-xl border-2 ${isToday ? "border-amber-400 bg-amber-50/70 dark:bg-amber-950/30" : "border-violet-200/80 dark:border-slate-800 bg-violet-50/30 dark:bg-slate-800/50"} space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(item.dayLabel)}</span>
+                    ${isToday ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500 text-white">Hôm nay</span>` : ""}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 text-violet-900 dark:text-violet-300 border border-violet-200 dark:border-slate-700">${escapeHtml(item.tag)}</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 font-semibold leading-relaxed whitespace-pre-line break-words">${formatTextWithSafeLinks(item.text)}</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 text-violet-900 dark:text-violet-300 border border-violet-200 dark:border-slate-700">${escapeHtml(item.tag)}</span>
-            </div>
-            <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 font-semibold leading-relaxed whitespace-pre-line break-words">${formatTextWithSafeLinks(item.text)}</p>
-          </div>
-        `;
-      }).join("");
+            `;
+          }).join("");
     }
 
     function getLockoutState() { try { return JSON.parse(localStorage.getItem(LOCKOUT_KEY) || '{"fails":0,"until":0}'); } catch (e) { return { fails: 0, until: 0 }; } }
