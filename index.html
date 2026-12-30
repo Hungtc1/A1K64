@@ -70,6 +70,32 @@
     #adminStudentTable thead th,
     #adminScoresTable thead th,
     #adminSummaryTable thead th { position: sticky; top: 0; z-index: 20; background-color: #eff6ff; border-bottom: 2px solid #93c5fd; }
+    #adminSummaryTable .sum-sticky-stt { position: sticky; left: 0; width: 42px; min-width: 42px; max-width: 42px; z-index: 15; background-color: #ffffff; }
+    #adminSummaryTable .sum-sticky-name { position: sticky; left: 42px; width: 142px; min-width: 142px; max-width: 165px; z-index: 15; background-color: #ffffff; box-shadow: inset -2px 0 0 #bfdbfe, 2px 0 4px -2px rgba(15, 23, 42, 0.12); }
+    @media (min-width: 640px) { #adminSummaryTable .sum-sticky-name { width: 165px; min-width: 165px; } }
+    #adminSummaryTable thead th.sum-sticky-stt,
+    #adminSummaryTable thead th.sum-sticky-name { z-index: 35; background-color: #eff6ff; }
+    #adminSummaryTable tr.sum-row-editing td.sum-sticky-stt,
+    #adminSummaryTable tr.sum-row-editing td.sum-sticky-name { background-color: #fffbeb; }
+    html.dark #adminSummaryTable .sum-sticky-stt,
+    html.dark #adminSummaryTable .sum-sticky-name { background-color: #0f172a; }
+    html.dark #adminSummaryTable .sum-sticky-name { box-shadow: inset -2px 0 0 #334155, 2px 0 4px -2px rgba(0, 0, 0, 0.45); }
+    html.dark #adminSummaryTable thead th.sum-sticky-stt,
+    html.dark #adminSummaryTable thead th.sum-sticky-name { background-color: #1e293b; }
+    html.dark #adminSummaryTable tr.sum-row-editing td.sum-sticky-stt,
+    html.dark #adminSummaryTable tr.sum-row-editing td.sum-sticky-name { background-color: #2d1f07; }
+
+    #personalWeeklyTable { border-collapse: separate; border-spacing: 0; }
+    #personalWeeklyTable th, #personalWeeklyTable td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
+    #personalWeeklyTable th:last-child, #personalWeeklyTable td:last-child { border-right: 0; }
+    #personalWeeklyTable tbody tr:last-child td { border-bottom: 0; }
+    #personalWeeklyTable .pw-sticky-col { position: sticky; left: 0; width: 92px; min-width: 92px; z-index: 15; box-shadow: inset -2px 0 0 #cbd5e1, 2px 0 4px -2px rgba(15, 23, 42, 0.12); }
+    #personalWeeklyTable thead th.pw-sticky-col { z-index: 25; background-color: #f1f5f9; }
+    #personalWeeklyTable tbody tr.pw-section-start td { border-top: 1px solid #94a3b8; }
+    html.dark #personalWeeklyTable th, html.dark #personalWeeklyTable td { border-right-color: #475569; border-bottom-color: #334155; }
+    html.dark #personalWeeklyTable .pw-sticky-col { box-shadow: inset -2px 0 0 #475569, 2px 0 4px -2px rgba(0, 0, 0, 0.45); }
+    html.dark #personalWeeklyTable thead th.pw-sticky-col { background-color: #1e293b; }
+    html.dark #personalWeeklyTable tbody tr.pw-section-start td { border-top-color: #64748b; }
     html.dark #adminStudentTable th, html.dark #adminStudentTable td,
     html.dark #adminScoresTable th, html.dark #adminScoresTable td,
     html.dark #adminSummaryTable th, html.dark #adminSummaryTable td { border-right-color: #475569; border-bottom-color: #334155; }
@@ -945,13 +971,12 @@
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white uppercase">LỊCH DẠY &amp; THỐNG KÊ</h3>
               <p id="personalSheetSyncBadge" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5"></p>
             </div>
-            <div class="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto min-w-0">
-              <div class="flex-1 sm:flex-initial min-w-0 flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-center sm:justify-end w-full sm:w-auto min-w-0">
+              <div class="w-full sm:w-auto min-w-0 flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
                 <button onclick="shiftPersonalWeek(-1)" aria-label="Tuần trước" title="Tuần trước" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-extrabold">&larr;</button>
-                <button type="button" onclick="resetPersonalWeekToCurrent()" id="personalWeekRangeBadge" title="Bấm để quay về tuần hiện tại" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-center truncate transition"></button>
+                <button type="button" onclick="resetPersonalWeekToCurrent()" id="personalWeekRangeBadge" title="Bấm để quay về tuần hiện tại" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-center truncate transition"></button>
                 <button onclick="shiftPersonalWeek(1)" aria-label="Tuần sau" title="Tuần sau" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-extrabold">&rarr;</button>
               </div>
-              <button onclick="openInsertExtraSessionForDay()" class="shrink-0 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold whitespace-nowrap shadow-xs">+ Thêm buổi</button>
             </div>
           </div>
 
@@ -963,20 +988,20 @@
                 <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0"><span class="sm:hidden">Chạm ô để chốt</span><span class="hidden sm:inline">Bấm vào ô để chấm công / chèn buổi</span></span>
               </div>
               <div class="overflow-x-auto custom-scroll">
-                <table id="personalWeeklyTable" class="w-full text-xs sm:text-sm border-collapse min-w-[620px] lg:min-w-0 text-center">
+                <table id="personalWeeklyTable" class="w-full text-xs sm:text-sm min-w-[620px] lg:min-w-0 text-center">
                   <thead>
                     <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border-b-2 border-slate-300 dark:border-slate-600">
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600 w-24 sm:w-28">Khung giờ</th>
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 2</th>
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 3</th>
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 4</th>
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 5</th>
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 6</th>
-                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 7</th>
+                      <th class="pw-sticky-col py-2 px-1.5 font-extrabold">Khung giờ</th>
+                      <th class="py-2 px-1.5 font-extrabold">Thứ 2</th>
+                      <th class="py-2 px-1.5 font-extrabold">Thứ 3</th>
+                      <th class="py-2 px-1.5 font-extrabold">Thứ 4</th>
+                      <th class="py-2 px-1.5 font-extrabold">Thứ 5</th>
+                      <th class="py-2 px-1.5 font-extrabold">Thứ 6</th>
+                      <th class="py-2 px-1.5 font-extrabold">Thứ 7</th>
                       <th class="py-2 px-1.5 font-extrabold bg-amber-100/80 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200">CN</th>
                     </tr>
                   </thead>
-                  <tbody id="personalWeeklyGrid" class="divide-y divide-slate-300 dark:divide-slate-700"></tbody>
+                  <tbody id="personalWeeklyGrid"></tbody>
                 </table>
               </div>
             </div>
@@ -1330,8 +1355,6 @@
               <button onclick="setAdminSummaryTerm('CaNam')" id="admin-term-CaNam" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition">Cả năm</button>
             </div>
           </div>
-
-          <div id="adminSummaryStatsBar" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <input type="text" id="adminSummarySearchInput" oninput="renderAdminSummaryTable()"
@@ -3963,11 +3986,17 @@
         const avgBadges = subjects.filter(sk => subjCounts[sk] > 0).map(sk =>
           `<span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold">${escapeHtml(getSubjectDisplayName(sk))}: <strong>${(subjSums[sk] / subjCounts[sk]).toFixed(2)}</strong></span>`
         ).join("");
+        if (anomalyCount === 0 && adminScoreFilter === "anomaly") adminScoreFilter = "all";
+        if (pendingCount === 0 && adminScoreFilter === "pending") adminScoreFilter = "all";
         statsBar.innerHTML = `
           <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-navy-900 dark:text-blue-200 text-xs font-extrabold">Có điểm: ${scoredStudents}/${examData.records.length}</span>
           ${avgBadges}
-          <button type="button" onclick="setAdminScoreFilter(adminScoreFilter==='pending'?'all':'pending')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${pendingCount > 0 ? "bg-amber-100 hover:bg-amber-200 border-amber-300 text-amber-900" : "bg-slate-100 border-slate-200 text-slate-600"}">Phúc khảo chờ xử lý: ${pendingCount}</button>
-          <button type="button" onclick="setAdminScoreFilter(adminScoreFilter==='anomaly'?'all':'anomaly')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${anomalyCount > 0 ? "bg-rose-100 hover:bg-rose-200 border-rose-400 text-rose-800" : "bg-emerald-50 border-emerald-200 text-emerald-700"}">${anomalyCount > 0 ? `⚠ Cảnh báo ngoài 0–10: ${anomalyCount}` : "✓ Điểm hợp lệ (0–10)"}</button>
+          ${pendingCount > 0
+            ? `<button type="button" onclick="setAdminScoreFilter(adminScoreFilter==='pending'?'all':'pending')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition bg-amber-100 hover:bg-amber-200 border-amber-300 text-amber-900">Phúc khảo chờ xử lý: ${pendingCount}</button>`
+            : `<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Phúc khảo chờ xử lý: 0</span>`}
+          ${anomalyCount > 0
+            ? `<button type="button" onclick="setAdminScoreFilter(adminScoreFilter==='anomaly'?'all':'anomaly')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${adminScoreFilter === 'anomaly' ? "bg-rose-600 text-white border-rose-700" : "bg-rose-100 hover:bg-rose-200 border-rose-400 text-rose-800"}">⚠ Cảnh báo ngoài 0–10: ${anomalyCount}</button>`
+            : `<span title="Kiểm tra tự động: tất cả điểm đã nhập đều hợp lệ trong khoảng 0–10" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">✓ Điểm hợp lệ (0–10)</span>`}
         `;
       }
 
@@ -4251,8 +4280,6 @@
     }
 
     let bulkEditingSummary = false;
-    let adminSummaryAnomalyOnly = false;
-    function toggleAdminSummaryAnomalyFilter() { adminSummaryAnomalyOnly = !adminSummaryAnomalyOnly; renderAdminSummaryTable(); }
     function toggleBulkEditSummary() {
       bulkEditingSummary = !bulkEditingSummary;
       if (bulkEditingSummary) editingSummaryStt = null;
@@ -4338,8 +4365,8 @@
 
       head.innerHTML = `
         <tr class="text-slate-800 dark:text-slate-200 text-[11px] font-extrabold uppercase">
-          <th class="py-2.5 px-2 text-center">STT</th>
-          <th class="py-2.5 px-2.5 min-w-[150px]">Họ tên</th>
+          <th class="sum-sticky-stt py-2.5 px-1.5 text-center">STT</th>
+          <th class="sum-sticky-name py-2.5 px-2.5 text-left">Họ tên</th>
           ${SUMMARY_SUBJECT_KEYS.map(k => `<th class="py-2.5 px-1.5 text-center min-w-[56px]">${escapeHtml(k)}</th>`).join("")}
           <th class="py-2.5 px-2 text-center min-w-[85px]">${isCaNam ? "KQ_HT_CN" : "KQ_HT"}</th>
           <th class="py-2.5 px-2 text-center min-w-[85px]">${isCaNam ? "KQ_RL_CN" : "KQ_RL"}</th>
@@ -4357,35 +4384,16 @@
       if (!appData.summaryData) appData.summaryData = {};
       appData.summaryData[adminSummaryTerm] = list;
 
-      const hasSumAnomaly = (rec) => SUMMARY_SUBJECT_KEYS.some(k => rec.scores && isAbnormalNumericScore(normalizeScoreValue(rec.scores[k])));
-      const sumStatsBar = document.getElementById("adminSummaryStatsBar");
-      if (sumStatsBar) {
-        let filled = 0, anomalyCnt = 0;
-        const kqCounts = {};
-        list.forEach(r => {
-          const hasSc = SUMMARY_SUBJECT_KEYS.some(k => r.scores && String(r.scores[k] || "").trim() !== "");
-          if (hasSc || r.kqHocTap) filled++;
-          if (r.kqHocTap) kqCounts[r.kqHocTap] = (kqCounts[r.kqHocTap] || 0) + 1;
-          if (hasSumAnomaly(r)) anomalyCnt++;
-        });
-        const kqPills = Object.entries(kqCounts).slice(0, 4).map(([lbl, cnt]) =>
-          `<span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold">${escapeHtml(lbl)}: <strong>${cnt}</strong></span>`
-        ).join("");
-        sumStatsBar.innerHTML = `
-          <span class="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 text-amber-900 dark:text-amber-200 text-xs font-extrabold">Có ĐTB (${adminSummaryTerm}): ${filled}/${list.length}</span>
-          ${kqPills}
-          <button type="button" onclick="toggleAdminSummaryAnomalyFilter()" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition ${anomalyCnt > 0 ? (adminSummaryAnomalyOnly ? "bg-rose-600 text-white border-rose-700" : "bg-rose-100 hover:bg-rose-200 border-rose-400 text-rose-800") : "bg-emerald-50 border-emerald-200 text-emerald-700"}">${anomalyCnt > 0 ? `⚠ Điểm ĐTB ngoài 0–10: ${anomalyCnt}` : "✓ ĐTB hợp lệ (0–10)"}</button>
-        `;
-      }
-
       const filtered = list.filter(r => {
-        if (adminSummaryAnomalyOnly && !hasSumAnomaly(r)) return false;
         if (!q) return true;
         if (isDigitQuery && Number(r.stt) === Number(qRaw)) return true;
         return removeAccents(r.name).toLowerCase().includes(q);
       });
 
-      body.innerHTML = filtered.map(rec => {
+      const totalSummaryCols = 6 + SUMMARY_SUBJECT_KEYS.length + (isCaNam ? 1 : 0);
+      body.innerHTML = filtered.length === 0
+        ? `<tr><td colspan="${totalSummaryCols}" class="py-6 text-center text-slate-500 font-semibold">Không tìm thấy học sinh phù hợp.</td></tr>`
+        : filtered.map(rec => {
         const isEdit = !bulkEditingSummary && Number(editingSummaryStt) === Number(rec.stt);
         const subjTds = SUMMARY_SUBJECT_KEYS.map(k => {
           const val = rec.scores && rec.scores[k] !== undefined ? normalizeScoreValue(rec.scores[k]) : "";
@@ -4408,9 +4416,9 @@
             : `<button type="button" onclick="startEditSummaryRow(${rec.stt})" title="Sửa" class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-slate-800 border border-amber-300 text-amber-800 dark:text-amber-300 inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></button>`;
 
         return `
-          <tr id="sumRow_${rec.stt}" class="${isEdit ? "bg-amber-50/80 dark:bg-amber-950/30" : "hover:bg-slate-50 dark:hover:bg-slate-800/40"}">
-            <td class="py-2 px-2 text-center font-extrabold text-slate-500">${String(rec.stt).padStart(2, "0")}</td>
-            <td class="py-2 px-2.5 font-extrabold text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(rec.name)}</td>
+          <tr id="sumRow_${rec.stt}" class="${isEdit ? "sum-row-editing bg-amber-50/80 dark:bg-amber-950/30" : "hover:bg-slate-50 dark:hover:bg-slate-800/40"}">
+            <td class="sum-sticky-stt py-2 px-1.5 text-center font-extrabold text-slate-500">${String(rec.stt).padStart(2, "0")}</td>
+            <td class="sum-sticky-name py-2 px-2.5 font-extrabold text-slate-900 dark:text-white whitespace-nowrap truncate" title="${escapeHtml(rec.name)}">${escapeHtml(rec.name)}</td>
             ${subjTds}
             <td class="py-1.5 px-1.5 text-center">${bulkEditingSummary ? `<input type="text" data-bulk-sum-ht="${rec.stt}" value="${escapeHtml(rec.kqHocTap || "")}" class="w-20 px-1.5 py-1 rounded border border-amber-400 bg-white dark:bg-slate-800 text-xs font-bold" />` : (isEdit ? `<input type="text" id="sumHT_${rec.stt}" value="${escapeHtml(rec.kqHocTap || "")}" class="w-20 px-1.5 py-1 rounded border border-blue-400 bg-white dark:bg-slate-800 text-xs font-bold" />` : `<span class="font-extrabold text-navy-900 dark:text-blue-300">${escapeHtml(rec.kqHocTap || "—")}</span>`)}</td>
             <td class="py-1.5 px-1.5 text-center">${bulkEditingSummary ? `<input type="text" data-bulk-sum-rl="${rec.stt}" value="${escapeHtml(rec.kqRenLuyen || "")}" class="w-20 px-1.5 py-1 rounded border border-amber-400 bg-white dark:bg-slate-800 text-xs font-bold" />` : (isEdit ? `<input type="text" id="sumRL_${rec.stt}" value="${escapeHtml(rec.kqRenLuyen || "")}" class="w-20 px-1.5 py-1 rounded border border-blue-400 bg-white dark:bg-slate-800 text-xs font-bold" />` : `<span class="font-extrabold text-emerald-700 dark:text-emerald-300">${escapeHtml(rec.kqRenLuyen || "—")}</span>`)}</td>
@@ -5895,8 +5903,8 @@
         const isTutoringRow = row.kind === "DAY_THEM";
         const isSectionBoundary = rIdx > 0 && rows[rIdx - 1].kind !== row.kind;
         return `
-          <tr class="${isSectionBoundary ? "border-t-[3px] border-t-slate-500 dark:border-t-slate-400" : ""}">
-            <td class="py-2 px-1.5 text-center font-extrabold text-xs sm:text-sm border-r border-slate-300 dark:border-slate-600 whitespace-nowrap ${isTutoringRow ? "bg-emerald-50/85 dark:bg-emerald-950/35 text-emerald-950 dark:text-emerald-200" : "bg-slate-100/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100"}">${escapeHtml(row.label)}</td>
+          <tr class="${isSectionBoundary ? "pw-section-start" : ""}">
+            <td class="pw-sticky-col py-2 px-1.5 text-center font-extrabold text-xs sm:text-sm whitespace-nowrap ${isTutoringRow ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-200" : "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100"}">${escapeHtml(row.label)}</td>
             ${row.cells.map((cell, dIdx) => {
               const val = (cell || "").trim();
               const cellIso = getIsoDateForWeekDay(dIdx, personalTkbWeekOffset);
@@ -5932,19 +5940,13 @@
                   : "";
                 innerHtml = `${val ? `<div class="text-[11px] font-bold opacity-70 mb-0.5">${escapeHtml(val)}</div>` : ""}<div>${ovTag}</div><div class="font-extrabold text-xs sm:text-sm ${meta.textClass}">${escapeHtml(ov.text)}</div>${ovStatusBadge}`;
               }
-              return `<td onclick="openWeeklyCellModal(${rIdx},${dIdx},false)" title="Bấm để chấm công hoặc chèn thêm buổi dạy, dạy bù, dạy thay" class="cursor-pointer py-2 px-1.5 text-center border-r last:border-r-0 border-slate-300 dark:border-slate-600 ${cellBg} hover:ring-2 hover:ring-inset hover:ring-indigo-500 transition">${innerHtml}</td>`;
+              return `<td onclick="openWeeklyCellModal(${rIdx},${dIdx},false)" title="Bấm để chấm công hoặc chèn thêm buổi dạy, dạy bù, dạy thay" class="cursor-pointer py-2 px-1.5 text-center ${cellBg} hover:ring-2 hover:ring-inset hover:ring-indigo-500 transition">${innerHtml}</td>`;
             }).join("")}
           </tr>
         `;
       }).join("");
     }
 
-    function openInsertExtraSessionForDay() {
-      const rows = getEffectivePersonalRows(getIsoDate(getMondayOfWeekOffset(personalTkbWeekOffset)));
-      let defaultRowIdx = rows.findIndex(r => r.kind === "DAY_THEM");
-      if (defaultRowIdx < 0) defaultRowIdx = 0;
-      openWeeklyCellModal(defaultRowIdx, getTodayWeekIndexMonSun(), true);
-    }
     function handleCellPickerChanged() { openWeeklyCellModal(Number(document.getElementById("cellModalRowSelect").value || 0), Number(document.getElementById("cellModalDaySelect").value || 0), true); }
     function openWeeklyCellModal(rIdx, dIdx, showPickers) {
       const ps = appData.personalSchedule;
