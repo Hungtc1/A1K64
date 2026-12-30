@@ -341,19 +341,19 @@
     <div id="adminStickySubNav" class="hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs">
       <div class="w-full max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 py-2 grid grid-cols-2 sm:flex sm:items-center sm:justify-center gap-1.5 sm:gap-2">
         <button onclick="switchAdminGroup('personal')" id="admin-group-personal"
-          class="px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
           📅 Lịch dạy GV
         </button>
         <button onclick="switchAdminGroup('notice')" id="admin-group-notice"
-          class="px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
           📢 Thông báo &amp; TKB
         </button>
         <button onclick="switchAdminGroup('grades')" id="admin-group-grades"
-          class="px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
           📊 Điểm &amp; Phúc khảo
         </button>
         <button onclick="switchAdminGroup('finance')" id="admin-group-finance"
-          class="px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
           💰 Khoản thu &amp; Cài đặt
         </button>
       </div>
@@ -361,31 +361,31 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 w-full max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-5 sm:pt-3.5 sm:pb-6 space-y-3 sm:space-y-4 flex flex-col justify-start">
+  <main class="flex-1 w-full min-w-0 max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-5 sm:pt-3.5 sm:pb-6 space-y-3 sm:space-y-4 flex flex-col justify-start overflow-x-hidden">
 
     <!-- ==================== TAB 1: HÔM NAY ==================== -->
-    <section id="view-today" class="space-y-3 sm:space-y-5 fade-in">
+    <section id="view-today" class="min-w-0 w-full max-w-full overflow-x-hidden space-y-3 sm:space-y-5 fade-in">
       <div id="pinnedBannerContainer" class="empty:hidden"></div>
       <div id="noticeHistoryContainer" class="empty:hidden"></div>
 
-      <div id="todayCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      <div id="todayCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 min-w-0">
         <!-- Thẻ 1: Thời khóa biểu hôm nay -->
-        <div id="todayTkbCard" class="order-1 bg-gradient-to-b from-blue-50/70 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-300 dark:border-blue-800/80 shadow-sm overflow-hidden flex flex-col">
-          <div id="todayTkbHeaderBar" class="px-3 sm:px-5 py-3 sm:py-4 bg-blue-100/80 dark:bg-blue-950/60 border-b-2 border-blue-300 dark:border-blue-800 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5">
-            <div aria-hidden="true"></div>
-            <div class="text-center min-w-0">
-              <span id="todayTkbTopLabel" class="block text-xs sm:text-base font-extrabold uppercase tracking-wider text-blue-900 dark:text-blue-300">THỜI KHÓA BIỂU</span>
-              <h2 id="todayTkbHeading" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">Hôm nay</h2>
+        <div id="todayTkbCard" class="order-1 min-w-0 bg-gradient-to-b from-blue-50/70 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-blue-300 dark:border-blue-800/80 shadow-sm overflow-hidden flex flex-col">
+          <div id="todayTkbHeaderBar" class="px-3 sm:px-5 py-3 sm:py-4 bg-blue-100/80 dark:bg-blue-950/60 border-b-2 border-blue-300 dark:border-blue-800 flex items-center justify-between gap-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <div aria-hidden="true" class="hidden sm:block"></div>
+            <div class="text-left sm:text-center min-w-0 flex-1">
+              <span id="todayTkbTopLabel" class="block text-[11px] sm:text-base font-extrabold uppercase tracking-wider text-blue-900 dark:text-blue-300">THỜI KHÓA BIỂU</span>
+              <h2 id="todayTkbHeading" class="text-[15px] sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 leading-tight">Hôm nay</h2>
             </div>
-            <div class="flex justify-end">
+            <div class="flex justify-end shrink-0">
               <span id="todaySessionBadge" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-white dark:bg-slate-800 text-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700 shadow-2xs whitespace-nowrap">
                 Buổi sáng
               </span>
             </div>
           </div>
           <div id="todayTkbBody" class="p-3 sm:p-5 flex-1"></div>
-          <div id="todayTkbFooterBar" class="px-3.5 sm:px-5 py-3 bg-blue-50/80 dark:bg-slate-800/80 border-t-2 border-blue-200 dark:border-slate-800 flex items-center justify-between gap-2">
-            <span id="todayAfternoonNote" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-semibold"></span>
+          <div id="todayTkbFooterBar" class="px-3.5 sm:px-5 py-3 bg-blue-50/80 dark:bg-slate-800/80 border-t-2 border-blue-200 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+            <span id="todayAfternoonNote" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-semibold min-w-0"></span>
             <button onclick="handleNavTabClick('schedule')" class="text-xs sm:text-sm font-extrabold text-blue-800 dark:text-blue-400 hover:underline shrink-0">
               Xem cả tuần &rarr;
             </button>
@@ -393,14 +393,14 @@
         </div>
 
         <!-- Thẻ 2: Tra cứu nhanh Khoản thu -->
-        <div id="todayFeeCard" class="order-2 bg-gradient-to-b from-emerald-50/70 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700 shadow-sm overflow-hidden flex flex-col">
-          <div class="px-3 sm:px-5 py-3 sm:py-4 bg-emerald-100/80 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-800 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5">
-            <div aria-hidden="true"></div>
-            <div class="text-center min-w-0">
-              <span class="block text-xs sm:text-base font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">BẢO MẬT THEO TỪNG EM</span>
-              <h2 class="text-[15px] sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">Tra cứu nhanh KHOẢN THU</h2>
+        <div id="todayFeeCard" class="order-2 min-w-0 bg-gradient-to-b from-emerald-50/70 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-300 dark:border-emerald-700 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-3 sm:px-5 py-3 sm:py-4 bg-emerald-100/80 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <div aria-hidden="true" class="hidden sm:block"></div>
+            <div class="text-left sm:text-center min-w-0 flex-1">
+              <span class="block text-[11px] sm:text-base font-extrabold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">BẢO MẬT THEO TỪNG EM</span>
+              <h2 class="text-[15px] sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 leading-tight">Tra cứu nhanh KHOẢN THU</h2>
             </div>
-            <div class="flex justify-end">
+            <div class="flex justify-end shrink-0">
               <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-white dark:bg-emerald-900 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 shadow-2xs whitespace-nowrap">
                 VietQR
               </span>
@@ -419,23 +419,23 @@
               </div>
             </div>
           </div>
-          <div class="px-3.5 sm:px-5 py-3 bg-emerald-50/80 dark:bg-slate-800/80 border-t border-emerald-200/80 dark:border-slate-800 flex items-center justify-between">
-            <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">Dùng chung tài khoản PH/HS</span>
-            <button onclick="handleNavTabClick('fees')" class="text-xs sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-400 hover:underline">
+          <div class="px-3.5 sm:px-5 py-3 bg-emerald-50/80 dark:bg-slate-800/80 border-t border-emerald-200/80 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold min-w-0">Dùng chung tài khoản PH/HS</span>
+            <button onclick="handleNavTabClick('fees')" class="text-xs sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-400 hover:underline shrink-0">
               Mở Phiếu thu &amp; QR &rarr;
             </button>
           </div>
         </div>
 
         <!-- Thẻ 3: Tra cứu nhanh Phiếu Điểm thi (hiển thị khi GVCN bật tab Điểm thi) -->
-        <div id="todayScoreCard" class="order-3 bg-gradient-to-b from-indigo-50/70 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 shadow-sm overflow-hidden flex flex-col">
-          <div class="px-3 sm:px-5 py-3 sm:py-4 bg-indigo-100/80 dark:bg-indigo-950/60 border-b border-indigo-200 dark:border-indigo-800 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5">
-            <div aria-hidden="true"></div>
-            <div class="text-center min-w-0">
-              <span class="block text-xs sm:text-base font-extrabold uppercase tracking-wider text-indigo-900 dark:text-indigo-300">KẾT QUẢ HỌC TẬP</span>
-              <h2 class="text-[15px] sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">Phiếu ĐIỂM THI &amp; TỔNG KẾT</h2>
+        <div id="todayScoreCard" class="order-3 min-w-0 bg-gradient-to-b from-indigo-50/70 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-indigo-300 dark:border-indigo-700 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-3 sm:px-5 py-3 sm:py-4 bg-indigo-100/80 dark:bg-indigo-950/60 border-b border-indigo-200 dark:border-indigo-800 flex items-center justify-between gap-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <div aria-hidden="true" class="hidden sm:block"></div>
+            <div class="text-left sm:text-center min-w-0 flex-1">
+              <span class="block text-[11px] sm:text-base font-extrabold uppercase tracking-wider text-indigo-900 dark:text-indigo-300">KẾT QUẢ HỌC TẬP</span>
+              <h2 class="text-[15px] sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 leading-tight">Phiếu ĐIỂM THI &amp; TỔNG KẾT</h2>
             </div>
-            <div class="flex justify-end">
+            <div class="flex justify-end shrink-0">
               <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-white dark:bg-indigo-900 text-indigo-900 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700 shadow-2xs whitespace-nowrap">
                 Điểm thi
               </span>
@@ -452,8 +452,8 @@
               </button>
             </div>
           </div>
-          <div class="px-3.5 sm:px-5 py-3 bg-indigo-50/80 dark:bg-slate-800/80 border-t border-indigo-200/80 dark:border-slate-800 flex items-center justify-between">
-            <span id="todayScoreExamNameHint" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold truncate">Kỳ thi hiện tại</span>
+          <div class="px-3.5 sm:px-5 py-3 bg-indigo-50/80 dark:bg-slate-800/80 border-t border-indigo-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <span id="todayScoreExamNameHint" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold truncate min-w-0">Kỳ thi hiện tại</span>
             <button onclick="handleNavTabClick('scores')" class="text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-indigo-400 hover:underline shrink-0">
               Xem phiếu điểm &rarr;
             </button>
@@ -477,14 +477,14 @@
     </section>
 
     <!-- ==================== TAB 2: LỊCH & TKB ==================== -->
-    <section id="view-schedule" class="hidden space-y-3.5 sm:space-y-5 fade-in">
-      <div class="flex flex-col sm:flex-row items-stretch gap-3 sm:gap-4 max-w-3xl mx-auto">
-        <div class="flex-[1.7] flex items-center gap-2 sm:gap-3 px-3 py-2.5 rounded-2xl border-2 border-navy-700 dark:border-slate-500 bg-blue-100/70 dark:bg-slate-800/80">
-          <span class="font-extrabold text-sm sm:text-base text-navy-900 dark:text-slate-100 whitespace-nowrap pl-1">TKB lớp</span>
-          <button onclick="selectScheduleTab('tkb','main')" id="btnTkbMain" class="flex-1">CHÍNH</button>
-          <button onclick="selectScheduleTab('tkb','bdhsg')" id="btnTkbBdhsg" class="flex-1">BDHSG</button>
+    <section id="view-schedule" class="hidden min-w-0 w-full max-w-full overflow-x-hidden space-y-3.5 sm:space-y-5 fade-in">
+      <div class="flex flex-row items-stretch gap-1.5 sm:gap-3 max-w-3xl mx-auto w-full min-w-0">
+        <div class="flex-[1.55] sm:flex-[1.6] min-w-0 flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1 sm:py-2 rounded-xl sm:rounded-2xl border-2 border-navy-700 dark:border-slate-500 bg-blue-100/70 dark:bg-slate-800/80">
+          <span class="hidden sm:inline font-extrabold text-sm sm:text-base text-navy-900 dark:text-slate-100 whitespace-nowrap pl-1">TKB lớp</span>
+          <button onclick="selectScheduleTab('tkb','main')" id="btnTkbMain" class="flex-1 min-w-0"><span class="sm:hidden">TKB Chính</span><span class="hidden sm:inline">CHÍNH</span></button>
+          <button onclick="selectScheduleTab('tkb','bdhsg')" id="btnTkbBdhsg" class="flex-1 min-w-0">BDHSG</button>
         </div>
-        <button onclick="selectScheduleTab('work')" id="sub-work" class="flex-1">Lịch công tác tuần</button>
+        <button onclick="selectScheduleTab('work')" id="sub-work" class="flex-1 min-w-0"><span class="sm:hidden">Lịch tuần</span><span class="hidden sm:inline">Lịch công tác tuần</span></button>
       </div>
 
       <div id="schedule-tkb-panel" class="space-y-3.5 sm:space-y-4">
@@ -633,9 +633,9 @@
     </section>
 
     <!-- ==================== TAB 3: KHOẢN THU QR ==================== -->
-    <section id="view-fees" class="hidden flex-1 flex flex-col justify-start pt-0.5 space-y-2.5 sm:space-y-4 fade-in">
-      <div id="receiptWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 w-full">
-        <div class="order-2 lg:order-1 lg:col-span-7 bg-gradient-to-b from-blue-50/70 via-white to-blue-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-navy-600/80 dark:border-blue-600 shadow-md overflow-hidden flex flex-col">
+    <section id="view-fees" class="hidden min-w-0 w-full max-w-full overflow-x-hidden flex-1 flex flex-col justify-start pt-0.5 space-y-2.5 sm:space-y-4 fade-in">
+      <div id="receiptWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 w-full min-w-0">
+        <div class="order-2 lg:order-1 lg:col-span-7 min-w-0 bg-gradient-to-b from-blue-50/70 via-white to-blue-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-navy-600/80 dark:border-blue-600 shadow-md overflow-hidden flex flex-col">
           <div class="px-3.5 py-2.5 sm:px-5 sm:py-4 bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 dark:from-blue-950 dark:to-slate-800 text-white border-b-2 border-navy-600 dark:border-blue-700 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span id="receiptBatchBadge" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-200 block leading-tight"></span>
@@ -681,7 +681,7 @@
           </div>
         </div>
 
-        <div class="order-1 lg:order-2 lg:col-span-5 bg-gradient-to-b from-emerald-50/60 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-500/80 dark:border-emerald-600 shadow-md overflow-hidden flex flex-col">
+        <div class="order-1 lg:order-2 lg:col-span-5 min-w-0 bg-gradient-to-b from-emerald-50/60 via-white to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border-2 border-emerald-500/80 dark:border-emerald-600 shadow-md overflow-hidden flex flex-col">
           <div class="px-3.5 sm:px-5 py-2.5 sm:py-4 bg-emerald-800 dark:bg-slate-800 text-white border-b-2 border-emerald-600 dark:border-slate-700 text-center">
             <h3 class="text-sm sm:text-lg font-extrabold">CHUYỂN KHOẢN NHANH (VIETQR)</h3>
           </div>
@@ -704,8 +704,8 @@
               </div>
               <div class="pt-2.5 border-t border-emerald-200/80 dark:border-slate-700">
                 <span class="text-slate-600 dark:text-slate-400 font-semibold block mb-1.5 whitespace-nowrap">Nội dung chuyển khoản tự động:</span>
-                <div class="flex items-center gap-2">
-                  <code id="qrTransferContent" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600 font-extrabold text-emerald-900 dark:text-emerald-300 text-xs sm:text-sm select-all"></code>
+                <div class="flex items-center gap-2 min-w-0">
+                  <code id="qrTransferContent" class="flex-1 min-w-0 break-all px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600 font-extrabold text-emerald-900 dark:text-emerald-300 text-xs sm:text-sm select-all"></code>
                   <button onclick="copyTransferContent()"
                     class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shrink-0 transition">
                     Sao chép
@@ -719,10 +719,10 @@
     </section>
 
     <!-- ==================== TAB 4: TRA CỨU ĐIỂM (PH/HS) ==================== -->
-    <section id="view-scores" class="hidden flex-1 flex flex-col justify-start space-y-3.5 sm:space-y-4 fade-in">
-      <div id="scoresWorkspace" class="hidden w-full max-w-4xl mx-auto space-y-4">
+    <section id="view-scores" class="hidden min-w-0 w-full max-w-full overflow-x-hidden flex-1 flex flex-col justify-start space-y-3.5 sm:space-y-4 fade-in">
+      <div id="scoresWorkspace" class="hidden w-full min-w-0 max-w-4xl mx-auto space-y-4">
         <!-- Header thông tin học sinh (theo Ảnh 2) -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-navy-600/80 dark:border-blue-700 shadow-sm overflow-hidden">
+        <div class="min-w-0 bg-white dark:bg-slate-900 rounded-2xl border-2 border-navy-600/80 dark:border-blue-700 shadow-sm overflow-hidden">
           <div class="px-4 py-3.5 sm:px-5 sm:py-4 bg-gradient-to-r from-navy-900 via-navy-800 to-blue-700 text-white flex flex-wrap items-center justify-between gap-2">
             <div class="space-y-0.5">
               <div id="scoreStudentHeaderMain" class="text-sm sm:text-lg font-extrabold uppercase tracking-wide"></div>
@@ -844,7 +844,7 @@
     </section>
 
     <!-- ==================== ADMIN VIEW (GÓC QUẢN TRỊ GVCN) ==================== -->
-    <section id="view-admin" class="hidden space-y-4 sm:space-y-5 fade-in">
+    <section id="view-admin" class="hidden min-w-0 w-full max-w-full overflow-x-hidden space-y-4 sm:space-y-5 fade-in">
       <!-- Sub-tabs con cho nhóm Điểm & Phúc khảo -->
       <div id="adminSubGroupGradesBar" class="hidden flex items-center justify-center gap-2 bg-indigo-50/90 dark:bg-slate-900 p-1.5 rounded-2xl border border-indigo-200 dark:border-slate-700">
         <button type="button" onclick="switchAdminSubTab('scores')" id="admin-tab-scores"
@@ -870,7 +870,7 @@
       </div>
 
       <!-- ADMIN SUB 1: KHOẢN THU & LỊCH SỬ THU -->
-      <div id="admin-panel-fees" class="hidden space-y-4">
+      <div id="admin-panel-fees" class="hidden space-y-4 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2.5 bg-emerald-50/80 dark:bg-slate-900 rounded-2xl border-2 border-emerald-200 dark:border-slate-800 px-4 py-3.5 shadow-xs">
           <div class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
             Đợt thu hiện tại: <strong id="adminCurrentBatchLabel" class="text-navy-900 dark:text-blue-300"></strong>
@@ -938,28 +938,29 @@
       </div>
 
       <!-- ADMIN SUB 2: TKB CÁ NHÂN & DẠY THÊM -->
-      <div id="admin-panel-personal" class="space-y-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
-          <div class="text-center border-b border-indigo-200/80 dark:border-slate-800 pb-3">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">LỊCH GIẢNG DẠY CÁ NHÂN &amp; THỐNG KÊ DẠY THÊM</h3>
-            <p id="personalSheetSyncBadge" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium"></p>
+      <div id="admin-panel-personal" class="space-y-4 min-w-0">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-200 dark:border-slate-800 shadow-sm p-3 sm:p-5 space-y-3 sm:space-y-4 min-w-0">
+          <div class="text-center border-b border-indigo-200/80 dark:border-slate-800 pb-2.5 sm:pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white uppercase">LỊCH DẠY &amp; THỐNG KÊ</h3>
+            <p id="personalSheetSyncBadge" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5"></p>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-2">
-              <button onclick="switchPersonalMode('daily')" id="btnPersonalDaily" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">Chấm công theo Ngày</button>
-              <button onclick="switchPersonalMode('weekly')" id="btnPersonalWeekly" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">Tổng thể cả Tuần (T2–CN)</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
+            <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+              <button onclick="switchPersonalMode('daily')" id="btnPersonalDaily" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition">Chấm công</button>
+              <button onclick="switchPersonalMode('weekly')" id="btnPersonalWeekly" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition">Thống kê</button>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="shiftPersonalWeek(-1)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold">&larr; Tuần trước</button>
-              <span id="personalWeekRangeBadge" class="px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-300 dark:border-indigo-700 text-indigo-900 dark:text-indigo-200 text-xs font-extrabold flex items-center"></span>
-              <button onclick="shiftPersonalWeek(1)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-extrabold">Tuần sau &rarr;</button>
-              <button onclick="resetPersonalWeekToCurrent()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Tuần này</button>
-              <button onclick="openInsertExtraSessionForDay()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-extrabold">+ Chèn thêm buổi dạy</button>
+            <div class="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto min-w-0">
+              <div class="flex-1 sm:flex-initial min-w-0 flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <button onclick="shiftPersonalWeek(-1)" aria-label="Tuần trước" title="Tuần trước" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-extrabold">&larr;</button>
+                <button type="button" onclick="resetPersonalWeekToCurrent()" id="personalWeekRangeBadge" title="Bấm để quay về tuần hiện tại" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-center truncate transition"></button>
+                <button onclick="shiftPersonalWeek(1)" aria-label="Tuần sau" title="Tuần sau" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-extrabold">&rarr;</button>
+              </div>
+              <button onclick="openInsertExtraSessionForDay()" class="shrink-0 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold whitespace-nowrap shadow-xs">+ Thêm buổi</button>
             </div>
           </div>
 
-          <div id="personalDailyBox" class="space-y-4">
+          <div id="personalDailyBox" class="space-y-4 min-w-0">
             <div class="flex items-center justify-between bg-indigo-50/80 dark:bg-slate-800 p-3 rounded-xl border border-indigo-200 dark:border-slate-700">
               <button onclick="changePersonalDay(-1)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-indigo-200 dark:border-slate-600 text-xs sm:text-sm font-extrabold">&larr; Thứ trước</button>
               <span id="personalDayHeading" class="text-sm sm:text-base font-extrabold text-indigo-950 dark:text-blue-300 text-center"></span>
@@ -978,7 +979,7 @@
             </div>
           </div>
 
-          <div id="personalWeeklyBox" class="hidden space-y-3">
+          <div id="personalWeeklyBox" class="hidden space-y-3 min-w-0">
             <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
               <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800">Chính khóa Sáng</span>
               <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800">Chính khóa Chiều</span>
@@ -1009,7 +1010,7 @@
       </div>
 
       <!-- ADMIN SUB 3: THÔNG BÁO, LỊCH TUẦN, ẢNH & CÀI ĐẶT CỔNG -->
-      <div id="admin-panel-notice" class="hidden space-y-4">
+      <div id="admin-panel-notice" class="hidden space-y-4 min-w-0">
         <!-- THÔNG BÁO GHIM -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Nội dung chữ Thông báo ghim đầu trang</h3>
@@ -1231,7 +1232,7 @@
       </div>
 
       <!-- ADMIN SUB 4: QUẢN LÝ ĐIỂM THI & PHÚC KHẢO (SỬA/LƯU NHANH, NHẬP EXCEL, MÔN ĐỘNG) -->
-      <div id="admin-panel-scores" class="hidden space-y-4">
+      <div id="admin-panel-scores" class="hidden space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
             <div>
@@ -1320,7 +1321,7 @@
       </div>
 
       <!-- ADMIN SUB 5: ĐIỂM TỔNG KẾT HK1 - HK2 - CẢ NĂM -->
-      <div id="admin-panel-summary" class="hidden space-y-4">
+      <div id="admin-panel-summary" class="hidden space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
             <div>
@@ -1358,7 +1359,7 @@
       </div>
 
       <!-- ADMIN SUB 6: KẾT NỐI SHEET & PIN -->
-      <div id="admin-panel-settings" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-blue-200 dark:border-slate-800 shadow-sm p-5 space-y-5">
+      <div id="admin-panel-settings" class="hidden min-w-0 bg-white dark:bg-slate-900 rounded-2xl border-2 border-blue-200 dark:border-slate-800 shadow-sm p-3.5 sm:p-5 space-y-5">
         <div class="rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800 p-4 sm:p-5 space-y-3">
           <div>
             <h4 class="text-sm sm:text-base font-extrabold text-emerald-950 dark:text-emerald-200">TẢI 2 FILE EXCEL MẪU (.XLSX) ĐỦ 12 TAB CHUẨN V2.0</h4>
@@ -2359,6 +2360,8 @@
     let unpaidQrPollTimer = null;
     let adminSummaryLoaded = false;
     let adminSummaryPromise = null;
+    let studentSummaryLoaded = false;
+    let studentSummaryPromise = null;
 
     let syncDiagnostics = {
       classStatus: "pending",
@@ -2950,15 +2953,15 @@
         if (navEl) {
           const isHiddenTab = (t === "fees" && !appData.settings.showFeesTab) || (t === "scores" && !isScoresTabEffectivelyVisible());
           navEl.className = (t === tab
-            ? "flex-1 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap transition shrink-0 bg-navy-800 dark:bg-blue-600 text-white border-2 border-navy-800 dark:border-blue-500 shadow-sm"
-            : "flex-1 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap transition shrink-0 bg-blue-50/90 dark:bg-slate-800 text-navy-900 dark:text-slate-100 border-2 border-blue-300 dark:border-slate-600 hover:bg-blue-100 dark:hover:bg-slate-700 shadow-2xs") + (isHiddenTab ? " hidden" : "");
+            ? "flex-1 min-w-0 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap transition bg-navy-800 dark:bg-blue-600 text-white border-2 border-navy-800 dark:border-blue-500 shadow-sm"
+            : "flex-1 min-w-0 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap transition bg-blue-50/90 dark:bg-slate-800 text-navy-900 dark:text-slate-100 border-2 border-blue-300 dark:border-slate-600 hover:bg-blue-100 dark:hover:bg-slate-700 shadow-2xs") + (isHiddenTab ? " hidden" : "");
         }
       });
       const adminView = document.getElementById("view-admin");
       if (adminView) adminView.classList.add("hidden");
       updateSharedStudentAuthUI();
       updateUnpaidQrPollingState();
-      if ((tab === "fees" || tab === "scores") && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 25000) syncAllSheets(false);
+      if ((tab === "fees" || tab === "scores") && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 90000) syncAllSheets(false);
     }
 
     // ==================== ĐĂNG NHẬP DÙNG CHUNG CHO PH/HS (HỌ TÊN + MẬT KHẨU) ====================
@@ -3123,8 +3126,12 @@
       let matched = null;
 
       if (url) {
+        studentSummaryLoaded = false;
         if (!silent && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Đang kiểm tra & tải dữ liệu..."; }
-        const loginParams = { name: rawName, pw: rawPass, skipImages: "1" };
+        const hasCachedImg = Boolean(lastImageSig && ((appData.images && (appData.images.notice || appData.images.tkb || appData.images.work)) || lastImageSig === "empty"));
+        const loginParams = { name: rawName, pw: rawPass, skipSummary: "1" };
+        if (!silent || syncDiagnostics.classStatus === "ok" || hasCachedImg) loginParams.skipImages = "1";
+        if (hasCachedImg) loginParams.imgSig = lastImageSig;
         if (syncDiagnostics.classStatus === "ok") loginParams.lite = "1";
         const res = await fetchSheetJson(url, loginParams);
         if (!silent && submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Đăng nhập & Tra cứu ngay"; }
@@ -3141,6 +3148,7 @@
           }
         }
       } else {
+        studentSummaryLoaded = true;
         matched = (appData.students || []).find(s =>
           normalizePersonNameKey(s.name) === normInputKey &&
           String(s.password || "").trim() === rawPass
@@ -3181,11 +3189,42 @@
       updateSharedStudentAuthUI();
       updateUnpaidQrPollingState();
       if (!silent) showToast(`${matched.name} đã đăng nhập thành công!`);
+      if (url && !studentSummaryLoaded && appData.settings.showScoresTab !== false) {
+        if (currentMainTab === "scores" && studentScoreSubMode === "summary") {
+          ensureStudentSummaryLoaded(false);
+        } else {
+          setTimeout(() => {
+            if (!adminUnlocked && activeStudentStt && !studentSummaryLoaded) ensureStudentSummaryLoaded(false);
+          }, 400);
+        }
+      }
+    }
+
+    async function ensureStudentSummaryLoaded(showLoadingToast = false) {
+      if (studentSummaryLoaded || adminUnlocked || !activeStudentStt || !sessionStudentPass) return;
+      const st = (appData.students || []).find(s => Number(s.stt) === Number(activeStudentStt));
+      const classUrl = (appData.settings.scriptUrl || "").trim();
+      if (!st || !classUrl) return;
+      if (studentSummaryPromise) return studentSummaryPromise;
+      if (showLoadingToast) showToast("Đang tải điểm tổng kết...");
+      studentSummaryPromise = fetchSheetJson(classUrl, { name: st.name, pw: sessionStudentPass, scope: "student_summary" })
+        .then(res => {
+          if (res && res.ok && res.data && res.data.summaryData) {
+            applyClassSheetData(res.data, false, true);
+            studentSummaryLoaded = true;
+            saveAppData();
+            if (!adminUnlocked && activeStudentStt && currentMainTab === "scores") renderStudentScoresView();
+          }
+        })
+        .finally(() => { studentSummaryPromise = null; });
+      return studentSummaryPromise;
     }
 
     function clearSavedStudentCode() {
       activeStudentStt = null;
       sessionStudentPass = "";
+      studentSummaryLoaded = false;
+      studentSummaryPromise = null;
       localStorage.removeItem(SAVED_REMEMBER_KEY);
       localStorage.removeItem(SAVED_PASS_KEY);
       localStorage.removeItem(SAVED_USER_KEY);
@@ -3218,6 +3257,11 @@
         ? "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition flex items-center justify-center gap-1.5 bg-blue-100 dark:bg-blue-900/70 border-navy-700 dark:border-blue-400 text-navy-900 dark:text-white"
         : "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300";
       renderStudentScoresView();
+      if (!isExam && activeStudentStt && !studentSummaryLoaded && (appData.settings.scriptUrl || "").trim()) {
+        const tbody = document.getElementById("studentSummaryTableBody");
+        if (tbody) tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-xs font-bold text-slate-500">Đang tải bảng điểm tổng kết...</td></tr>`;
+        ensureStudentSummaryLoaded(false);
+      }
     }
 
     function selectStudentSummaryTerm(term) {
@@ -4790,6 +4834,7 @@
         if (Array.isArray(d.summaryData.HK2)) appData.summaryData.HK2 = ensureFullRosterInSummaryRecords(d.summaryData.HK2, "HK2", appData.students, !isAdminPayload);
         if (Array.isArray(d.summaryData.CaNam)) appData.summaryData.CaNam = ensureFullRosterInSummaryRecords(d.summaryData.CaNam, "CaNam", appData.students, !isAdminPayload);
         if (isAdminPayload) adminSummaryLoaded = true;
+        else if (isSingleOnly) studentSummaryLoaded = true;
       }
     }
 
@@ -4805,7 +4850,7 @@
       lastAutoSyncTimestamp = Date.now();
       const myEpoch = syncEpoch;
       const wasAdminReq = Boolean(adminUnlocked && sessionAdminPinHash);
-      const mustBypassCache = Boolean(manual || forceFresh || wasAdminReq);
+      const mustBypassCache = Boolean(manual || forceFresh);
 
       const run = async () => {
         const tasks = [];
@@ -4815,9 +4860,12 @@
           const activeStudentName = activeStudent ? activeStudent.name : (localStorage.getItem(SAVED_USER_KEY) || "");
           const activeStudentPw = sessionStudentPass || "";
           const classParams = wasAdminReq
-            ? { pinHash: sessionAdminPinHash }
-            : (activeStudentName && activeStudentPw ? { name: activeStudentName, pw: activeStudentPw } : {});
+            ? { pinHash: sessionAdminPinHash, skipSummary: (currentAdminSubTab !== "summary" ? "1" : "") }
+            : (activeStudentName && activeStudentPw
+              ? { name: activeStudentName, pw: activeStudentPw, skipSummary: (currentMainTab === "scores" && studentScoreSubMode === "summary") ? "" : "1" }
+              : {});
           if (mustBypassCache) classParams.fresh = "1";
+          else if ((wasAdminReq || (activeStudentName && activeStudentPw)) && syncDiagnostics.classStatus === "ok") classParams.lite = "1";
           const hasLocalImages = Boolean(appData.images && (appData.images.notice || appData.images.tkb || appData.images.work));
           const savedImgSig = lastImageSig || appData.settings.lastImageSig || "";
           if (!manual && savedImgSig && (hasLocalImages || savedImgSig === "empty")) {
@@ -5083,12 +5131,12 @@
     function openWeeklyWorkTab() { handleNavTabClick("schedule"); switchScheduleSubTab("work"); }
     function updateScheduleNavStyles() {
       const tkbActive = currentScheduleSubTab === "tkb";
-      const btnBase = "flex-1 py-2 sm:py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs sm:text-sm uppercase transition ";
+      const btnBase = "flex-1 min-w-0 py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg sm:rounded-xl border-2 font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap transition ";
       const btnOn = "bg-navy-800 dark:bg-blue-600 border-navy-800 text-white shadow-md";
       const btnOff = "bg-amber-50 dark:bg-slate-900 border-navy-700 text-navy-900 dark:text-slate-100";
       document.getElementById("btnTkbMain").className = btnBase + (tkbActive && currentTkbType === "main" ? btnOn : btnOff);
       document.getElementById("btnTkbBdhsg").className = btnBase + (tkbActive && currentTkbType === "bdhsg" ? btnOn : btnOff);
-      document.getElementById("sub-work").className = "flex-1 min-h-[3rem] px-4 py-2.5 rounded-2xl border-2 font-extrabold text-sm sm:text-base transition " + (!tkbActive ? btnOn : "bg-blue-100/70 dark:bg-slate-800 border-navy-700 text-navy-900 dark:text-slate-100");
+      document.getElementById("sub-work").className = "flex-1 min-w-0 px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 font-extrabold text-[11px] sm:text-base whitespace-nowrap transition " + (!tkbActive ? btnOn : "bg-blue-100/70 dark:bg-slate-800 border-navy-700 text-navy-900 dark:text-slate-100");
     }
     function selectScheduleTab(group, type) { if (group === "tkb") { currentTkbType = type || currentTkbType; switchScheduleSubTab("tkb"); switchTkbType(currentTkbType); } else switchScheduleSubTab("work"); }
     function switchScheduleSubTab(sub) { currentScheduleSubTab = sub; document.getElementById("schedule-tkb-panel").classList.toggle("hidden", sub !== "tkb"); document.getElementById("schedule-work-panel").classList.toggle("hidden", sub === "tkb"); updateScheduleNavStyles(); }
@@ -5327,8 +5375,8 @@
         const prevBtnText = verifyBtn ? verifyBtn.textContent : "";
         if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.textContent = "Đang xác thực & tải lịch..."; }
 
-        // Gửi song song cả 2 Sheet cùng lúc + bỏ qua DTB nặng & ảnh đã cache để mở khóa nhanh gấp đôi
-        const classParams = { pinHash: inputHash, fresh: "1", skipSummary: "1", skipImages: "1" };
+        // Gửi song song cả 2 Sheet cùng lúc (tận dụng ScriptCache & bỏ qua DTB nặng + ảnh đã cache)
+        const classParams = { pinHash: inputHash, skipSummary: "1", skipImages: "1" };
         if (syncDiagnostics.classStatus === "ok") classParams.lite = "1";
         const classReq = fetchSheetJson(classUrl, classParams);
         const personalReq = personalUrl ? fetchSheetJson(personalUrl, { pinHash: inputHash }) : Promise.resolve(null);
@@ -5452,8 +5500,8 @@
       ["personal", "notice", "grades", "finance"].forEach(g => {
         const grpBtn = document.getElementById(`admin-group-${g}`);
         if (grpBtn) grpBtn.className = g === activeGroup
-          ? "px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-navy-800 dark:bg-blue-600 text-white shadow-xs"
-          : "px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-blue-50";
+          ? "min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition bg-navy-800 dark:bg-blue-600 text-white shadow-xs"
+          : "min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-blue-50";
       });
 
       const gradesBar = document.getElementById("adminSubGroupGradesBar");
@@ -5472,8 +5520,8 @@
       renderAdminView();
       if (sub === "summary" && adminUnlocked && !adminSummaryLoaded && appData.settings.scriptUrl) {
         ensureAdminSummaryLoaded(true);
-      } else if ((sub === "scores" || sub === "summary") && adminUnlocked && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 60000) {
-        syncAllSheets(false, true);
+      } else if ((sub === "scores" || sub === "summary") && adminUnlocked && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 90000) {
+        syncAllSheets(false);
       }
     }
 
@@ -5750,8 +5798,12 @@
       const isDaily = mode === "daily";
       document.getElementById("personalDailyBox").classList.toggle("hidden", !isDaily);
       document.getElementById("personalWeeklyBox").classList.toggle("hidden", isDaily);
-      document.getElementById("btnPersonalDaily").className = isDaily ? "px-4 py-2.5 rounded-xl text-xs font-extrabold bg-navy-800 text-white" : "px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800";
-      document.getElementById("btnPersonalWeekly").className = !isDaily ? "px-4 py-2.5 rounded-xl text-xs font-extrabold bg-navy-800 text-white" : "px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800";
+      document.getElementById("btnPersonalDaily").className = isDaily
+        ? "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-navy-800 dark:bg-blue-600 text-white shadow-xs transition"
+        : "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition";
+      document.getElementById("btnPersonalWeekly").className = !isDaily
+        ? "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-navy-800 dark:bg-blue-600 text-white shadow-xs transition"
+        : "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition";
     }
     function changePersonalDay(delta) { personalDayIndex = (personalDayIndex + delta + 7) % 7; renderPersonalSchedule(); }
     function getIsoDateForWeekDay(targetDayIdx, offsetWeeks = 0) {
@@ -5819,8 +5871,15 @@
 
       const weekBadge = document.getElementById("personalWeekRangeBadge");
       if (weekBadge) {
-        const tag = personalTkbWeekOffset === 0 ? " (Tuần hiện tại)" : personalTkbWeekOffset > 0 ? " (Tuần tới)" : " (Tuần trước)";
-        weekBadge.textContent = `${getWeekRangeText(personalTkbWeekOffset)}${tag}`;
+        const mon = getMondayOfWeekOffset(personalTkbWeekOffset);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        const fmtDm = d => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+        const shortRange = `${fmtDm(mon)}–${fmtDm(sun)}`;
+        const tag = personalTkbWeekOffset === 0 ? " • Hiện tại" : " • Về nay";
+        weekBadge.textContent = `${shortRange}${tag}`;
+        weekBadge.className = personalTkbWeekOffset === 0
+          ? "flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-center truncate transition bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800"
+          : "flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold text-center truncate transition bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-700 hover:bg-indigo-100";
       }
       const syncBadge = document.getElementById("personalSheetSyncBadge");
       if (syncBadge) {
