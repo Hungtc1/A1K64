@@ -479,12 +479,12 @@
     <!-- ==================== TAB 2: LỊCH & TKB ==================== -->
     <section id="view-schedule" class="hidden min-w-0 w-full max-w-full overflow-x-hidden space-y-3.5 sm:space-y-5 fade-in">
       <div class="flex flex-row items-stretch gap-1.5 sm:gap-3 max-w-3xl mx-auto w-full min-w-0">
-        <div class="flex-[1.55] sm:flex-[1.6] min-w-0 flex items-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-1 sm:py-2 rounded-xl sm:rounded-2xl border-2 border-navy-700 dark:border-slate-500 bg-blue-100/70 dark:bg-slate-800/80">
-          <span class="hidden sm:inline font-extrabold text-sm sm:text-base text-navy-900 dark:text-slate-100 whitespace-nowrap pl-1">TKB lớp</span>
+        <div class="flex-[1.15] sm:flex-[1.5] min-w-0 flex items-stretch gap-1 sm:gap-2 p-1 sm:px-3 sm:py-2 rounded-xl sm:rounded-2xl border-2 border-navy-700 dark:border-slate-500 bg-blue-100/70 dark:bg-slate-800/80">
+          <span class="hidden sm:flex items-center font-extrabold text-sm sm:text-base text-navy-900 dark:text-slate-100 whitespace-nowrap pl-1">TKB lớp</span>
           <button onclick="selectScheduleTab('tkb','main')" id="btnTkbMain" class="flex-1 min-w-0"><span class="sm:hidden">TKB Chính</span><span class="hidden sm:inline">CHÍNH</span></button>
           <button onclick="selectScheduleTab('tkb','bdhsg')" id="btnTkbBdhsg" class="flex-1 min-w-0">BDHSG</button>
         </div>
-        <button onclick="selectScheduleTab('work')" id="sub-work" class="flex-1 min-w-0"><span class="sm:hidden">Lịch tuần</span><span class="hidden sm:inline">Lịch công tác tuần</span></button>
+        <button onclick="selectScheduleTab('work')" id="sub-work" class="flex-1 min-w-0">Lịch công tác tuần</button>
       </div>
 
       <div id="schedule-tkb-panel" class="space-y-3.5 sm:space-y-4">
@@ -939,16 +939,11 @@
 
       <!-- ADMIN SUB 2: TKB CÁ NHÂN & DẠY THÊM -->
       <div id="admin-panel-personal" class="space-y-4 min-w-0">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-200 dark:border-slate-800 shadow-sm p-3 sm:p-5 space-y-3 sm:space-y-4 min-w-0">
-          <div class="text-center border-b border-indigo-200/80 dark:border-slate-800 pb-2.5 sm:pb-3">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white uppercase">LỊCH DẠY &amp; THỐNG KÊ</h3>
-            <p id="personalSheetSyncBadge" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5"></p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
-            <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
-              <button onclick="switchPersonalMode('daily')" id="btnPersonalDaily" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition">Chấm công</button>
-              <button onclick="switchPersonalMode('weekly')" id="btnPersonalWeekly" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition">Thống kê</button>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-200 dark:border-slate-800 shadow-sm p-3 sm:p-5 space-y-3.5 min-w-0">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-indigo-200/80 dark:border-slate-800 pb-3 min-w-0">
+            <div class="text-center sm:text-left min-w-0">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white uppercase">LỊCH DẠY &amp; THỐNG KÊ</h3>
+              <p id="personalSheetSyncBadge" class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5"></p>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto min-w-0">
               <div class="flex-1 sm:flex-initial min-w-0 flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
@@ -960,50 +955,48 @@
             </div>
           </div>
 
-          <div id="personalDailyBox" class="space-y-4 min-w-0">
-            <div class="flex items-center justify-between bg-indigo-50/80 dark:bg-slate-800 p-3 rounded-xl border border-indigo-200 dark:border-slate-700">
-              <button onclick="changePersonalDay(-1)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-indigo-200 dark:border-slate-600 text-xs sm:text-sm font-extrabold">&larr; Thứ trước</button>
-              <span id="personalDayHeading" class="text-sm sm:text-base font-extrabold text-indigo-950 dark:text-blue-300 text-center"></span>
-              <button onclick="changePersonalDay(1)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-indigo-200 dark:border-slate-600 text-xs sm:text-sm font-extrabold">Thứ sau &rarr;</button>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start min-w-0">
+            <!-- BẢNG TRÁI (TRÊN KHI MỞ MOBILE): LỊCH DẠY TUẦN T2–CN -->
+            <div id="personalWeeklyBox" class="lg:col-span-8 min-w-0 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+              <div class="px-3 sm:px-3.5 py-2.5 bg-indigo-50/90 dark:bg-slate-800 border-b border-indigo-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                <h4 class="text-xs sm:text-sm font-extrabold text-indigo-950 dark:text-blue-200 uppercase truncate">Lịch dạy tuần (T2–CN)</h4>
+                <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0"><span class="sm:hidden">Chạm ô để chốt</span><span class="hidden sm:inline">Bấm vào ô để chấm công / chèn buổi</span></span>
+              </div>
+              <div class="overflow-x-auto custom-scroll">
+                <table id="personalWeeklyTable" class="w-full text-xs sm:text-sm border-collapse min-w-[620px] lg:min-w-0 text-center">
+                  <thead>
+                    <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 border-b-2 border-slate-300 dark:border-slate-600">
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600 w-24 sm:w-28">Khung giờ</th>
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 2</th>
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 3</th>
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 4</th>
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 5</th>
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 6</th>
+                      <th class="py-2 px-1.5 font-extrabold border-r border-slate-300 dark:border-slate-600">Thứ 7</th>
+                      <th class="py-2 px-1.5 font-extrabold bg-amber-100/80 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200">CN</th>
+                    </tr>
+                  </thead>
+                  <tbody id="personalWeeklyGrid" class="divide-y divide-slate-300 dark:divide-slate-700"></tbody>
+                </table>
+              </div>
             </div>
-            <div id="personalDaySessions" class="space-y-3.5"></div>
-            <div class="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800 p-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 id="tutoringSummaryHeading" class="text-sm font-extrabold text-emerald-900 dark:text-emerald-200 uppercase">Thống kê số buổi dạy thêm đã chốt</h4>
+
+            <!-- BẢNG PHẢI (DƯỚI KHI MỞ MOBILE): THỐNG KÊ SỐ BUỔI DẠY THÊM -->
+            <div id="personalSummaryBox" class="lg:col-span-4 min-w-0 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+              <div class="px-3.5 py-2 bg-emerald-50/95 dark:bg-emerald-950/50 border-b border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2">
+                <h4 id="tutoringSummaryHeading" class="text-xs sm:text-sm font-extrabold text-emerald-950 dark:text-emerald-200 uppercase">Thống kê dạy thêm</h4>
                 <select id="tutoringSummaryMonthSelect" onchange="renderTutoringSummary()"
-                  class="px-3 py-1.5 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-800 text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
-                  <option value="all">Tất cả các tháng</option>
+                  class="px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-800 text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
+                  <option value="all">Tất cả tháng</option>
                 </select>
               </div>
-              <div id="tutoringSummaryList" class="space-y-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200"></div>
-            </div>
-          </div>
-
-          <div id="personalWeeklyBox" class="hidden space-y-3 min-w-0">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-              <span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 border border-sky-200 dark:border-sky-800">Chính khóa Sáng</span>
-              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800">Chính khóa Chiều</span>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">Dạy thêm / Dạy bù</span>
-              <span class="px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-200 border border-purple-300 dark:border-purple-800">Thêm buổi dạy</span>
-              <span class="px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/50 text-orange-900 dark:text-orange-200 border border-orange-300 dark:border-orange-800">Dạy thay</span>
-              <span class="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-dashed border-slate-300 dark:border-slate-600">Ô trống = Giờ rảnh</span>
-            </div>
-            <div class="overflow-x-auto rounded-xl border-2 border-slate-400 dark:border-slate-600 shadow-xs">
-              <table class="w-full text-xs sm:text-sm border-collapse min-w-[820px] text-center">
-                <thead>
-                  <tr class="bg-slate-200/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-b-2 border-slate-400 dark:border-slate-600">
-                    <th class="py-2.5 px-2.5 font-extrabold border-r-2 border-slate-400 dark:border-slate-600 w-36">Khung giờ</th>
-                    <th class="py-2.5 px-2 font-extrabold border-r-2 border-slate-400 dark:border-slate-600">Thứ 2</th>
-                    <th class="py-2.5 px-2 font-extrabold border-r-2 border-slate-400 dark:border-slate-600">Thứ 3</th>
-                    <th class="py-2.5 px-2 font-extrabold border-r-2 border-slate-400 dark:border-slate-600">Thứ 4</th>
-                    <th class="py-2.5 px-2 font-extrabold border-r-2 border-slate-400 dark:border-slate-600">Thứ 5</th>
-                    <th class="py-2.5 px-2 font-extrabold border-r-2 border-slate-400 dark:border-slate-600">Thứ 6</th>
-                    <th class="py-2.5 px-2 font-extrabold border-r-2 border-slate-400 dark:border-slate-600">Thứ 7</th>
-                    <th class="py-2.5 px-2 font-extrabold bg-amber-100/80 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200">CN</th>
-                  </tr>
-                </thead>
-                <tbody id="personalWeeklyGrid" class="divide-y-2 divide-slate-400 dark:divide-slate-600"></tbody>
-              </table>
+              <div class="overflow-x-auto">
+                <table id="tutoringSummaryTable" class="w-full text-xs sm:text-sm border-collapse">
+                  <thead id="tutoringSummaryHead" class="bg-emerald-50/60 dark:bg-slate-800/80 text-emerald-950 dark:text-emerald-200 border-b border-emerald-200 dark:border-slate-700"></thead>
+                  <tbody id="tutoringSummaryBody" class="divide-y divide-emerald-100 dark:divide-slate-800"></tbody>
+                  <tfoot id="tutoringSummaryFoot" class="bg-emerald-100/75 dark:bg-emerald-950/50 font-extrabold text-emerald-950 dark:text-emerald-200 border-t-2 border-emerald-200 dark:border-emerald-800"></tfoot>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -2345,7 +2338,6 @@
     let editingSummaryStt = null;
     let studentScoreSubMode = "exam"; // exam | summary
     let studentSummaryTerm = "HK1";   // HK1 | HK2 | CaNam
-    let personalDayIndex = getTodayWeekIndexMonSun();
     let classTkbWeekOffset = 0;
     let personalTkbWeekOffset = 0;
     let weeklyWorkWeekOffset = 0;
@@ -4534,7 +4526,7 @@
     function shiftClassTkbWeek(delta) { classTkbWeekOffset += delta; renderScheduleView(); }
     function resetClassTkbWeekToCurrent() { classTkbWeekOffset = 0; renderScheduleView(); }
     function shiftPersonalWeek(delta) { personalTkbWeekOffset += delta; renderPersonalSchedule(); }
-    function resetPersonalWeekToCurrent() { personalTkbWeekOffset = 0; personalDayIndex = getTodayWeekIndexMonSun(); renderPersonalSchedule(); }
+    function resetPersonalWeekToCurrent() { personalTkbWeekOffset = 0; renderPersonalSchedule(); }
     function shiftWeeklyWorkWeek(delta) { weeklyWorkWeekOffset += delta; renderScheduleView(); }
     function resetWeeklyWorkWeekToCurrent() { weeklyWorkWeekOffset = 0; renderScheduleView(); }
 
@@ -5131,12 +5123,12 @@
     function openWeeklyWorkTab() { handleNavTabClick("schedule"); switchScheduleSubTab("work"); }
     function updateScheduleNavStyles() {
       const tkbActive = currentScheduleSubTab === "tkb";
-      const btnBase = "flex-1 min-w-0 py-1.5 sm:py-2.5 px-1.5 sm:px-3 rounded-lg sm:rounded-xl border-2 font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap transition ";
+      const btnBase = "flex-1 min-w-0 h-full flex items-center justify-center py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg sm:rounded-xl border-2 font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap transition ";
       const btnOn = "bg-navy-800 dark:bg-blue-600 border-navy-800 text-white shadow-md";
       const btnOff = "bg-amber-50 dark:bg-slate-900 border-navy-700 text-navy-900 dark:text-slate-100";
       document.getElementById("btnTkbMain").className = btnBase + (tkbActive && currentTkbType === "main" ? btnOn : btnOff);
       document.getElementById("btnTkbBdhsg").className = btnBase + (tkbActive && currentTkbType === "bdhsg" ? btnOn : btnOff);
-      document.getElementById("sub-work").className = "flex-1 min-w-0 px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 font-extrabold text-[11px] sm:text-base whitespace-nowrap transition " + (!tkbActive ? btnOn : "bg-blue-100/70 dark:bg-slate-800 border-navy-700 text-navy-900 dark:text-slate-100");
+      document.getElementById("sub-work").className = "flex-1 min-w-0 flex items-center justify-center px-1.5 sm:px-4 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 font-extrabold text-[11px] sm:text-base whitespace-nowrap transition " + (!tkbActive ? btnOn : "bg-blue-100/70 dark:bg-slate-800 border-navy-700 text-navy-900 dark:text-slate-100");
     }
     function selectScheduleTab(group, type) { if (group === "tkb") { currentTkbType = type || currentTkbType; switchScheduleSubTab("tkb"); switchTkbType(currentTkbType); } else switchScheduleSubTab("work"); }
     function switchScheduleSubTab(sub) { currentScheduleSubTab = sub; document.getElementById("schedule-tkb-panel").classList.toggle("hidden", sub !== "tkb"); document.getElementById("schedule-work-panel").classList.toggle("hidden", sub === "tkb"); updateScheduleNavStyles(); }
@@ -5794,18 +5786,6 @@
 
     // ==================== ADMIN TAB 2: TKB CÁ NHÂN ====================
     let activeCellContext = null, selectedOverrideType = "THEM_BUOI";
-    function switchPersonalMode(mode) {
-      const isDaily = mode === "daily";
-      document.getElementById("personalDailyBox").classList.toggle("hidden", !isDaily);
-      document.getElementById("personalWeeklyBox").classList.toggle("hidden", isDaily);
-      document.getElementById("btnPersonalDaily").className = isDaily
-        ? "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-navy-800 dark:bg-blue-600 text-white shadow-xs transition"
-        : "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition";
-      document.getElementById("btnPersonalWeekly").className = !isDaily
-        ? "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-navy-800 dark:bg-blue-600 text-white shadow-xs transition"
-        : "py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-700 transition";
-    }
-    function changePersonalDay(delta) { personalDayIndex = (personalDayIndex + delta + 7) % 7; renderPersonalSchedule(); }
     function getIsoDateForWeekDay(targetDayIdx, offsetWeeks = 0) {
       const mon = getMondayOfWeekOffset(offsetWeeks);
       const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + targetDayIdx);
@@ -5851,17 +5831,38 @@
       });
       const rates = (ps.rates && typeof ps.rates === "object") ? ps.rates : {};
       const entries = Object.entries(counts);
+      const hasRates = entries.some(([g]) => Number(rates[g] || 0) > 0);
+      let totalSessions = 0;
       let grandTotalMoney = 0;
-      const listHtml = entries.length === 0
-        ? `<p class="text-xs text-slate-500">Chưa có buổi dạy thêm được chốt${filterMonth === "all" ? "" : ` tháng ${escapeHtml(filterMonth)}`}.</p>`
-        : entries.map(([g, c]) => {
+
+      const headEl = document.getElementById("tutoringSummaryHead");
+      const bodyEl = document.getElementById("tutoringSummaryBody");
+      const footEl = document.getElementById("tutoringSummaryFoot");
+      if (headEl) {
+        headEl.innerHTML = `<tr><th class="py-2 px-3 text-left font-extrabold">Nhóm / Lớp</th><th class="py-2 px-3 text-center font-extrabold w-24">Số buổi</th>${hasRates ? `<th class="py-2 px-3 text-right font-extrabold">Thành tiền</th>` : ""}</tr>`;
+      }
+      if (bodyEl) {
+        if (entries.length === 0) {
+          bodyEl.innerHTML = `<tr><td colspan="${hasRates ? 3 : 2}" class="py-4 px-3 text-center text-xs text-slate-500">Chưa có buổi dạy thêm được chốt${filterMonth === "all" ? "" : ` tháng ${escapeHtml(filterMonth)}`}.</td></tr>`;
+        } else {
+          bodyEl.innerHTML = entries.map(([g, c]) => {
+            totalSessions += c;
             const unitRate = Number(rates[g] || 0);
             const subMoney = unitRate > 0 ? unitRate * c : 0;
             grandTotalMoney += subMoney;
-            return `<div class="flex flex-wrap justify-between gap-2 text-xs sm:text-sm"><span>• Nhóm <strong>${escapeHtml(g)}</strong>:</span><span class="font-extrabold text-emerald-700">${c} buổi${subMoney > 0 ? ` (${formatCurrency(subMoney)})` : ""}</span></div>`;
-          }).join("") + (grandTotalMoney > 0 ? `<div class="pt-1.5 mt-1.5 border-t border-emerald-200 dark:border-emerald-800 flex justify-between text-xs sm:text-sm font-extrabold text-emerald-900 dark:text-emerald-200"><span>Tổng dự kiến:</span><span>${formatCurrency(grandTotalMoney)}</span></div>` : "");
-      const listEl = document.getElementById("tutoringSummaryList");
-      if (listEl) listEl.innerHTML = listHtml;
+            return `<tr class="hover:bg-emerald-50/40 dark:hover:bg-slate-800/40">
+              <td class="py-2 px-3 font-bold text-slate-900 dark:text-slate-100">${escapeHtml(g)}</td>
+              <td class="py-2 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">${c} buổi</td>
+              ${hasRates ? `<td class="py-2 px-3 text-right font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">${subMoney > 0 ? escapeHtml(formatCurrency(subMoney)) : "—"}</td>` : ""}
+            </tr>`;
+          }).join("");
+        }
+      }
+      if (footEl) {
+        footEl.innerHTML = entries.length > 0
+          ? `<tr><td class="py-2 px-3">Tổng cộng</td><td class="py-2 px-3 text-center text-emerald-800 dark:text-emerald-200 whitespace-nowrap">${totalSessions} buổi</td>${hasRates ? `<td class="py-2 px-3 text-right whitespace-nowrap">${grandTotalMoney > 0 ? escapeHtml(formatCurrency(grandTotalMoney)) : "—"}</td>` : ""}</tr>`
+          : "";
+      }
     }
 
     function renderPersonalSchedule() {
@@ -5888,27 +5889,6 @@
           : "";
       }
 
-      const dayName = ps.dayNames[personalDayIndex] || "Thứ 2", dateStr = getFormattedDateForWeekDay(personalDayIndex, personalTkbWeekOffset);
-      const dayIso = getIsoDateForWeekDay(personalDayIndex, personalTkbWeekOffset);
-      document.getElementById("personalDayHeading").textContent = `${dayName} (${dateStr})`;
-
-      document.getElementById("personalDaySessions").innerHTML = ["Sáng", "Chiều", "Tối"].map(pName => {
-        const items = [];
-        rows.forEach((row, rIdx) => {
-          const val = (row.cells[personalDayIndex] || "").trim(), ov = getCellOverride(rIdx, personalDayIndex, dayIso);
-          if (val && row.period === pName) items.push({ rIdx, label: row.label, kind: row.kind, value: val, overrideType: null });
-          if (ov && row.period === pName) {
-            const meta = getOverrideBadgeMeta(ov.type);
-            items.push({ rIdx, label: `${row.label} (${meta.shortLabel})`, kind: meta.isTutoring ? "DAY_THEM" : "CHINH_KHOA", value: ov.text, overrideType: ov.type });
-          }
-        });
-        return `<div class="p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 space-y-2"><h4 class="text-xs font-extrabold uppercase text-slate-600 dark:text-slate-300">Buổi ${pName}</h4>${items.length === 0 ? `<p class="text-xs text-slate-400">Không có tiết.</p>` : items.map(it => {
-          if (it.kind === "CHINH_KHOA") return `<div class="flex justify-between p-2 rounded-lg bg-blue-50/70 dark:bg-slate-800 text-xs font-bold"><span>${escapeHtml(it.label)}</span><span>${escapeHtml(it.value)}</span></div>`;
-          const st = getTutoringLogStatus(dateStr, it.label, it.value);
-          return `<div class="p-3 rounded-xl border border-emerald-300 space-y-2"><div class="flex justify-between items-center gap-2 text-xs font-extrabold"><span class="cursor-pointer hover:underline" onclick="openWeeklyCellModal(${it.rIdx},${personalDayIndex},false)">${escapeHtml(it.label)} • ${escapeHtml(it.value)}</span><div class="flex items-center gap-2"><span class="${st === "YES" ? "text-emerald-700" : st === "NO" ? "text-rose-600" : "text-slate-400"}">${st === "YES" ? "✓ Có dạy" : st === "NO" ? "✕ Nghỉ" : "Chưa chốt"}</span><button type="button" onclick="openWeeklyCellModal(${it.rIdx},${personalDayIndex},false)" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-extrabold hover:bg-slate-200">Thao tác</button></div></div><div class="flex gap-2"><button onclick="logTutoringSession('${dateStr}','${escapeHtml(dayName)}','${escapeHtml(it.label)}','${escapeHtml(it.value)}','YES')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold ${st === "YES" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-800"}">✓ Có dạy</button><button onclick="logTutoringSession('${dateStr}','${escapeHtml(dayName)}','${escapeHtml(it.label)}','${escapeHtml(it.value)}','NO')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold ${st === "NO" ? "bg-rose-600 text-white" : "bg-rose-50 text-rose-800"}">✕ Không dạy</button></div></div>`;
-        }).join("")}</div>`;
-      }).join("");
-
       renderTutoringSummary();
 
       document.getElementById("personalWeeklyGrid").innerHTML = rows.map((row, rIdx) => {
@@ -5916,7 +5896,7 @@
         const isSectionBoundary = rIdx > 0 && rows[rIdx - 1].kind !== row.kind;
         return `
           <tr class="${isSectionBoundary ? "border-t-[3px] border-t-slate-500 dark:border-t-slate-400" : ""}">
-            <td class="py-2.5 px-2.5 text-center font-extrabold text-xs sm:text-sm border-r-2 border-slate-400 dark:border-slate-600 ${isTutoringRow ? "bg-emerald-50/85 dark:bg-emerald-950/35 text-emerald-950 dark:text-emerald-200" : "bg-slate-100/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100"}">${escapeHtml(row.label)}</td>
+            <td class="py-2 px-1.5 text-center font-extrabold text-xs sm:text-sm border-r border-slate-300 dark:border-slate-600 whitespace-nowrap ${isTutoringRow ? "bg-emerald-50/85 dark:bg-emerald-950/35 text-emerald-950 dark:text-emerald-200" : "bg-slate-100/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100"}">${escapeHtml(row.label)}</td>
             ${row.cells.map((cell, dIdx) => {
               const val = (cell || "").trim();
               const cellIso = getIsoDateForWeekDay(dIdx, personalTkbWeekOffset);
@@ -5952,7 +5932,7 @@
                   : "";
                 innerHtml = `${val ? `<div class="text-[11px] font-bold opacity-70 mb-0.5">${escapeHtml(val)}</div>` : ""}<div>${ovTag}</div><div class="font-extrabold text-xs sm:text-sm ${meta.textClass}">${escapeHtml(ov.text)}</div>${ovStatusBadge}`;
               }
-              return `<td onclick="openWeeklyCellModal(${rIdx},${dIdx},false)" title="Bấm để chấm công hoặc chèn thêm buổi dạy, dạy bù, dạy thay" class="cursor-pointer py-2.5 px-2 text-center border-r-2 last:border-r-0 border-slate-400 dark:border-slate-600 ${cellBg} hover:ring-2 hover:ring-inset hover:ring-indigo-500 transition">${innerHtml}</td>`;
+              return `<td onclick="openWeeklyCellModal(${rIdx},${dIdx},false)" title="Bấm để chấm công hoặc chèn thêm buổi dạy, dạy bù, dạy thay" class="cursor-pointer py-2 px-1.5 text-center border-r last:border-r-0 border-slate-300 dark:border-slate-600 ${cellBg} hover:ring-2 hover:ring-inset hover:ring-indigo-500 transition">${innerHtml}</td>`;
             }).join("")}
           </tr>
         `;
@@ -5963,7 +5943,7 @@
       const rows = getEffectivePersonalRows(getIsoDate(getMondayOfWeekOffset(personalTkbWeekOffset)));
       let defaultRowIdx = rows.findIndex(r => r.kind === "DAY_THEM");
       if (defaultRowIdx < 0) defaultRowIdx = 0;
-      openWeeklyCellModal(defaultRowIdx, personalDayIndex, true);
+      openWeeklyCellModal(defaultRowIdx, getTodayWeekIndexMonSun(), true);
     }
     function handleCellPickerChanged() { openWeeklyCellModal(Number(document.getElementById("cellModalRowSelect").value || 0), Number(document.getElementById("cellModalDaySelect").value || 0), true); }
     function openWeeklyCellModal(rIdx, dIdx, showPickers) {
@@ -6678,7 +6658,6 @@
       updateAdminHeaderLockUI();
       switchScheduleSubTab("tkb");
       switchTkbType("main");
-      switchPersonalMode("daily");
       switchScoreSubMode("exam");
       const startTab = appData.settings.defaultLandingTab || "today";
       switchMainTab(startTab);
