@@ -101,9 +101,11 @@
     #desktopClassTkbTable th, #desktopClassTkbTable td { border-right: 1px solid #93c5fd; border-bottom: 1px solid #cbd5e1; }
     #desktopClassTkbTable th:last-child, #desktopClassTkbTable td:last-child { border-right: 0; }
     #desktopClassTkbTable tbody tr:last-child td { border-bottom: 0; }
-    #desktopClassTkbTable tbody tr.tkb-section-start td { border-top: 1px solid #94a3b8; }
+    #desktopClassTkbTable td.tkb-buoi-cell { width: 42px; min-width: 42px; padding: 6px 4px; font-weight: 800; letter-spacing: 0.03em; vertical-align: middle; text-align: center; }
+    #desktopClassTkbTable .tkb-vertical-word { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    #desktopClassTkbTable tbody tr.tkb-gap-break td { background: #e2e8f0; height: 6px; padding: 0; border-right: 0; border-bottom: 1.5px solid #94a3b8; }
     html.dark #desktopClassTkbTable th, html.dark #desktopClassTkbTable td { border-right-color: #3b82f6; border-bottom-color: #334155; }
-    html.dark #desktopClassTkbTable tbody tr.tkb-section-start td { border-top-color: #64748b; }
+    html.dark #desktopClassTkbTable tbody tr.tkb-gap-break td { background: #334155; border-bottom-color: #64748b; }
 
     #tutoringSummaryTable { border-collapse: separate; border-spacing: 0; }
     #tutoringSummaryTable th:not(:last-child),
@@ -2808,6 +2810,58 @@
         textCls: "text-sky-950 dark:text-sky-100"
       };
     }
+    function getClassTkbPeriodTheme(period) {
+      if (period === "THEM") {
+        return {
+          buoiLabel: "★ HỌC THÊM",
+          shortBuoiHtml: "★<br>Thêm",
+          buoiCellCls: "tkb-buoi-cell bg-emerald-600 dark:bg-emerald-700 text-white border-r-2 border-emerald-700 dark:border-emerald-500",
+          bannerCls: "bg-emerald-600 dark:bg-emerald-700 text-white",
+          labelBg: "bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200",
+          emptyBg: "bg-emerald-50/50 dark:bg-emerald-950/20",
+          filledBg: "bg-emerald-50 dark:bg-emerald-900/40",
+          textCls: "text-emerald-950 dark:text-emerald-100"
+        };
+      }
+      if (period === "CHIEU") {
+        return {
+          buoiLabel: "🌤 BUỔI CHIỀU",
+          shortBuoiHtml: "🌤<br>Chiều",
+          buoiCellCls: "tkb-buoi-cell bg-orange-600 dark:bg-orange-700 text-white border-r-2 border-orange-700 dark:border-orange-500",
+          bannerCls: "bg-orange-600 dark:bg-orange-700 text-white",
+          labelBg: "bg-orange-100/85 dark:bg-orange-950/55 text-orange-950 dark:text-orange-200",
+          emptyBg: "bg-orange-50/45 dark:bg-orange-950/20",
+          filledBg: "bg-orange-50 dark:bg-orange-900/35",
+          textCls: "text-orange-950 dark:text-orange-100"
+        };
+      }
+      return {
+        buoiLabel: "☀ BUỔI SÁNG",
+        shortBuoiHtml: "☀<br>Sáng",
+        buoiCellCls: "tkb-buoi-cell bg-sky-600 dark:bg-sky-700 text-white border-r-2 border-sky-700 dark:border-sky-500",
+        bannerCls: "bg-sky-600 dark:bg-sky-700 text-white",
+        labelBg: "bg-sky-100/85 dark:bg-sky-950/55 text-sky-950 dark:text-sky-200",
+        emptyBg: "bg-sky-50/45 dark:bg-sky-950/20",
+        filledBg: "bg-sky-50 dark:bg-sky-900/35",
+        textCls: "text-sky-950 dark:text-sky-100"
+      };
+    }
+    function groupTkbRowsByPeriod(rowLabels = [], times = [], minLen = 0) {
+      const len = Math.max(minLen, rowLabels.length, times.length);
+      const groups = [];
+      for (let i = 0; i < len; i++) {
+        const period = classifyTkbRowPeriod(rowLabels[i], times[i], i, rowLabels);
+        const timeStr = String(times[i] || "").trim();
+        const last = groups[groups.length - 1];
+        if (last && last.period === period) {
+          last.indices.push(i);
+          if (timeStr) last.times.push(timeStr);
+        } else {
+          groups.push({ period, indices: [i], times: timeStr ? [timeStr] : [] });
+        }
+      }
+      return groups;
+    }
     function formatCurrency(num) { return Number(num || 0).toLocaleString("vi-VN") + "\u00A0đ"; }
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";
@@ -5156,20 +5210,24 @@
       } else {
         document.getElementById("todayTkbHeading").textContent = `${dayObj.name} (${getTodayFormattedDate()})`;
         const todayLabels = activeTkb.rowLabels || [];
-        document.getElementById("todayTkbBody").innerHTML = `<div class="rounded-xl border border-slate-300 dark:border-slate-600 overflow-hidden">${dayObj.lessons.map((subj, idx) => {
-          const period = classifyTkbRowPeriod(todayLabels[idx], activeTkb.times && activeTkb.times[idx], idx, todayLabels);
-          const theme = getTkbPeriodTheme(period);
-          const hasSubj = String(subj || "").trim() && String(subj || "").trim() !== "—" && String(subj || "").trim() !== "-";
-          const prevPeriod = idx > 0 ? classifyTkbRowPeriod(todayLabels[idx - 1], activeTkb.times && activeTkb.times[idx - 1], idx - 1, todayLabels) : period;
-          const borderTopCls = idx > 0 ? (period !== prevPeriod ? "border-t border-slate-400/80 dark:border-slate-500" : "border-t border-slate-300 dark:border-slate-700") : "";
-          return `
-          <div class="grid grid-cols-[8.25rem_1fr] items-stretch ${borderTopCls}">
-            <div class="px-2.5 py-2.5 ${theme.labelBg} border-r border-blue-300 dark:border-blue-700/70 flex items-center justify-center gap-1.5 text-xs font-extrabold">
-              <span class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/70 border border-current/15">${escapeHtml(todayLabels[idx] || `Tiết ${idx + 1}`)}</span>
-              <span class="font-mono text-slate-600 dark:text-slate-400">${escapeHtml(activeTkb.times[idx] || "")}</span>
-            </div>
-            <div class="px-3 py-2.5 text-sm sm:text-base font-extrabold text-center flex items-center justify-center ${hasSubj ? `${theme.filledBg} ${theme.textCls}` : `${theme.emptyBg} text-slate-400 dark:text-slate-500`}">${escapeHtml(subj || "—")}</div>
-          </div>`;
+        const todayTimes = activeTkb.times || [];
+        const todayGroups = groupTkbRowsByPeriod(todayLabels, todayTimes, (dayObj.lessons || []).length);
+        document.getElementById("todayTkbBody").innerHTML = `<div class="rounded-xl border border-slate-300 dark:border-slate-600 overflow-hidden">${todayGroups.map(grp => {
+          const cTheme = getClassTkbPeriodTheme(grp.period);
+          const timeRange = grp.times.length >= 2 ? `${grp.times[0]} – ${grp.times[grp.times.length - 1]}` : (grp.times[0] || "");
+          const rowsHtml = grp.indices.map(idx => {
+            const subj = (dayObj.lessons && dayObj.lessons[idx]) || "";
+            const hasSubj = String(subj).trim() && String(subj).trim() !== "—" && String(subj).trim() !== "-";
+            return `
+            <div class="grid grid-cols-[8.25rem_1fr] items-stretch border-t border-slate-300 dark:border-slate-700">
+              <div class="px-2.5 py-2 ${cTheme.labelBg} border-r border-blue-300 dark:border-blue-700/70 flex items-center justify-center gap-1.5 text-xs font-extrabold">
+                <span class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/70 border border-current/15">${escapeHtml(todayLabels[idx] || `Tiết ${idx + 1}`)}</span>
+                <span class="font-mono text-slate-600 dark:text-slate-400">${escapeHtml(todayTimes[idx] || "")}</span>
+              </div>
+              <div class="px-3 py-2 text-sm sm:text-base font-extrabold text-center flex items-center justify-center ${hasSubj ? `${cTheme.filledBg} ${cTheme.textCls}` : `${cTheme.emptyBg} text-slate-400 dark:text-slate-500`}">${escapeHtml(subj || "—")}</div>
+            </div>`;
+          }).join("");
+          return `<div class="px-3 py-1.5 ${cTheme.bannerCls} flex items-center justify-between gap-2 text-xs font-extrabold"><span>${cTheme.buoiLabel}</span>${timeRange ? `<span class="font-mono text-[11px] opacity-95">${escapeHtml(timeRange)}</span>` : ""}</div>${rowsHtml}`;
         }).join("")}</div>`;
         document.getElementById("todayAfternoonNote").textContent = dayObj.afternoon || `Lịch học chính khóa ${sessionText.toLowerCase()} tại lớp`;
       }
@@ -5241,22 +5299,25 @@
       document.getElementById("mobileDayPills").innerHTML = days.map((d, idx) => `<button onclick="selectMobileDay(${idx})" class="py-2 rounded-xl text-xs font-extrabold border-2 ${idx === selectedMobileDay ? "bg-navy-800 text-white border-navy-800" : (isCur && idx === todayIdx ? "bg-amber-100 border-amber-400 text-amber-950" : "bg-white dark:bg-slate-800 border-slate-300")}">${escapeHtml(d.short)}</button>`).join("");
       const activeDay = days[selectedMobileDay] || days[0];
       const isMobileToday = isCur && selectedMobileDay === todayIdx;
-      const mobileRowsHtml = (activeDay.lessons || []).map((s, i) => {
-        const period = classifyTkbRowPeriod(rowLabels[i], times[i], i, rowLabels);
-        const theme = getTkbPeriodTheme(period);
-        const prevPeriod = i > 0 ? classifyTkbRowPeriod(rowLabels[i - 1], times[i - 1], i - 1, rowLabels) : period;
-        const topBorderCls = i > 0 ? (period !== prevPeriod ? "border-t border-slate-400/80 dark:border-slate-500" : "border-t border-slate-300 dark:border-slate-700") : "";
-        const hasLesson = String(s || "").trim() && String(s || "").trim() !== "—" && String(s || "").trim() !== "-";
-        return `
-          <div class="grid grid-cols-[7.75rem_1fr] items-stretch ${topBorderCls}">
-            <div class="px-2.5 py-2 border-r border-blue-300 dark:border-blue-700/70 flex flex-col justify-center ${theme.labelBg}">
-              <span class="text-xs font-extrabold">${escapeHtml(rowLabels[i] || `Tiết ${i + 1}`)}</span>
-              ${times[i] ? `<span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${escapeHtml(times[i])}</span>` : ""}
-            </div>
-            <div class="px-3 py-2 flex items-center justify-between gap-2 text-sm font-extrabold ${hasLesson ? `${theme.filledBg} ${theme.textCls}` : `${theme.emptyBg} text-slate-400 dark:text-slate-500`}">
-              <span>${escapeHtml(s || "—")}</span>
-            </div>
-          </div>`;
+      const schedGroups = groupTkbRowsByPeriod(rowLabels, times, (activeDay.lessons || []).length);
+      const mobileRowsHtml = schedGroups.map(grp => {
+        const cTheme = getClassTkbPeriodTheme(grp.period);
+        const timeRange = grp.times.length >= 2 ? `${grp.times[0]} – ${grp.times[grp.times.length - 1]}` : (grp.times[0] || "");
+        const grpRowsHtml = grp.indices.map(i => {
+          const s = (activeDay.lessons && activeDay.lessons[i]) || "";
+          const hasLesson = String(s).trim() && String(s).trim() !== "—" && String(s).trim() !== "-";
+          return `
+            <div class="grid grid-cols-[7.75rem_1fr] items-stretch border-t border-slate-300 dark:border-slate-700">
+              <div class="px-2.5 py-2 border-r border-blue-300 dark:border-blue-700/70 flex flex-col justify-center ${cTheme.labelBg}">
+                <span class="text-xs font-extrabold">${escapeHtml(rowLabels[i] || `Tiết ${i + 1}`)}</span>
+                ${times[i] ? `<span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${escapeHtml(times[i])}</span>` : ""}
+              </div>
+              <div class="px-3 py-2 flex items-center justify-between gap-2 text-sm font-extrabold ${hasLesson ? `${cTheme.filledBg} ${cTheme.textCls}` : `${cTheme.emptyBg} text-slate-400 dark:text-slate-500`}">
+                <span>${escapeHtml(s || "—")}</span>
+              </div>
+            </div>`;
+        }).join("");
+        return `<div class="px-3 py-1.5 ${cTheme.bannerCls} flex items-center justify-between gap-2 text-xs font-extrabold"><span>${cTheme.buoiLabel}</span>${timeRange ? `<span class="font-mono text-[11px] opacity-95">${escapeHtml(timeRange)}</span>` : ""}</div>${grpRowsHtml}`;
       }).join("");
       document.getElementById("mobileDayCard").innerHTML = `
         <div class="px-3 py-2.5 font-extrabold text-base border-b ${isMobileToday ? "bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 text-amber-950 dark:text-amber-200" : "bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"} flex items-center justify-between gap-2">
@@ -5265,19 +5326,25 @@
         </div>
         <div>${mobileRowsHtml}</div>`;
 
-      document.getElementById("desktopTkbHead").innerHTML = `<th class="py-3 px-3">Tiết / Giờ</th>` + days.map((d, idx) => `<th class="py-3 px-3 ${isCur && idx === todayIdx ? "bg-amber-100 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200" : ""}">${escapeHtml(d.name)}</th>`).join("");
-      document.getElementById("desktopTkbBody").innerHTML = times.map((t, rIdx) => {
-        const period = classifyTkbRowPeriod(rowLabels[rIdx], t, rIdx, rowLabels);
-        const theme = getTkbPeriodTheme(period);
-        const prevPeriod = rIdx > 0 ? classifyTkbRowPeriod(rowLabels[rIdx - 1], times[rIdx - 1], rIdx - 1, rowLabels) : period;
-        const isSectionStart = rIdx > 0 && period !== prevPeriod;
-        return `<tr class="${isSectionStart ? "tkb-section-start" : ""}"><td class="py-2.5 px-3 font-extrabold ${theme.labelBg}">${escapeHtml(rowLabels[rIdx] || `Tiết ${rIdx + 1}`)}<div class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(t)}</div></td>${days.map((d, cIdx) => {
-          const val = d.lessons[rIdx];
-          const hasLesson = String(val || "").trim() && String(val || "").trim() !== "—" && String(val || "").trim() !== "-";
-          const cellBg = hasLesson ? `${theme.filledBg} ${theme.textCls}` : `${theme.emptyBg} text-slate-400 dark:text-slate-500`;
-          const todayOverlay = (isCur && cIdx === todayIdx) ? "shadow-[inset_0_0_0_999px_rgba(254,243,199,0.38)]" : "";
-          return `<td class="py-2.5 px-3 font-bold ${cellBg} ${todayOverlay}">${escapeHtml(val || "—")}</td>`;
-        }).join("")}</tr>`;
+      document.getElementById("desktopTkbHead").innerHTML = `<th class="py-3 px-1.5 w-10 sm:w-11 text-center">Buổi</th><th class="py-3 px-2.5">Tiết / Giờ</th>` + days.map((d, idx) => `<th class="py-3 px-3 ${isCur && idx === todayIdx ? "bg-amber-100 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 border-b-2 border-amber-400" : ""}">${escapeHtml(d.name)}</th>`).join("");
+      const desktopGroups = groupTkbRowsByPeriod(rowLabels, times, times.length);
+      document.getElementById("desktopTkbBody").innerHTML = desktopGroups.map((grp, gIdx) => {
+        const cTheme = getClassTkbPeriodTheme(grp.period);
+        const gapRowHtml = gIdx > 0 ? `<tr class="tkb-gap-break"><td colspan="${2 + days.length}"></td></tr>` : "";
+        const grpRowsHtml = grp.indices.map((rIdx, posInGrp) => {
+          const t = times[rIdx] || "";
+          const buoiTd = posInGrp === 0
+            ? `<td rowspan="${grp.indices.length}" class="${cTheme.buoiCellCls}">${grp.indices.length >= 3 ? `<span class="tkb-vertical-word">${cTheme.buoiLabel}</span>` : `<span class="text-[11px] font-extrabold leading-tight block">${cTheme.shortBuoiHtml}</span>`}</td>`
+            : "";
+          return `<tr>${buoiTd}<td class="py-2.5 px-2.5 font-extrabold ${cTheme.labelBg}">${escapeHtml(rowLabels[rIdx] || `Tiết ${rIdx + 1}`)}<div class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(t)}</div></td>${days.map((d, cIdx) => {
+            const val = d.lessons[rIdx];
+            const hasLesson = String(val || "").trim() && String(val || "").trim() !== "—" && String(val || "").trim() !== "-";
+            const cellBg = hasLesson ? `${cTheme.filledBg} ${cTheme.textCls}` : `${cTheme.emptyBg} text-slate-400 dark:text-slate-500`;
+            const todayOverlay = (isCur && cIdx === todayIdx) ? "shadow-[inset_0_0_0_999px_rgba(250,204,21,0.16)]" : "";
+            return `<td class="py-2.5 px-3 font-bold ${cellBg} ${todayOverlay}">${escapeHtml(val || "—")}</td>`;
+          }).join("")}</tr>`;
+        }).join("");
+        return gapRowHtml + grpRowsHtml;
       }).join("");
 
       document.getElementById("bdhsgTeamsList").innerHTML = (appData.bdhsgTeams || []).map(t => `<div class="p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/40 dark:bg-slate-800 text-center space-y-1"><div class="font-extrabold text-navy-900 dark:text-blue-300">${escapeHtml(t.team)}</div><div class="text-xs font-bold text-slate-500">${escapeHtml(t.room)}</div><div class="text-xs font-semibold">${escapeHtml(t.schedule)}</div></div>`).join("");
