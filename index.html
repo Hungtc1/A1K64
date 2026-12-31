@@ -86,16 +86,35 @@
     html.dark #adminSummaryTable tr.sum-row-editing td.sum-sticky-name { background-color: #2d1f07; }
 
     #personalWeeklyTable { border-collapse: separate; border-spacing: 0; }
-    #personalWeeklyTable th, #personalWeeklyTable td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
+    #personalWeeklyTable th, #personalWeeklyTable td { border-right: 1px solid #93c5fd; border-bottom: 1px solid #cbd5e1; }
     #personalWeeklyTable th:last-child, #personalWeeklyTable td:last-child { border-right: 0; }
     #personalWeeklyTable tbody tr:last-child td { border-bottom: 0; }
-    #personalWeeklyTable .pw-sticky-col { position: sticky; left: 0; width: 92px; min-width: 92px; z-index: 15; box-shadow: inset -2px 0 0 #cbd5e1, 2px 0 4px -2px rgba(15, 23, 42, 0.12); }
+    #personalWeeklyTable .pw-sticky-col { position: sticky; left: 0; width: 92px; min-width: 92px; z-index: 15; border-right: 1px solid #93c5fd; box-shadow: 2px 0 4px -2px rgba(15, 23, 42, 0.1); }
     #personalWeeklyTable thead th.pw-sticky-col { z-index: 25; background-color: #f1f5f9; }
     #personalWeeklyTable tbody tr.pw-section-start td { border-top: 1px solid #94a3b8; }
-    html.dark #personalWeeklyTable th, html.dark #personalWeeklyTable td { border-right-color: #475569; border-bottom-color: #334155; }
-    html.dark #personalWeeklyTable .pw-sticky-col { box-shadow: inset -2px 0 0 #475569, 2px 0 4px -2px rgba(0, 0, 0, 0.45); }
+    html.dark #personalWeeklyTable th, html.dark #personalWeeklyTable td { border-right-color: #3b82f6; border-bottom-color: #334155; }
+    html.dark #personalWeeklyTable .pw-sticky-col { border-right-color: #3b82f6; box-shadow: 2px 0 4px -2px rgba(0, 0, 0, 0.45); }
     html.dark #personalWeeklyTable thead th.pw-sticky-col { background-color: #1e293b; }
     html.dark #personalWeeklyTable tbody tr.pw-section-start td { border-top-color: #64748b; }
+
+    #desktopClassTkbTable { border-collapse: separate; border-spacing: 0; }
+    #desktopClassTkbTable th, #desktopClassTkbTable td { border-right: 1px solid #93c5fd; border-bottom: 1px solid #cbd5e1; }
+    #desktopClassTkbTable th:last-child, #desktopClassTkbTable td:last-child { border-right: 0; }
+    #desktopClassTkbTable tbody tr:last-child td { border-bottom: 0; }
+    #desktopClassTkbTable tbody tr.tkb-section-start td { border-top: 1px solid #94a3b8; }
+    html.dark #desktopClassTkbTable th, html.dark #desktopClassTkbTable td { border-right-color: #3b82f6; border-bottom-color: #334155; }
+    html.dark #desktopClassTkbTable tbody tr.tkb-section-start td { border-top-color: #64748b; }
+
+    #tutoringSummaryTable { border-collapse: separate; border-spacing: 0; }
+    #tutoringSummaryTable th:not(:last-child),
+    #tutoringSummaryTable td:not(:last-child) { border-right: 1px solid #a7f3d0; }
+    #tutoringSummaryTable th, #tutoringSummaryTable td { border-bottom: 1px solid #d1fae5; }
+    #tutoringSummaryTable tbody tr:last-child td { border-bottom: 0; }
+    #tutoringSummaryTable tfoot tr:first-child td { border-top: 2px solid #a7f3d0; }
+    html.dark #tutoringSummaryTable th:not(:last-child),
+    html.dark #tutoringSummaryTable td:not(:last-child) { border-right-color: #065f46; }
+    html.dark #tutoringSummaryTable th, html.dark #tutoringSummaryTable td { border-bottom-color: #1e293b; }
+    html.dark #tutoringSummaryTable tfoot tr:first-child td { border-top-color: #065f46; }
     html.dark #adminStudentTable th, html.dark #adminStudentTable td,
     html.dark #adminScoresTable th, html.dark #adminScoresTable td,
     html.dark #adminSummaryTable th, html.dark #adminSummaryTable td { border-right-color: #475569; border-bottom-color: #334155; }
@@ -503,14 +522,11 @@
     </section>
 
     <!-- ==================== TAB 2: LỊCH & TKB ==================== -->
-    <section id="view-schedule" class="hidden min-w-0 w-full max-w-full overflow-x-hidden space-y-3.5 sm:space-y-5 fade-in">
-      <div class="flex flex-row items-stretch gap-1.5 sm:gap-3 max-w-3xl mx-auto w-full min-w-0">
-        <div class="flex-[1.15] sm:flex-[1.5] min-w-0 flex items-stretch gap-1 sm:gap-2 p-1 sm:px-3 sm:py-2 rounded-xl sm:rounded-2xl border-2 border-navy-700 dark:border-slate-500 bg-blue-100/70 dark:bg-slate-800/80">
-          <span class="hidden sm:flex items-center font-extrabold text-sm sm:text-base text-navy-900 dark:text-slate-100 whitespace-nowrap pl-1">TKB lớp</span>
-          <button onclick="selectScheduleTab('tkb','main')" id="btnTkbMain" class="flex-1 min-w-0"><span class="sm:hidden">TKB Chính</span><span class="hidden sm:inline">CHÍNH</span></button>
-          <button onclick="selectScheduleTab('tkb','bdhsg')" id="btnTkbBdhsg" class="flex-1 min-w-0">BDHSG</button>
-        </div>
-        <button onclick="selectScheduleTab('work')" id="sub-work" class="flex-1 min-w-0">Lịch công tác tuần</button>
+    <section id="view-schedule" class="hidden min-w-0 w-full max-w-full overflow-x-hidden space-y-3 sm:space-y-4 fade-in">
+      <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 max-w-xl mx-auto w-full min-w-0">
+        <button onclick="selectScheduleTab('tkb','main')" id="btnTkbMain">TKB LỚP</button>
+        <button onclick="selectScheduleTab('tkb','bdhsg')" id="btnTkbBdhsg">TKB HSG</button>
+        <button onclick="selectScheduleTab('work')" id="sub-work">LỊCH TUẦN</button>
       </div>
 
       <div id="schedule-tkb-panel" class="space-y-3.5 sm:space-y-4">
@@ -532,15 +548,15 @@
 
           <div class="md:hidden p-3 sm:p-4 space-y-3">
             <div class="grid grid-cols-6 gap-1.5" id="mobileDayPills"></div>
-            <div id="mobileDayCard" class="rounded-xl border-2 border-slate-400 dark:border-slate-600 bg-blue-50/40 dark:bg-slate-800 p-3 sm:p-4"></div>
+            <div id="mobileDayCard" class="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 overflow-hidden shadow-2xs"></div>
           </div>
 
           <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-sm sm:text-base border-collapse text-center">
+            <table id="desktopClassTkbTable" class="w-full text-sm sm:text-base text-center">
               <thead>
-                <tr id="desktopTkbHead" class="bg-blue-100/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-b-2 border-slate-400 dark:border-slate-600"></tr>
+                <tr id="desktopTkbHead" class="bg-blue-100/90 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-600"></tr>
               </thead>
-              <tbody id="desktopTkbBody" class="divide-y-2 divide-slate-300 dark:divide-slate-600"></tbody>
+              <tbody id="desktopTkbBody"></tbody>
             </table>
           </div>
         </div>
@@ -980,9 +996,9 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start min-w-0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start min-w-0">
             <!-- BẢNG TRÁI (TRÊN KHI MỞ MOBILE): LỊCH DẠY TUẦN T2–CN -->
-            <div id="personalWeeklyBox" class="lg:col-span-8 min-w-0 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+            <div id="personalWeeklyBox" class="lg:col-span-9 min-w-0 rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
               <div class="px-3 sm:px-3.5 py-2.5 bg-indigo-50/90 dark:bg-slate-800 border-b border-indigo-200 dark:border-slate-700 flex items-center justify-between gap-2">
                 <h4 class="text-xs sm:text-sm font-extrabold text-indigo-950 dark:text-blue-200 uppercase truncate">Lịch dạy tuần (T2–CN)</h4>
                 <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0"><span class="sm:hidden">Chạm ô để chốt</span><span class="hidden sm:inline">Bấm vào ô để chấm công / chèn buổi</span></span>
@@ -1007,19 +1023,19 @@
             </div>
 
             <!-- BẢNG PHẢI (DƯỚI KHI MỞ MOBILE): THỐNG KÊ SỐ BUỔI DẠY THÊM -->
-            <div id="personalSummaryBox" class="lg:col-span-4 min-w-0 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
-              <div class="px-3.5 py-2 bg-emerald-50/95 dark:bg-emerald-950/50 border-b border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2">
-                <h4 id="tutoringSummaryHeading" class="text-xs sm:text-sm font-extrabold text-emerald-950 dark:text-emerald-200 uppercase">Thống kê dạy thêm</h4>
+            <div id="personalSummaryBox" class="lg:col-span-3 min-w-0 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+              <div class="px-2.5 sm:px-3 py-2 bg-emerald-50/95 dark:bg-emerald-950/50 border-b border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-1.5">
+                <h4 id="tutoringSummaryHeading" class="text-xs font-extrabold text-emerald-950 dark:text-emerald-200 uppercase truncate">Thống kê</h4>
                 <select id="tutoringSummaryMonthSelect" onchange="renderTutoringSummary()"
-                  class="px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-800 text-xs font-extrabold text-emerald-900 dark:text-emerald-200">
+                  class="px-2 py-1 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-800 text-[11px] font-extrabold text-emerald-900 dark:text-emerald-200 max-w-[130px]">
                   <option value="all">Tất cả tháng</option>
                 </select>
               </div>
               <div class="overflow-x-auto">
-                <table id="tutoringSummaryTable" class="w-full text-xs sm:text-sm border-collapse">
-                  <thead id="tutoringSummaryHead" class="bg-emerald-50/60 dark:bg-slate-800/80 text-emerald-950 dark:text-emerald-200 border-b border-emerald-200 dark:border-slate-700"></thead>
-                  <tbody id="tutoringSummaryBody" class="divide-y divide-emerald-100 dark:divide-slate-800"></tbody>
-                  <tfoot id="tutoringSummaryFoot" class="bg-emerald-100/75 dark:bg-emerald-950/50 font-extrabold text-emerald-950 dark:text-emerald-200 border-t-2 border-emerald-200 dark:border-emerald-800"></tfoot>
+                <table id="tutoringSummaryTable" class="w-full text-xs border-collapse">
+                  <thead id="tutoringSummaryHead" class="bg-emerald-50/60 dark:bg-slate-800/80 text-emerald-950 dark:text-emerald-200"></thead>
+                  <tbody id="tutoringSummaryBody"></tbody>
+                  <tfoot id="tutoringSummaryFoot" class="bg-emerald-100/75 dark:bg-emerald-950/50 font-extrabold text-emerald-950 dark:text-emerald-200"></tfoot>
                 </table>
               </div>
             </div>
@@ -1049,38 +1065,43 @@
         </div>
 
         <!-- LỊCH CÔNG TÁC TUẦN -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-violet-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Mục nhắc việc &amp; Lịch công tác tuần</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-violet-50/70 dark:bg-slate-800/70 p-4 rounded-xl border border-violet-200 dark:border-slate-700">
-            <div class="sm:col-span-4">
-              <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Tuần áp dụng:</label>
-              <select id="newWorkWeekOffset" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold">
-                <option value="0">Tuần này</option><option value="1">Tuần tới</option><option value="2">2 tuần nữa</option>
-              </select>
-            </div>
-            <div class="sm:col-span-4">
-              <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Chọn Thứ:</label>
-              <select id="newWorkDayIndex" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold">
-                <option value="0">Thứ 2</option><option value="1">Thứ 3</option><option value="2">Thứ 4</option><option value="3">Thứ 5</option><option value="4">Thứ 6</option><option value="5">Thứ 7</option><option value="6">Chủ nhật</option>
-              </select>
-            </div>
-            <div class="sm:col-span-4">
-              <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Nhãn phân loại:</label>
-              <select id="newWorkTag" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold">
-                <option value="Toàn trường">Toàn trường</option><option value="Riêng A1K64">Riêng A1K64</option><option value="Quan trọng">Quan trọng</option>
-              </select>
-            </div>
-            <div class="sm:col-span-12">
-              <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Nội dung lịch công tác / nhắc việc:</label>
-              <div id="workEditBanner" class="hidden mb-2 px-3 py-2 rounded-lg bg-amber-100 text-xs font-extrabold text-amber-900 flex items-center justify-between"><span id="workEditBannerText"></span><button type="button" onclick="cancelEditWeeklyWorkItem()" class="underline">Hủy sửa</button></div>
-              <textarea id="newWorkText" rows="3" onkeydown="handleWorkTextKeydown(event)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-medium"></textarea>
-              <div class="flex justify-end gap-2 mt-2">
-                <button id="workCancelBtn" type="button" onclick="cancelEditWeeklyWorkItem()" class="hidden px-3.5 py-2 rounded-xl bg-slate-200 text-xs font-extrabold">Hủy</button>
-                <button id="workSubmitBtn" onclick="addWeeklyWorkItem()" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs sm:text-sm font-extrabold">+ Thêm</button>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-violet-200 dark:border-slate-800 shadow-sm p-3.5 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Mục nhắc việc &amp; Lịch công tác tuần</h3>
+            <button type="button" id="btnToggleWorkForm" onclick="toggleWeeklyWorkForm()" class="px-3.5 py-1.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs sm:text-sm font-extrabold transition shadow-xs">+ Thêm</button>
+          </div>
+          <div id="weeklyWorkFormBox" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-violet-50/70 dark:bg-slate-800/70 p-3.5 sm:p-4 rounded-xl border border-violet-200 dark:border-slate-700">
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Tuần áp dụng:</label>
+                <select id="newWorkWeekOffset" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold">
+                  <option value="0">Tuần này</option><option value="1">Tuần tới</option><option value="2">2 tuần nữa</option>
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Chọn Thứ:</label>
+                <select id="newWorkDayIndex" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold">
+                  <option value="0">Thứ 2</option><option value="1">Thứ 3</option><option value="2">Thứ 4</option><option value="3">Thứ 5</option><option value="4">Thứ 6</option><option value="5">Thứ 7</option><option value="6">Chủ nhật</option>
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Nhãn phân loại:</label>
+                <select id="newWorkTag" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-bold">
+                  <option value="Toàn trường">Toàn trường</option><option value="Riêng A1K64">Riêng A1K64</option><option value="Quan trọng">Quan trọng</option>
+                </select>
+              </div>
+              <div class="sm:col-span-12">
+                <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">Nội dung lịch công tác / nhắc việc:</label>
+                <div id="workEditBanner" class="hidden mb-2 px-3 py-2 rounded-lg bg-amber-100 text-xs font-extrabold text-amber-900 flex items-center justify-between"><span id="workEditBannerText"></span><button type="button" onclick="cancelEditWeeklyWorkItem()" class="underline">Hủy sửa</button></div>
+                <textarea id="newWorkText" rows="3" onkeydown="handleWorkTextKeydown(event)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-medium"></textarea>
+                <div class="flex justify-end gap-2 mt-2">
+                  <button id="workCancelBtn" type="button" onclick="cancelEditWeeklyWorkItem()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-extrabold">Hủy</button>
+                  <button id="workSubmitBtn" onclick="addWeeklyWorkItem()" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs sm:text-sm font-extrabold">Lưu</button>
+                </div>
               </div>
             </div>
           </div>
-          <div id="adminWeeklyWorkList" class="space-y-2"></div>
+          <div id="adminWeeklyWorkList" class="space-y-3"></div>
         </div>
 
         <!-- CẤU HÌNH HIỂN THỊ CÁC TAB & TAB MỞ ĐẦU (COLLAPSIBLE ACCORDION) -->
@@ -2737,6 +2758,55 @@
       if (firstLabel.includes("sang")) return "Buổi sáng";
       const match = firstTime.match(/^(\d{1,2})[:hH]/);
       return (match && Number(match[1]) >= 12) ? "Buổi chiều" : "Buổi sáng";
+    }
+    function classifyTkbRowPeriod(rowLabel, timeStr, rowIdx = 0, allRowLabels = []) {
+      const lbl = removeAccents(String(rowLabel || "")).toLowerCase();
+      if (lbl.includes("hoc them") || lbl.includes("day them") || lbl.includes("bdhsg") || lbl.includes("boi duong") || lbl.includes("toi")) return "THEM";
+      if (lbl.includes("chieu")) return "CHIEU";
+      if (lbl.includes("sang")) return "SANG";
+      const tm = String(timeStr || "").trim().match(/^(\d{1,2})\s*[:hH]/);
+      if (tm) {
+        const hr = Number(tm[1]);
+        if (hr >= 18) return "THEM";
+        if (hr >= 12 || (hr >= 1 && hr <= 5)) return "CHIEU";
+        if (hr >= 6) return "SANG";
+      }
+      if (rowIdx > 0 && Array.isArray(allRowLabels)) {
+        const curNorm = lbl.trim();
+        if (curNorm) {
+          for (let i = 0; i < rowIdx; i++) {
+            if (removeAccents(String(allRowLabels[i] || "")).toLowerCase().trim() === curNorm) return "CHIEU";
+          }
+        }
+      }
+      return "SANG";
+    }
+    function getTkbPeriodTheme(period) {
+      if (period === "THEM") {
+        return {
+          stickyBg: "bg-emerald-50 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-200",
+          labelBg: "bg-emerald-50/95 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200",
+          emptyBg: "bg-emerald-50/65 dark:bg-emerald-950/25",
+          filledBg: "bg-emerald-100/80 dark:bg-emerald-900/45",
+          textCls: "text-emerald-950 dark:text-emerald-100"
+        };
+      }
+      if (period === "CHIEU") {
+        return {
+          stickyBg: "bg-violet-50 dark:bg-violet-950 text-violet-950 dark:text-violet-200",
+          labelBg: "bg-violet-50/95 dark:bg-violet-950/55 text-violet-900 dark:text-violet-200",
+          emptyBg: "bg-violet-50/70 dark:bg-violet-950/25",
+          filledBg: "bg-violet-100/80 dark:bg-violet-900/45",
+          textCls: "text-violet-950 dark:text-violet-100"
+        };
+      }
+      return {
+        stickyBg: "bg-sky-50 dark:bg-sky-950 text-sky-950 dark:text-sky-200",
+        labelBg: "bg-sky-50/95 dark:bg-sky-950/55 text-sky-900 dark:text-sky-200",
+        emptyBg: "bg-sky-50/70 dark:bg-sky-950/25",
+        filledBg: "bg-sky-100/80 dark:bg-sky-900/45",
+        textCls: "text-sky-950 dark:text-sky-100"
+      };
     }
     function formatCurrency(num) { return Number(num || 0).toLocaleString("vi-VN") + "\u00A0đ"; }
     function escapeHtml(str) {
@@ -5085,14 +5155,22 @@
         document.getElementById("todayAfternoonNote").textContent = dayObj.afternoon || "Xem chi tiết trong tab Lịch & TKB";
       } else {
         document.getElementById("todayTkbHeading").textContent = `${dayObj.name} (${getTodayFormattedDate()})`;
-        document.getElementById("todayTkbBody").innerHTML = `<div class="rounded-xl border-2 border-slate-400 dark:border-slate-600 overflow-hidden divide-y-2 divide-slate-300 dark:divide-slate-600">${dayObj.lessons.map((subj, idx) => `
-          <div class="grid grid-cols-[8.5rem_1fr] items-center bg-white dark:bg-slate-900">
-            <div class="px-3 py-2.5 bg-blue-50/85 dark:bg-slate-800 border-r-2 border-slate-300 dark:border-slate-600 flex items-center justify-center gap-1.5 text-xs font-extrabold">
-              <span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-navy-900 dark:text-blue-200">${escapeHtml((activeTkb.rowLabels && activeTkb.rowLabels[idx]) || `Tiết ${idx + 1}`)}</span>
+        const todayLabels = activeTkb.rowLabels || [];
+        document.getElementById("todayTkbBody").innerHTML = `<div class="rounded-xl border border-slate-300 dark:border-slate-600 overflow-hidden">${dayObj.lessons.map((subj, idx) => {
+          const period = classifyTkbRowPeriod(todayLabels[idx], activeTkb.times && activeTkb.times[idx], idx, todayLabels);
+          const theme = getTkbPeriodTheme(period);
+          const hasSubj = String(subj || "").trim() && String(subj || "").trim() !== "—" && String(subj || "").trim() !== "-";
+          const prevPeriod = idx > 0 ? classifyTkbRowPeriod(todayLabels[idx - 1], activeTkb.times && activeTkb.times[idx - 1], idx - 1, todayLabels) : period;
+          const borderTopCls = idx > 0 ? (period !== prevPeriod ? "border-t border-slate-400/80 dark:border-slate-500" : "border-t border-slate-300 dark:border-slate-700") : "";
+          return `
+          <div class="grid grid-cols-[8.25rem_1fr] items-stretch ${borderTopCls}">
+            <div class="px-2.5 py-2.5 ${theme.labelBg} border-r border-blue-300 dark:border-blue-700/70 flex items-center justify-center gap-1.5 text-xs font-extrabold">
+              <span class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/70 border border-current/15">${escapeHtml(todayLabels[idx] || `Tiết ${idx + 1}`)}</span>
               <span class="font-mono text-slate-600 dark:text-slate-400">${escapeHtml(activeTkb.times[idx] || "")}</span>
             </div>
-            <div class="px-3 py-2.5 text-sm sm:text-base font-extrabold text-center">${escapeHtml(subj || "—")}</div>
-          </div>`).join("")}</div>`;
+            <div class="px-3 py-2.5 text-sm sm:text-base font-extrabold text-center flex items-center justify-center ${hasSubj ? `${theme.filledBg} ${theme.textCls}` : `${theme.emptyBg} text-slate-400 dark:text-slate-500`}">${escapeHtml(subj || "—")}</div>
+          </div>`;
+        }).join("")}</div>`;
         document.getElementById("todayAfternoonNote").textContent = dayObj.afternoon || `Lịch học chính khóa ${sessionText.toLowerCase()} tại lớp`;
       }
 
@@ -5131,12 +5209,12 @@
     function openWeeklyWorkTab() { handleNavTabClick("schedule"); switchScheduleSubTab("work"); }
     function updateScheduleNavStyles() {
       const tkbActive = currentScheduleSubTab === "tkb";
-      const btnBase = "flex-1 min-w-0 h-full flex items-center justify-center py-1.5 sm:py-2.5 px-1 sm:px-3 rounded-lg sm:rounded-xl border-2 font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap transition ";
-      const btnOn = "bg-navy-800 dark:bg-blue-600 border-navy-800 text-white shadow-md";
-      const btnOff = "bg-amber-50 dark:bg-slate-900 border-navy-700 text-navy-900 dark:text-slate-100";
+      const btnBase = "w-full min-w-0 py-1.5 sm:py-2 px-1 sm:px-3 rounded-xl border-2 font-extrabold text-[11px] sm:text-sm uppercase whitespace-nowrap transition flex items-center justify-center ";
+      const btnOn = "bg-navy-800 dark:bg-blue-600 border-navy-800 dark:border-blue-500 text-white shadow-sm";
+      const btnOff = "bg-blue-50/90 dark:bg-slate-800 border-blue-300 dark:border-slate-600 text-navy-900 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-slate-700";
       document.getElementById("btnTkbMain").className = btnBase + (tkbActive && currentTkbType === "main" ? btnOn : btnOff);
       document.getElementById("btnTkbBdhsg").className = btnBase + (tkbActive && currentTkbType === "bdhsg" ? btnOn : btnOff);
-      document.getElementById("sub-work").className = "flex-1 min-w-0 flex items-center justify-center px-1.5 sm:px-4 py-1.5 sm:py-2.5 rounded-xl sm:rounded-2xl border-2 font-extrabold text-[11px] sm:text-base whitespace-nowrap transition " + (!tkbActive ? btnOn : "bg-blue-100/70 dark:bg-slate-800 border-navy-700 text-navy-900 dark:text-slate-100");
+      document.getElementById("sub-work").className = btnBase + (!tkbActive ? btnOn : btnOff);
     }
     function selectScheduleTab(group, type) { if (group === "tkb") { currentTkbType = type || currentTkbType; switchScheduleSubTab("tkb"); switchTkbType(currentTkbType); } else switchScheduleSubTab("work"); }
     function switchScheduleSubTab(sub) { currentScheduleSubTab = sub; document.getElementById("schedule-tkb-panel").classList.toggle("hidden", sub !== "tkb"); document.getElementById("schedule-work-panel").classList.toggle("hidden", sub === "tkb"); updateScheduleNavStyles(); }
@@ -5163,15 +5241,44 @@
       document.getElementById("mobileDayPills").innerHTML = days.map((d, idx) => `<button onclick="selectMobileDay(${idx})" class="py-2 rounded-xl text-xs font-extrabold border-2 ${idx === selectedMobileDay ? "bg-navy-800 text-white border-navy-800" : (isCur && idx === todayIdx ? "bg-amber-100 border-amber-400 text-amber-950" : "bg-white dark:bg-slate-800 border-slate-300")}">${escapeHtml(d.short)}</button>`).join("");
       const activeDay = days[selectedMobileDay] || days[0];
       const isMobileToday = isCur && selectedMobileDay === todayIdx;
+      const mobileRowsHtml = (activeDay.lessons || []).map((s, i) => {
+        const period = classifyTkbRowPeriod(rowLabels[i], times[i], i, rowLabels);
+        const theme = getTkbPeriodTheme(period);
+        const prevPeriod = i > 0 ? classifyTkbRowPeriod(rowLabels[i - 1], times[i - 1], i - 1, rowLabels) : period;
+        const topBorderCls = i > 0 ? (period !== prevPeriod ? "border-t border-slate-400/80 dark:border-slate-500" : "border-t border-slate-300 dark:border-slate-700") : "";
+        const hasLesson = String(s || "").trim() && String(s || "").trim() !== "—" && String(s || "").trim() !== "-";
+        return `
+          <div class="grid grid-cols-[7.75rem_1fr] items-stretch ${topBorderCls}">
+            <div class="px-2.5 py-2 border-r border-blue-300 dark:border-blue-700/70 flex flex-col justify-center ${theme.labelBg}">
+              <span class="text-xs font-extrabold">${escapeHtml(rowLabels[i] || `Tiết ${i + 1}`)}</span>
+              ${times[i] ? `<span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${escapeHtml(times[i])}</span>` : ""}
+            </div>
+            <div class="px-3 py-2 flex items-center justify-between gap-2 text-sm font-extrabold ${hasLesson ? `${theme.filledBg} ${theme.textCls}` : `${theme.emptyBg} text-slate-400 dark:text-slate-500`}">
+              <span>${escapeHtml(s || "—")}</span>
+            </div>
+          </div>`;
+      }).join("");
       document.getElementById("mobileDayCard").innerHTML = `
-        <div class="font-extrabold text-base mb-2 pb-1.5 border-b ${isMobileToday ? "border-amber-400 text-amber-950 dark:text-amber-200" : "border-slate-300"} flex items-center justify-between gap-2">
+        <div class="px-3 py-2.5 font-extrabold text-base border-b ${isMobileToday ? "bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 text-amber-950 dark:text-amber-200" : "bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"} flex items-center justify-between gap-2">
           <span>${escapeHtml(activeDay.name)}</span>
           ${isMobileToday ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold uppercase tracking-wide">★ Hôm nay</span>` : ""}
         </div>
-        <div class="divide-y divide-slate-200 dark:divide-slate-700">${activeDay.lessons.map((s, i) => `<div class="py-2 flex justify-between text-sm"><span class="font-bold text-blue-800 dark:text-blue-300">${escapeHtml(rowLabels[i] || `Tiết ${i + 1}`)} (${escapeHtml(times[i] || "")})</span><span class="font-extrabold">${escapeHtml(s || "—")}</span></div>`).join("")}</div>`;
+        <div>${mobileRowsHtml}</div>`;
 
-      document.getElementById("desktopTkbHead").innerHTML = `<th class="py-3 px-3 border-r-2 border-slate-400">Tiết / Giờ</th>` + days.map((d, idx) => `<th class="py-3 px-3 border-r-2 last:border-r-0 border-slate-400 ${isCur && idx === todayIdx ? "bg-amber-100 text-amber-950" : ""}">${escapeHtml(d.name)}</th>`).join("");
-      document.getElementById("desktopTkbBody").innerHTML = times.map((t, rIdx) => `<tr><td class="py-2.5 px-3 border-r-2 border-slate-400 bg-blue-50/70 dark:bg-slate-800 font-extrabold">${escapeHtml(rowLabels[rIdx] || `Tiết ${rIdx + 1}`)}<div class="text-xs font-mono text-slate-500">${escapeHtml(t)}</div></td>${days.map((d, cIdx) => `<td class="py-2.5 px-3 border-r-2 last:border-r-0 border-slate-400 font-bold ${isCur && cIdx === todayIdx ? "bg-amber-50/80 dark:bg-amber-950/30 font-extrabold" : ""}">${escapeHtml(d.lessons[rIdx] || "—")}</td>`).join("")}</tr>`).join("");
+      document.getElementById("desktopTkbHead").innerHTML = `<th class="py-3 px-3">Tiết / Giờ</th>` + days.map((d, idx) => `<th class="py-3 px-3 ${isCur && idx === todayIdx ? "bg-amber-100 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200" : ""}">${escapeHtml(d.name)}</th>`).join("");
+      document.getElementById("desktopTkbBody").innerHTML = times.map((t, rIdx) => {
+        const period = classifyTkbRowPeriod(rowLabels[rIdx], t, rIdx, rowLabels);
+        const theme = getTkbPeriodTheme(period);
+        const prevPeriod = rIdx > 0 ? classifyTkbRowPeriod(rowLabels[rIdx - 1], times[rIdx - 1], rIdx - 1, rowLabels) : period;
+        const isSectionStart = rIdx > 0 && period !== prevPeriod;
+        return `<tr class="${isSectionStart ? "tkb-section-start" : ""}"><td class="py-2.5 px-3 font-extrabold ${theme.labelBg}">${escapeHtml(rowLabels[rIdx] || `Tiết ${rIdx + 1}`)}<div class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeHtml(t)}</div></td>${days.map((d, cIdx) => {
+          const val = d.lessons[rIdx];
+          const hasLesson = String(val || "").trim() && String(val || "").trim() !== "—" && String(val || "").trim() !== "-";
+          const cellBg = hasLesson ? `${theme.filledBg} ${theme.textCls}` : `${theme.emptyBg} text-slate-400 dark:text-slate-500`;
+          const todayOverlay = (isCur && cIdx === todayIdx) ? "shadow-[inset_0_0_0_999px_rgba(254,243,199,0.38)]" : "";
+          return `<td class="py-2.5 px-3 font-bold ${cellBg} ${todayOverlay}">${escapeHtml(val || "—")}</td>`;
+        }).join("")}</tr>`;
+      }).join("");
 
       document.getElementById("bdhsgTeamsList").innerHTML = (appData.bdhsgTeams || []).map(t => `<div class="p-4 rounded-xl border-2 border-indigo-200 bg-indigo-50/40 dark:bg-slate-800 text-center space-y-1"><div class="font-extrabold text-navy-900 dark:text-blue-300">${escapeHtml(t.team)}</div><div class="text-xs font-bold text-slate-500">${escapeHtml(t.room)}</div><div class="text-xs font-semibold">${escapeHtml(t.schedule)}</div></div>`).join("");
 
@@ -5847,11 +5954,11 @@
       const bodyEl = document.getElementById("tutoringSummaryBody");
       const footEl = document.getElementById("tutoringSummaryFoot");
       if (headEl) {
-        headEl.innerHTML = `<tr><th class="py-2 px-3 text-left font-extrabold">Nhóm / Lớp</th><th class="py-2 px-3 text-center font-extrabold w-24">Số buổi</th>${hasRates ? `<th class="py-2 px-3 text-right font-extrabold">Thành tiền</th>` : ""}</tr>`;
+        headEl.innerHTML = `<tr><th class="py-2 px-2.5 text-left font-extrabold">Nhóm / Lớp</th><th class="py-2 px-2 text-center font-extrabold w-20 whitespace-nowrap">Số buổi</th>${hasRates ? `<th class="py-2 px-2 text-right font-extrabold whitespace-nowrap">Thành tiền</th>` : ""}</tr>`;
       }
       if (bodyEl) {
         if (entries.length === 0) {
-          bodyEl.innerHTML = `<tr><td colspan="${hasRates ? 3 : 2}" class="py-4 px-3 text-center text-xs text-slate-500">Chưa có buổi dạy thêm được chốt${filterMonth === "all" ? "" : ` tháng ${escapeHtml(filterMonth)}`}.</td></tr>`;
+          bodyEl.innerHTML = `<tr><td colspan="${hasRates ? 3 : 2}" class="py-4 px-2.5 text-center text-xs text-slate-500">Chưa có buổi dạy thêm được chốt${filterMonth === "all" ? "" : ` tháng ${escapeHtml(filterMonth)}`}.</td></tr>`;
         } else {
           bodyEl.innerHTML = entries.map(([g, c]) => {
             totalSessions += c;
@@ -5859,16 +5966,16 @@
             const subMoney = unitRate > 0 ? unitRate * c : 0;
             grandTotalMoney += subMoney;
             return `<tr class="hover:bg-emerald-50/40 dark:hover:bg-slate-800/40">
-              <td class="py-2 px-3 font-bold text-slate-900 dark:text-slate-100">${escapeHtml(g)}</td>
-              <td class="py-2 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">${c} buổi</td>
-              ${hasRates ? `<td class="py-2 px-3 text-right font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">${subMoney > 0 ? escapeHtml(formatCurrency(subMoney)) : "—"}</td>` : ""}
+              <td class="py-1.5 px-2.5 font-bold text-slate-900 dark:text-slate-100">${escapeHtml(g)}</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">${c} buổi</td>
+              ${hasRates ? `<td class="py-1.5 px-2 text-right font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">${subMoney > 0 ? escapeHtml(formatCurrency(subMoney)) : "—"}</td>` : ""}
             </tr>`;
           }).join("");
         }
       }
       if (footEl) {
         footEl.innerHTML = entries.length > 0
-          ? `<tr><td class="py-2 px-3">Tổng cộng</td><td class="py-2 px-3 text-center text-emerald-800 dark:text-emerald-200 whitespace-nowrap">${totalSessions} buổi</td>${hasRates ? `<td class="py-2 px-3 text-right whitespace-nowrap">${grandTotalMoney > 0 ? escapeHtml(formatCurrency(grandTotalMoney)) : "—"}</td>` : ""}</tr>`
+          ? `<tr><td class="py-2 px-2.5">Tổng cộng</td><td class="py-2 px-2 text-center text-emerald-800 dark:text-emerald-200 whitespace-nowrap">${totalSessions} buổi</td>${hasRates ? `<td class="py-2 px-2 text-right whitespace-nowrap">${grandTotalMoney > 0 ? escapeHtml(formatCurrency(grandTotalMoney)) : "—"}</td>` : ""}</tr>`
           : "";
       }
     }
@@ -5901,32 +6008,36 @@
 
       document.getElementById("personalWeeklyGrid").innerHTML = rows.map((row, rIdx) => {
         const isTutoringRow = row.kind === "DAY_THEM";
-        const isSectionBoundary = rIdx > 0 && rows[rIdx - 1].kind !== row.kind;
+        const curPeriod = isTutoringRow ? "THEM" : (removeAccents(String(row.period || row.label || "")).toLowerCase().includes("chieu") ? "CHIEU" : "SANG");
+        const prevRow = rIdx > 0 ? rows[rIdx - 1] : null;
+        const prevPeriod = prevRow ? (prevRow.kind === "DAY_THEM" ? "THEM" : (removeAccents(String(prevRow.period || prevRow.label || "")).toLowerCase().includes("chieu") ? "CHIEU" : "SANG")) : curPeriod;
+        const isSectionBoundary = rIdx > 0 && curPeriod !== prevPeriod;
+        const rowTheme = getTkbPeriodTheme(curPeriod);
         return `
           <tr class="${isSectionBoundary ? "pw-section-start" : ""}">
-            <td class="pw-sticky-col py-2 px-1.5 text-center font-extrabold text-xs sm:text-sm whitespace-nowrap ${isTutoringRow ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-200" : "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100"}">${escapeHtml(row.label)}</td>
+            <td class="pw-sticky-col py-2 px-1.5 text-center font-extrabold text-xs sm:text-sm whitespace-nowrap ${rowTheme.stickyBg}">${escapeHtml(row.label)}</td>
             ${row.cells.map((cell, dIdx) => {
               const val = (cell || "").trim();
               const cellIso = getIsoDateForWeekDay(dIdx, personalTkbWeekOffset);
               const ov = getCellOverride(rIdx, dIdx, cellIso);
               const dateForCell = getFormattedDateForWeekDay(dIdx, personalTkbWeekOffset);
               const isSundayCol = dIdx === 6;
-              let cellBg = isSundayCol ? "bg-amber-50/30 dark:bg-amber-950/15" : "";
-              let innerHtml = `<span class="text-slate-400 dark:text-slate-600 text-xs font-bold">—</span>`;
+              const sundayTint = isSundayCol ? "shadow-[inset_0_0_0_999px_rgba(254,243,199,0.28)]" : "";
+              let cellBg = rowTheme.emptyBg;
+              let innerHtml = `<span class="text-slate-400 dark:text-slate-500 text-xs font-bold">—</span>`;
               if (val) {
                 if (isTutoringRow) {
                   const st = getTutoringLogStatus(dateForCell, row.label, val);
-                  cellBg = "bg-emerald-50/75 dark:bg-emerald-950/40";
+                  cellBg = rowTheme.filledBg;
                   const badge = st === "YES"
                     ? `<span class="block mt-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">✓ Có dạy</span>`
                     : st === "NO"
                       ? `<span class="block mt-0.5 text-[10px] font-extrabold text-rose-600 dark:text-rose-400">✕ Nghỉ</span>`
                       : `<span class="block mt-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">Bấm để chốt</span>`;
-                  innerHtml = `<div class="font-extrabold text-emerald-950 dark:text-emerald-200 text-xs sm:text-sm">${escapeHtml(val)}</div>${badge}`;
+                  innerHtml = `<div class="font-extrabold text-emerald-950 dark:text-emerald-100 text-xs sm:text-sm">${escapeHtml(val)}</div>${badge}`;
                 } else {
-                  const isMorning = row.period === "Sáng";
-                  cellBg = isMorning ? "bg-sky-50/85 dark:bg-sky-950/40" : "bg-indigo-50/85 dark:bg-indigo-950/40";
-                  innerHtml = `<span class="font-extrabold ${isMorning ? "text-sky-950 dark:text-sky-200" : "text-indigo-950 dark:text-indigo-200"} text-xs sm:text-sm">${escapeHtml(val)}</span>`;
+                  cellBg = rowTheme.filledBg;
+                  innerHtml = `<span class="font-extrabold ${rowTheme.textCls} text-xs sm:text-sm">${escapeHtml(val)}</span>`;
                 }
               }
               if (ov && ov.text) {
@@ -5940,7 +6051,7 @@
                   : "";
                 innerHtml = `${val ? `<div class="text-[11px] font-bold opacity-70 mb-0.5">${escapeHtml(val)}</div>` : ""}<div>${ovTag}</div><div class="font-extrabold text-xs sm:text-sm ${meta.textClass}">${escapeHtml(ov.text)}</div>${ovStatusBadge}`;
               }
-              return `<td onclick="openWeeklyCellModal(${rIdx},${dIdx},false)" title="Bấm để chấm công hoặc chèn thêm buổi dạy, dạy bù, dạy thay" class="cursor-pointer py-2 px-1.5 text-center ${cellBg} hover:ring-2 hover:ring-inset hover:ring-indigo-500 transition">${innerHtml}</td>`;
+              return `<td onclick="openWeeklyCellModal(${rIdx},${dIdx},false)" title="Bấm để chấm công hoặc chèn thêm buổi dạy, dạy bù, dạy thay" class="cursor-pointer py-2 px-1.5 text-center ${cellBg} ${sundayTint} hover:ring-2 hover:ring-inset hover:ring-indigo-500 transition">${innerHtml}</td>`;
             }).join("")}
           </tr>
         `;
@@ -6080,6 +6191,8 @@
     }
 
     let editingWorkIdx = -1;
+    let adminWorkMobileWeekOffset = 0;
+
     function resolveWorkItemDate(item) {
       const dm = extractDayMonthFromLabel(item && item.dayLabel);
       if (!dm) return null;
@@ -6097,73 +6210,132 @@
       return best;
     }
 
-    function renderAdminWeeklyWorkCard(it, idx, badgeText = "") {
-      return `<div class="flex justify-between items-start gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
-        <div>
+    function getWorkItemWeekOffset(it) {
+      const dt = resolveWorkItemDate(it);
+      if (!dt) return 0;
+      const dayMonSun = (dt.getDay() + 6) % 7;
+      const dtMon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - dayMonSun);
+      const thisMon = getMondayOfWeekOffset(0);
+      return Math.round((dtMon.getTime() - thisMon.getTime()) / (7 * 86400000));
+    }
+
+    function shiftAdminWorkMobileWeek(delta) {
+      adminWorkMobileWeekOffset += delta;
+      renderAdminWeeklyWorkList();
+    }
+
+    function resetAdminWorkMobileWeek() {
+      adminWorkMobileWeekOffset = 0;
+      renderAdminWeeklyWorkList();
+    }
+
+    function getWorkWeekHeadingMeta(offset) {
+      const mon = getMondayOfWeekOffset(offset);
+      const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+      const fmtDm = d => `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const shortRange = `${fmtDm(mon)} – ${fmtDm(sun)}`;
+      if (offset === 0) return { label: "★ TUẦN NÀY", range: getWeekRangeText(0), shortRange, isCurrent: true };
+      if (offset === -1) return { label: "Tuần trước", range: getWeekRangeText(offset), shortRange, isCurrent: false };
+      if (offset === 1) return { label: "Tuần tới", range: getWeekRangeText(offset), shortRange, isCurrent: false };
+      return {
+        label: offset < 0 ? `${Math.abs(offset)} tuần trước` : `${offset} tuần nữa`,
+        range: getWeekRangeText(offset),
+        shortRange,
+        isCurrent: false
+      };
+    }
+
+    function renderAdminWeeklyWorkCard(it, idx, isTodayHighlight = false) {
+      return `<div class="flex justify-between items-start gap-2 p-2.5 rounded-xl border text-xs ${isTodayHighlight ? "bg-amber-50/90 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700"}">
+        <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-1.5">
-            <strong>${escapeHtml(it.dayLabel)}</strong>
+            <strong class="text-slate-900 dark:text-white">${escapeHtml(it.dayLabel)}</strong>
+            ${isTodayHighlight ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-extrabold uppercase">Hôm nay</span>` : ""}
             <span class="px-1.5 py-0.5 rounded bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-200 text-[10px] font-extrabold">${escapeHtml(it.tag)}</span>
-            ${badgeText ? `<span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold">${escapeHtml(badgeText)}</span>` : ""}
           </div>
-          <div class="mt-1 whitespace-pre-line">${escapeHtml(it.text)}</div>
+          <div class="mt-1 whitespace-pre-line text-slate-700 dark:text-slate-200 leading-snug">${escapeHtml(it.text)}</div>
         </div>
-        <div class="flex gap-1 shrink-0">
-          <button type="button" onclick="editWeeklyWorkItem(${idx})" class="px-2 py-1 rounded bg-blue-50 text-blue-700 font-bold">Sửa</button>
-          <button type="button" onclick="deleteWeeklyWorkItem(${idx})" class="px-2 py-1 rounded bg-rose-50 text-rose-600 font-bold">Xóa</button>
+        <div class="flex flex-col sm:flex-row gap-1 shrink-0">
+          <button type="button" onclick="editWeeklyWorkItem(${idx})" class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold text-[11px]">Sửa</button>
+          <button type="button" onclick="deleteWeeklyWorkItem(${idx})" class="px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-bold text-[11px]">Xóa</button>
         </div>
+      </div>`;
+    }
+
+    function renderAdminWorkWeekColumn(offset, entries, todayIdx, useMultiColInnerGrid = false) {
+      const meta = getWorkWeekHeadingMeta(offset);
+      const isPast = offset < 0;
+      const boxCls = meta.isCurrent
+        ? "rounded-2xl border-2 border-violet-500 dark:border-violet-400 bg-gradient-to-b from-violet-50/90 via-white to-violet-50/30 dark:from-violet-950/35 dark:via-slate-900 dark:to-slate-900 shadow-md ring-2 ring-violet-200/70 dark:ring-violet-800/40 overflow-hidden flex flex-col"
+        : isPast
+          ? "rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/40 overflow-hidden flex flex-col"
+          : "rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/35 dark:bg-indigo-950/20 overflow-hidden flex flex-col";
+      const headerCls = meta.isCurrent
+        ? "px-3.5 py-2.5 bg-violet-600 dark:bg-violet-700 text-white flex items-center justify-between gap-2"
+        : isPast
+          ? "px-3.5 py-2.5 bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-b border-slate-300 dark:border-slate-700 flex items-center justify-between gap-2"
+          : "px-3.5 py-2.5 bg-indigo-100/85 dark:bg-indigo-950/70 text-indigo-950 dark:text-indigo-200 border-b border-indigo-200 dark:border-indigo-800 flex items-center justify-between gap-2";
+      const listCls = useMultiColInnerGrid
+        ? "p-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"
+        : "p-2.5 space-y-2 flex-1";
+      const cardsHtml = entries.length === 0
+        ? `<p class="p-4 text-xs text-slate-500 text-center font-semibold">Chưa có lịch nhắc việc cho tuần này.</p>`
+        : `<div class="${listCls}">${entries.map(({ it, idx }) => renderAdminWeeklyWorkCard(it, idx, meta.isCurrent && isWeeklyWorkItemForToday(it, todayIdx))).join("")}</div>`;
+      const purgeBtn = (isPast && entries.length > 0)
+        ? `<button type="button" onclick="purgePastWeeklyWorkItems()" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-extrabold shrink-0">🧹 Xóa cũ</button>`
+        : `<span class="text-[11px] font-extrabold opacity-85 shrink-0">${entries.length} mục</span>`;
+      return `<div class="${boxCls}">
+        <div class="${headerCls}">
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">${escapeHtml(meta.label)}</div>
+            <div class="text-[11px] font-semibold opacity-90 truncate">${escapeHtml(meta.range)}</div>
+          </div>
+          ${purgeBtn}
+        </div>
+        ${cardsHtml}
       </div>`;
     }
 
     function renderAdminWeeklyWorkList() {
       const listEl = document.getElementById("adminWeeklyWorkList"); if (!listEl) return;
       const items = appData.weeklyWork.items || [];
-      if (items.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-500">Chưa có mục lịch tuần.</p>`;
-        return;
-      }
-
-      const thisWeekMon = getMondayOfWeekOffset(0);
-      const nextWeekMon = getMondayOfWeekOffset(1);
-      const pastItems = [];
-      const currentItems = [];
-      const futureItems = [];
-
+      const todayIdx = getTodayWeekIndexMonSun();
+      const weekMap = new Map();
+      weekMap.set(0, []);
       items.forEach((it, idx) => {
-        const dt = resolveWorkItemDate(it);
-        if (!dt) currentItems.push({ it, idx });
-        else if (dt < thisWeekMon) pastItems.push({ it, idx });
-        else if (dt >= nextWeekMon) futureItems.push({ it, idx });
-        else currentItems.push({ it, idx });
+        const off = getWorkItemWeekOffset(it);
+        if (!weekMap.has(off)) weekMap.set(off, []);
+        weekMap.get(off).push({ it, idx });
       });
 
-      const sections = [];
-      if (currentItems.length > 0) {
-        sections.push(`<div class="space-y-2"><div class="text-xs font-extrabold uppercase text-violet-900 dark:text-violet-200">Tuần này (${getWeekRangeText(0)}) • ${currentItems.length} mục</div>${currentItems.map(({ it, idx }) => renderAdminWeeklyWorkCard(it, idx)).join("")}</div>`);
+      const sortedOffsets = Array.from(weekMap.keys()).sort((a, b) => a - b);
+      // Desktop: hiện nhiều tuần song song dạng cột (2 hoặc 3 cột), nếu chỉ có 1 tuần thì dàn đều nhiều cột thẻ
+      let desktopHtml = "";
+      if (sortedOffsets.length === 1) {
+        desktopHtml = `<div class="hidden md:block">${renderAdminWorkWeekColumn(sortedOffsets[0], weekMap.get(sortedOffsets[0]), todayIdx, true)}</div>`;
       } else {
-        sections.push(`<p class="text-xs text-slate-500 font-semibold">Tuần này (${getWeekRangeText(0)}) chưa có lịch nhắc việc.</p>`);
+        const gridColsCls = sortedOffsets.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
+        desktopHtml = `<div class="hidden md:grid ${gridColsCls} gap-3.5 items-stretch">${sortedOffsets.map(off => renderAdminWorkWeekColumn(off, weekMap.get(off) || [], todayIdx, false)).join("")}</div>`;
       }
 
-      if (futureItems.length > 0) {
-        sections.push(`<div class="space-y-2 pt-1"><div class="text-xs font-extrabold uppercase text-indigo-900 dark:text-indigo-200">Tuần tới / Sắp tới (${futureItems.length} mục)</div>${futureItems.map(({ it, idx }) => renderAdminWeeklyWorkCard(it, idx, "Sắp tới")).join("")}</div>`);
-      }
+      // Mobile: thanh chuyển tuần < | Tuần | > + thẻ cột của tuần đang chọn
+      const mMeta = getWorkWeekHeadingMeta(adminWorkMobileWeekOffset);
+      const mEntries = weekMap.get(adminWorkMobileWeekOffset) || [];
+      const mobilePagerCls = mMeta.isCurrent
+        ? "flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-center truncate bg-violet-600 text-white shadow-2xs"
+        : "flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-center truncate bg-white dark:bg-slate-900 border border-violet-300 dark:border-slate-600 text-violet-900 dark:text-violet-200";
+      const mobileHtml = `
+        <div class="md:hidden space-y-2.5">
+          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-violet-50 dark:bg-slate-800 border border-violet-200 dark:border-slate-700">
+            <button type="button" onclick="shiftAdminWorkMobileWeek(-1)" aria-label="Tuần trước" class="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-violet-200 dark:border-slate-600 text-xs font-extrabold text-violet-900 dark:text-white">&lt;</button>
+            <button type="button" onclick="resetAdminWorkMobileWeek()" title="Bấm để về Tuần này" class="${mobilePagerCls}">${escapeHtml(mMeta.label)} (${escapeHtml(mMeta.shortRange)})</button>
+            <button type="button" onclick="shiftAdminWorkMobileWeek(1)" aria-label="Tuần sau" class="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-violet-200 dark:border-slate-600 text-xs font-extrabold text-violet-900 dark:text-white">&gt;</button>
+          </div>
+          ${renderAdminWorkWeekColumn(adminWorkMobileWeekOffset, mEntries, todayIdx, false)}
+        </div>
+      `;
 
-      if (pastItems.length > 0) {
-        sections.push(`
-          <details class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 overflow-hidden mt-2">
-            <summary class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <span>📜 Lịch các tuần trước đã qua (${pastItems.length} mục)</span>
-              <span class="flex items-center gap-2">
-                <button type="button" onclick="event.preventDefault();event.stopPropagation();purgePastWeeklyWorkItems()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold">🧹 Xóa lịch cũ</button>
-                <span class="text-[11px]">&#9660;</span>
-              </span>
-            </summary>
-            <div class="p-3 space-y-2 border-t border-slate-200 dark:border-slate-700">
-              ${pastItems.map(({ it, idx }) => renderAdminWeeklyWorkCard(it, idx, "Tuần trước")).join("")}
-            </div>
-          </details>`);
-      }
-
-      listEl.innerHTML = sections.join("");
+      listEl.innerHTML = desktopHtml + mobileHtml;
     }
 
     async function purgePastWeeklyWorkItems() {
@@ -6180,6 +6352,24 @@
       showToast(`Đã dọn sạch ${removed} mục lịch các tuần trước!`);
     }
     function handleWorkTextKeydown(e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); addWeeklyWorkItem(); } }
+    function toggleWeeklyWorkForm() {
+      const box = document.getElementById("weeklyWorkFormBox");
+      const btn = document.getElementById("btnToggleWorkForm");
+      if (!box) return;
+      const isHidden = box.classList.contains("hidden");
+      if (!isHidden) {
+        cancelEditWeeklyWorkItem();
+        return;
+      }
+      editingWorkIdx = -1;
+      document.getElementById("newWorkText").value = "";
+      const wkSel = document.getElementById("newWorkWeekOffset"); if (wkSel) wkSel.value = "0";
+      document.getElementById("workEditBanner").classList.add("hidden");
+      document.getElementById("workSubmitBtn").textContent = "Lưu";
+      box.classList.remove("hidden");
+      if (btn) btn.textContent = "✕ Đóng";
+      setTimeout(() => { const ta = document.getElementById("newWorkText"); if (ta) ta.focus(); }, 50);
+    }
     function editWeeklyWorkItem(idx) {
       const it = appData.weeklyWork.items[idx]; if (!it) return;
       editingWorkIdx = idx; document.getElementById("newWorkDayIndex").value = it.dayIndex; document.getElementById("newWorkTag").value = it.tag; document.getElementById("newWorkText").value = it.text;
@@ -6189,12 +6379,18 @@
         wkSel.value = String(matchedOffset !== undefined ? matchedOffset : 0);
       }
       document.getElementById("workEditBanner").classList.remove("hidden"); document.getElementById("workEditBannerText").textContent = `Đang sửa: ${it.dayLabel}`;
-      document.getElementById("workCancelBtn").classList.remove("hidden"); document.getElementById("workSubmitBtn").textContent = "Lưu";
+      document.getElementById("workSubmitBtn").textContent = "Lưu";
+      const box = document.getElementById("weeklyWorkFormBox"); if (box) box.classList.remove("hidden");
+      const btn = document.getElementById("btnToggleWorkForm"); if (btn) btn.textContent = "✕ Đóng";
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     function cancelEditWeeklyWorkItem() {
       editingWorkIdx = -1; document.getElementById("newWorkText").value = "";
       const wkSel = document.getElementById("newWorkWeekOffset"); if (wkSel) wkSel.value = "0";
-      document.getElementById("workEditBanner").classList.add("hidden"); document.getElementById("workCancelBtn").classList.add("hidden"); document.getElementById("workSubmitBtn").textContent = "+ Thêm";
+      document.getElementById("workEditBanner").classList.add("hidden");
+      document.getElementById("workSubmitBtn").textContent = "Lưu";
+      const box = document.getElementById("weeklyWorkFormBox"); if (box) box.classList.add("hidden");
+      const btn = document.getElementById("btnToggleWorkForm"); if (btn) btn.textContent = "+ Thêm";
     }
     function sortWeeklyWorkChronologically(items) {
       const toSortKey = (it) => {
