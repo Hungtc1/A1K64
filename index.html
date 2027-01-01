@@ -5070,12 +5070,13 @@
         overrides: pd.overrides || appData.personalSchedule.overrides || {},
         versions: incomingVersions,
         hasNgayApDungCol: hasCol,
+        scriptVersion: String(pd.scriptVersion || ""),
         rates: pd.rates || appData.personalSchedule.rates || {}
       };
       syncDiagnostics.personalStatus = "ok";
       syncDiagnostics.personalMessage = incomingVersions.length > 0
-        ? `Đã tải ${incomingVersions.length} phiên bản TKB theo NgayApDung`
-        : `Đã tải ${appData.personalSchedule.rows.length} dòng TKB cá nhân`;
+        ? `Đồng bộ thành công (Script v${pd.scriptVersion || "?"}, ${incomingVersions.length} mốc NgayApDung)`
+        : `Đã tải ${appData.personalSchedule.rows.length} dòng TKB (Script v${pd.scriptVersion || "cũ"}, chưa có versions)`;
       saveAppData();
       if (adminUnlocked && currentAdminSubTab === "personal") renderPersonalSchedule();
       renderDiagnosticBox();
@@ -5465,7 +5466,9 @@
               applyPersonalSheetData(pRes.data);
             } else {
               syncDiagnostics.personalStatus = "error";
-              syncDiagnostics.personalMessage = pRes.message;
+              syncDiagnostics.personalMessage = pRes.message || "Không thể kết nối Sheet cá nhân";
+              if (adminUnlocked && currentAdminSubTab === "personal") renderPersonalSchedule();
+              renderDiagnosticBox();
             }
           });
           tasks.push(personalTask);
@@ -5498,7 +5501,7 @@
       } else if (!needsPolling && unpaidQrPollTimer) { clearInterval(unpaidQrPollTimer); unpaidQrPollTimer = null; }
     }
 
-    async function testSheetConnections() { showToast("Đang kiểm tra kết nối 2 Sheet..."); await syncAllSheets(false); renderDiagnosticBox(); }
+    async function testSheetConnections() { showToast("Đang kiểm tra kết nối trực tiếp 2 Sheet..."); await syncAllSheets(true, true); renderDiagnosticBox(); }
 
     function renderDiagnosticBox() {
       const box = document.getElementById("connectionDiagnosticBox"); if (!box) return;
@@ -6029,6 +6032,8 @@
           } else if (pRes.message) {
             syncDiagnostics.personalStatus = "error";
             syncDiagnostics.personalMessage = pRes.message;
+            if (currentAdminSubTab === "personal") renderPersonalSchedule();
+            renderDiagnosticBox();
           }
         });
         saveAppData();
@@ -6512,12 +6517,19 @@
       }
       const syncBadge = document.getElementById("personalSheetSyncBadge");
       if (syncBadge) {
+        const hasPersonalUrl = Boolean((appData.settings && appData.settings.personalScriptUrl || "").trim());
         const baseSync = syncDiagnostics.personalStatus === "ok"
-          ? `Đã đồng bộ từ Sheet_Ca_Nhan_GV (${syncDiagnostics.lastSyncTime})`
+          ? `Đã đồng bộ từ Sheet_Ca_Nhan_GV (${syncDiagnostics.lastSyncTime || "vừa xong"})`
           : "";
-        if (weekResolved.missingNgayApDungFromScript) {
-          syncBadge.className = "text-[11px] sm:text-xs text-amber-700 dark:text-amber-300 font-bold mt-0.5";
-          syncBadge.textContent = "⚠ Script cá nhân đang chạy bản cũ (chưa đọc cột NgayApDung) — hãy copy file Sheet_Ca_Nhan_GV_Code.gs & Triển khai lại!";
+        if (syncDiagnostics.personalStatus === "error") {
+          syncBadge.className = "text-[11px] sm:text-xs text-rose-600 dark:text-rose-400 font-bold mt-0.5 flex flex-wrap items-center gap-1.5";
+          syncBadge.innerHTML = `<span>❌ Lỗi Sheet cá nhân: ${escapeHtml(syncDiagnostics.personalMessage || "Không đọc được dữ liệu")}</span><button type="button" onclick="switchAdminSubTab('settings')" class="underline font-extrabold text-indigo-700 dark:text-indigo-300">Mở Cài đặt &rarr;</button>`;
+        } else if (syncDiagnostics.personalStatus === "pending" && hasPersonalUrl) {
+          syncBadge.className = "text-[11px] sm:text-xs text-blue-700 dark:text-blue-300 font-semibold mt-0.5";
+          syncBadge.textContent = "⏳ Đang đồng bộ TKB mới nhất từ Sheet_Ca_Nhan_GV...";
+        } else if (weekResolved.missingNgayApDungFromScript) {
+          syncBadge.className = "text-[11px] sm:text-xs text-amber-700 dark:text-amber-300 font-bold mt-0.5 flex flex-wrap items-center gap-1.5";
+          syncBadge.innerHTML = `<span>⚠ ${baseSync ? baseSync + " • " : ""}URL đang gắn vẫn trả về bản cũ (chưa đọc cột NgayApDung). Hãy cập nhật Sheet_Ca_Nhan_GV_Code.gs v3.4 &amp; chọn Phiên bản mới khi Triển khai!</span><button type="button" onclick="switchAdminSubTab('settings')" class="underline font-extrabold text-indigo-700 dark:text-indigo-300">Kiểm tra link &rarr;</button>`;
         } else {
           syncBadge.className = "text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5";
           const verLabel = weekResolved.appliedStartDate
