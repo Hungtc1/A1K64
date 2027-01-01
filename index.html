@@ -2649,8 +2649,12 @@
     let activeSyncPromise = null;
     let syncEpoch = 0;
     let unpaidQrPollTimer = null;
+    let adminCoreLoaded = false;
+    let adminCorePromise = null;
     let adminSummaryLoaded = false;
     let adminSummaryPromise = null;
+    let studentExamLoaded = false;
+    let studentExamPromise = null;
     let studentSummaryLoaded = false;
     let studentSummaryPromise = null;
 
@@ -3466,7 +3470,11 @@
       if (adminView) adminView.classList.add("hidden");
       updateSharedStudentAuthUI();
       updateUnpaidQrPollingState();
-      if ((tab === "fees" || tab === "scores") && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 90000) syncAllSheets(false);
+      if (tab === "scores" && !adminUnlocked && activeStudentStt && !studentExamLoaded && appData.settings.scriptUrl) {
+        ensureStudentExamLoaded(false);
+      } else if ((tab === "fees" || tab === "scores") && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 90000) {
+        syncAllSheets(false);
+      }
     }
 
     // ==================== ĐĂNG NHẬP DÙNG CHUNG CHO PH/HS (HỌ TÊN + MẬT KHẨU) ====================
@@ -3631,13 +3639,29 @@
       let matched = null;
 
       if (url) {
+        studentExamLoaded = false;
         studentSummaryLoaded = false;
         if (!silent && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Đang kiểm tra & tải dữ liệu..."; }
         const hasCachedImg = Boolean(lastImageSig && ((appData.images && (appData.images.notice || appData.images.tkb || appData.images.work)) || lastImageSig === "empty"));
-        const loginParams = { name: rawName, pw: rawPass, skipSummary: "1" };
-        if (!silent || syncDiagnostics.classStatus === "ok" || hasCachedImg) loginParams.skipImages = "1";
-        if (hasCachedImg) loginParams.imgSig = lastImageSig;
-        if (syncDiagnostics.classStatus === "ok") loginParams.lite = "1";
+        const hasPublicData = syncDiagnostics.classStatus === "ok" || Boolean(appData.tkbMain && Array.isArray(appData.tkbMain.days) && appData.tkbMain.days.length > 0);
+        const preferScopedLogin = !silent || hasPublicData;
+        const targetStudentScope = currentMainTab === "scores" ? "student_scores" : "student_fees";
+        const loginParams = {
+          name: rawName,
+          pw: rawPass,
+          skipSummary: (currentMainTab === "scores" && studentScoreSubMode === "summary") ? "" : "1"
+        };
+        if (preferScopedLogin) {
+          loginParams.scope = targetStudentScope;
+          loginParams.lite = "1";
+          loginParams.skipImages = "1";
+        } else {
+          if (syncDiagnostics.classStatus === "ok") loginParams.lite = "1";
+          if (hasCachedImg) {
+            loginParams.skipImages = "1";
+            loginParams.imgSig = lastImageSig;
+          }
+        }
         const res = await fetchSheetJson(url, loginParams);
         if (!silent && submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Đăng nhập & Tra cứu ngay"; }
         if (!res.ok) {
@@ -3650,9 +3674,16 @@
           if (validNamedStudent) {
             applyClassSheetData({ ...res.data, students: [validNamedStudent] }, false, true);
             matched = appData.students[0] || null;
+            if (matched && !preferScopedLogin) {
+              syncDiagnostics.classStatus = "ok";
+              syncDiagnostics.classMessage = "Đồng bộ thành công";
+              const tBoot = new Date();
+              syncDiagnostics.lastSyncTime = `${String(tBoot.getHours()).padStart(2, "0")}:${String(tBoot.getMinutes()).padStart(2, "0")}`;
+            }
           }
         }
       } else {
+        studentExamLoaded = true;
         studentSummaryLoaded = true;
         matched = (appData.students || []).find(s =>
           normalizePersonNameKey(s.name) === normInputKey &&
@@ -3679,6 +3710,7 @@
       if (errEl) errEl.classList.add("hidden");
       activeStudentStt = matched.stt;
       sessionStudentPass = rawPass;
+      lastAutoSyncTimestamp = Date.now();
       if (rememberEl && rememberEl.checked) {
         localStorage.setItem(SAVED_REMEMBER_KEY, "1");
         localStorage.setItem(SAVED_USER_KEY, matched.name);
@@ -3694,15 +3726,58 @@
       updateSharedStudentAuthUI();
       updateUnpaidQrPollingState();
       if (!silent) showToast(`${matched.name} đã đăng nhập thành công!`);
-      if (url && !studentSummaryLoaded && appData.settings.showScoresTab !== false) {
-        if (currentMainTab === "scores" && studentScoreSubMode === "summary") {
-          ensureStudentSummaryLoaded(false);
-        } else {
-          setTimeout(() => {
-            if (!adminUnlocked && activeStudentStt && !studentSummaryLoaded) ensureStudentSummaryLoaded(false);
-          }, 400);
+      if (url && syncDiagnostics.classStatus !== "ok") {
+        setTimeout(() => {
+          if (!adminUnlocked && syncDiagnostics.classStatus !== "ok") syncAllSheets(false);
+        }, 150);
+      }
+      if (url && appData.settings.showScoresTab !== false) {
+        if (!studentExamLoaded) {
+          if (currentMainTab === "scores") {
+            await ensureStudentExamLoaded(false);
+          } else {
+            setTimeout(() => {
+              if (!adminUnlocked && activeStudentStt && !studentExamLoaded) ensureStudentExamLoaded(false);
+            }, 250);
+          }
+        }
+        if (!studentSummaryLoaded) {
+          if (currentMainTab === "scores" && studentScoreSubMode === "summary") {
+            ensureStudentSummaryLoaded(false);
+          } else {
+            setTimeout(() => {
+              if (!adminUnlocked && activeStudentStt && !studentSummaryLoaded) ensureStudentSummaryLoaded(false);
+            }, 500);
+          }
         }
       }
+    }
+
+    async function ensureStudentExamLoaded(showLoadingToast = false) {
+      if (studentExamLoaded || adminUnlocked || !activeStudentStt || !sessionStudentPass) return;
+      const st = (appData.students || []).find(s => Number(s.stt) === Number(activeStudentStt));
+      const classUrl = (appData.settings.scriptUrl || "").trim();
+      if (!st || !classUrl) return;
+      if (studentExamPromise) return studentExamPromise;
+      const targetSttSnap = Number(activeStudentStt);
+      if (showLoadingToast) showToast("Đang tải điểm thi & phúc khảo...");
+      studentExamPromise = fetchSheetJson(classUrl, { name: st.name, pw: sessionStudentPass, scope: "student_scores", lite: "1", skipImages: "1", skipSummary: "1" })
+        .then(res => {
+          if (adminUnlocked || Number(activeStudentStt) !== targetSttSnap) return;
+          if (res && res.ok && res.data && res.data.lookup !== "not_found") {
+            applyClassSheetData(res.data, false, true);
+            studentExamLoaded = true;
+            saveAppData();
+            if (currentMainTab === "scores") renderStudentScoresView();
+          }
+        })
+        .finally(() => {
+          studentExamPromise = null;
+          if (!adminUnlocked && Number(activeStudentStt) === targetSttSnap && currentMainTab === "scores") {
+            renderStudentScoresView();
+          }
+        });
+      return studentExamPromise;
     }
 
     async function ensureStudentSummaryLoaded(showLoadingToast = false) {
@@ -3711,14 +3786,16 @@
       const classUrl = (appData.settings.scriptUrl || "").trim();
       if (!st || !classUrl) return;
       if (studentSummaryPromise) return studentSummaryPromise;
+      const targetSttSnap = Number(activeStudentStt);
       if (showLoadingToast) showToast("Đang tải điểm tổng kết...");
       studentSummaryPromise = fetchSheetJson(classUrl, { name: st.name, pw: sessionStudentPass, scope: "student_summary" })
         .then(res => {
+          if (adminUnlocked || Number(activeStudentStt) !== targetSttSnap) return;
           if (res && res.ok && res.data && res.data.summaryData) {
             applyClassSheetData(res.data, false, true);
             studentSummaryLoaded = true;
             saveAppData();
-            if (!adminUnlocked && activeStudentStt && currentMainTab === "scores") renderStudentScoresView();
+            if (currentMainTab === "scores") renderStudentScoresView();
           }
         })
         .finally(() => { studentSummaryPromise = null; });
@@ -3728,6 +3805,8 @@
     function clearSavedStudentCode() {
       activeStudentStt = null;
       sessionStudentPass = "";
+      studentExamLoaded = false;
+      studentExamPromise = null;
       studentSummaryLoaded = false;
       studentSummaryPromise = null;
       localStorage.removeItem(SAVED_REMEMBER_KEY);
@@ -3808,9 +3887,12 @@
         ? `${appealTimeParts.dateStr}${appealTimeParts.timeStr ? ` • ${appealTimeParts.timeStr}` : ""}`
         : "";
 
+      const isExamSyncing = !studentExamLoaded && Boolean((appData.settings.scriptUrl || "").trim()) && Boolean(studentExamPromise);
       const tbody = document.getElementById("studentExamScoresBody");
       tbody.innerHTML = subjects.length === 0
-        ? `<tr><td colspan="4" class="py-4 text-center text-slate-500 font-semibold">Chưa có môn thi nào trong tab Diem_Thi.</td></tr>`
+        ? `<tr><td colspan="4" class="py-4 text-center text-slate-500 font-semibold">${isExamSyncing ? "⏳ Đang tải điểm thi & phúc khảo..." : "Chưa có môn thi nào trong tab Diem_Thi."}</td></tr>`
+        : isExamSyncing && (!examRec.scores || Object.keys(examRec.scores).length === 0)
+        ? `<tr><td colspan="4" class="py-5 text-center text-xs sm:text-sm font-bold text-slate-500">⏳ Đang tải điểm thi & phúc khảo từ Google Sheet...</td></tr>`
         : subjects.map(subjKey => {
           const rawScore = examRec.scores && examRec.scores[subjKey] !== undefined ? normalizeScoreValue(examRec.scores[subjKey]) : "";
           const scoreVal = rawScore !== "" ? rawScore : "—";
@@ -4513,8 +4595,9 @@
         countBadge.textContent = `Hiển thị: ${filtered.length} / ${examData.records.length} HS`;
       }
 
+      const isLoadingCore = adminUnlocked && !adminCoreLoaded && Boolean((appData.settings.scriptUrl || "").trim()) && (examData.records || []).length === 0;
       body.innerHTML = filtered.length === 0
-        ? `<tr><td colspan="${totalCols}" class="py-6 text-center text-slate-500 font-semibold">Không tìm thấy học sinh phù hợp.</td></tr>`
+        ? `<tr><td colspan="${totalCols}" class="py-6 text-center text-slate-500 font-semibold">${isLoadingCore ? "⏳ Đang tải bảng điểm từ Google Sheet..." : "Không tìm thấy học sinh phù hợp."}</td></tr>`
         : filtered.map(rec => {
           const isEditing = !bulkEditingScores && Number(editingScoreStt) === Number(rec.stt);
           const ap = appealMap.get(Number(rec.stt));
@@ -4899,8 +4982,9 @@
       });
 
       const totalSummaryCols = 6 + SUMMARY_SUBJECT_KEYS.length + (isCaNam ? 1 : 0);
+      const isLoadingSummary = adminUnlocked && !adminSummaryLoaded && Boolean((appData.settings.scriptUrl || "").trim()) && list.length === 0;
       body.innerHTML = filtered.length === 0
-        ? `<tr><td colspan="${totalSummaryCols}" class="py-6 text-center text-slate-500 font-semibold">Không tìm thấy học sinh phù hợp.</td></tr>`
+        ? `<tr><td colspan="${totalSummaryCols}" class="py-6 text-center text-slate-500 font-semibold">${isLoadingSummary ? "⏳ Đang tải bảng điểm tổng kết từ Google Sheet..." : "Không tìm thấy học sinh phù hợp."}</td></tr>`
         : filtered.map(rec => {
         const isEdit = !bulkEditingSummary && Number(editingSummaryStt) === Number(rec.stt);
         const subjTds = SUMMARY_SUBJECT_KEYS.map(k => {
@@ -5332,12 +5416,22 @@
       if (Array.isArray(d.studentNames) && d.studentNames.length > 0) {
         appData.studentNames = d.studentNames.map(n => String(n || "").trim()).filter(Boolean);
       }
+      if (isAdminPayload && d.scope === "auth") return;
       if (isAdminPayload && d.scope === "summary") {
         if (d.summaryData) {
           if (Array.isArray(d.summaryData.HK1)) appData.summaryData.HK1 = ensureFullRosterInSummaryRecords(d.summaryData.HK1, "HK1", appData.students, false);
           if (Array.isArray(d.summaryData.HK2)) appData.summaryData.HK2 = ensureFullRosterInSummaryRecords(d.summaryData.HK2, "HK2", appData.students, false);
           if (Array.isArray(d.summaryData.CaNam)) appData.summaryData.CaNam = ensureFullRosterInSummaryRecords(d.summaryData.CaNam, "CaNam", appData.students, false);
           adminSummaryLoaded = true;
+        }
+        return;
+      }
+      if (!isAdminPayload && d.scope === "student_summary") {
+        if (d.summaryData) {
+          if (Array.isArray(d.summaryData.HK1)) appData.summaryData.HK1 = ensureFullRosterInSummaryRecords(d.summaryData.HK1, "HK1", appData.students, true);
+          if (Array.isArray(d.summaryData.HK2)) appData.summaryData.HK2 = ensureFullRosterInSummaryRecords(d.summaryData.HK2, "HK2", appData.students, true);
+          if (Array.isArray(d.summaryData.CaNam)) appData.summaryData.CaNam = ensureFullRosterInSummaryRecords(d.summaryData.CaNam, "CaNam", appData.students, true);
+          studentSummaryLoaded = true;
         }
         return;
       }
@@ -5365,8 +5459,12 @@
 
       const isSingleOnly = isSingleStudentPayload || (!isAdminPayload && Boolean(d.access === "student"));
       if (Array.isArray(d.students)) {
-        if (isAdminPayload || isSingleOnly) mergeSheetStudentsIntoApp(d.students, true);
-        else if (!activeStudentStt) appData.students = [];
+        if (isAdminPayload || isSingleOnly) {
+          mergeSheetStudentsIntoApp(d.students, true);
+          if (isAdminPayload) adminCoreLoaded = true;
+        } else if (!activeStudentStt) {
+          appData.students = [];
+        }
       }
 
       if (d.appealDeadline) appData.examData.appealDeadline = normalizeDateToIso(d.appealDeadline) || appData.examData.appealDeadline;
@@ -5374,6 +5472,9 @@
       const remoteExam = d.diemThi || d.examData;
       if (remoteExam && (Array.isArray(remoteExam.subjects) || Array.isArray(remoteExam.records))) {
         appData.examData = mergeRemoteExamData(remoteExam, !isAdminPayload);
+        if (!isAdminPayload && (d.scope === "student_scores" || (isSingleOnly && d.scope !== "student_fees"))) {
+          studentExamLoaded = true;
+        }
       } else if (!isAdminPayload && !activeStudentStt) {
         appData.examData.records = [];
       }
@@ -5385,7 +5486,7 @@
           appData.examData.subjects || [],
           isAdminPayload ? (appData.appeals || []) : []
         );
-      } else if (!isAdminPayload && !activeStudentStt) {
+      } else if (!isAdminPayload && !activeStudentStt && d.scope !== "student_fees") {
         appData.appeals = [];
       }
       syncSbdAcrossApp(appData.examData.records || []);
@@ -5442,6 +5543,10 @@
             if (myEpoch !== syncEpoch) return;
             if (!wasAdminReq && adminUnlocked) return;
             if (classRes.ok && classRes.data) {
+              if (mustBypassCache && classParams.skipSummary === "1") {
+                if (wasAdminReq) adminSummaryLoaded = false;
+                else if (activeStudentName && activeStudentPw) studentSummaryLoaded = false;
+              }
               applyClassSheetData(classRes.data, wasAdminReq, !wasAdminReq && Boolean(activeStudentName && activeStudentPw));
               syncDiagnostics.classStatus = "ok";
               syncDiagnostics.classMessage = wasAdminReq
@@ -5955,21 +6060,52 @@
       setTimeout(() => pinInp.focus(), 100);
     }
 
+    async function ensureAdminCoreLoaded(showLoadingToast = false) {
+      if (adminCoreLoaded || !adminUnlocked || !sessionAdminPinHash) return;
+      const classUrl = (appData.settings.scriptUrl || "").trim();
+      if (!classUrl) { adminCoreLoaded = true; return; }
+      if (adminCorePromise) return adminCorePromise;
+      const myEpoch = syncEpoch;
+      if (showLoadingToast) showToast("Đang tải danh sách lớp & bảng điểm...");
+      adminCorePromise = fetchSheetJson(classUrl, { pinHash: sessionAdminPinHash, scope: "core", lite: "1", skipImages: "1", skipSummary: "1" })
+        .then(res => {
+          if (myEpoch !== syncEpoch || !adminUnlocked) return;
+          if (res && res.ok && res.data && res.data.access === "admin") {
+            applyClassSheetData(res.data, true, false);
+            adminCoreLoaded = true;
+            syncDiagnostics.classStatus = "ok";
+            syncDiagnostics.classMessage = `Đồng bộ GVCN thành công (${appData.students.length} học sinh)`;
+            const tNow = new Date();
+            syncDiagnostics.lastSyncTime = `${String(tNow.getHours()).padStart(2, "0")}:${String(tNow.getMinutes()).padStart(2, "0")}`;
+            saveAppData();
+            renderAdminView();
+            renderDiagnosticBox();
+            if (typeof renderStatusBar === "function") renderStatusBar();
+            else if (typeof renderHeaderMeta === "function") renderHeaderMeta();
+          }
+        })
+        .finally(() => { adminCorePromise = null; });
+      return adminCorePromise;
+    }
+
     async function ensureAdminSummaryLoaded(showLoadingToast = false) {
       if (adminSummaryLoaded || !adminUnlocked || !sessionAdminPinHash) return;
       const classUrl = (appData.settings.scriptUrl || "").trim();
       if (!classUrl) return;
       if (adminSummaryPromise) return adminSummaryPromise;
+      const myEpoch = syncEpoch;
       if (showLoadingToast) showToast("Đang tải bảng điểm ĐTB...");
-      adminSummaryPromise = fetchSheetJson(classUrl, { pinHash: sessionAdminPinHash, scope: "summary" })
-        .then(res => {
-          if (res && res.ok && res.data && res.data.summaryData) {
-            applyClassSheetData(res.data, true, false);
-            saveAppData();
-            if (adminUnlocked && currentAdminSubTab === "summary") renderAdminSummaryTable();
-          }
-        })
-        .finally(() => { adminSummaryPromise = null; });
+      adminSummaryPromise = (async () => {
+        if (!adminCoreLoaded) await ensureAdminCoreLoaded(false);
+        if (myEpoch !== syncEpoch || !adminUnlocked || adminSummaryLoaded || !sessionAdminPinHash) return;
+        const res = await fetchSheetJson(classUrl, { pinHash: sessionAdminPinHash, scope: "summary" });
+        if (myEpoch !== syncEpoch || !adminUnlocked) return;
+        if (res && res.ok && res.data && res.data.summaryData) {
+          applyClassSheetData(res.data, true, false);
+          saveAppData();
+          if (adminUnlocked && currentAdminSubTab === "summary") renderAdminSummaryTable();
+        }
+      })().finally(() => { adminSummaryPromise = null; });
       return adminSummaryPromise;
     }
 
@@ -5988,15 +6124,13 @@
       if (classUrl) {
         const verifyBtn = document.querySelector("#adminPinModal button[onclick='verifyAdminPin()']");
         const prevBtnText = verifyBtn ? verifyBtn.textContent : "";
-        if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.textContent = "Đang xác thực & tải lịch..."; }
+        if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.textContent = "Đang xác thực PIN..."; }
 
-        // Gửi song song cả 2 Sheet cùng lúc (tận dụng ScriptCache & bỏ qua DTB nặng + ảnh đã cache)
-        const classParams = { pinHash: inputHash, skipSummary: "1", skipImages: "1" };
-        if (syncDiagnostics.classStatus === "ok") classParams.lite = "1";
-        const classReq = fetchSheetJson(classUrl, classParams);
+        // Gửi song song: xác thực PIN siêu tốc (< 0.5s) + Sheet lịch dạy cá nhân GV
+        const authReq = fetchSheetJson(classUrl, { pinHash: inputHash, scope: "auth" });
         const personalReq = personalUrl ? fetchSheetJson(personalUrl, { pinHash: inputHash, fresh: "1" }) : Promise.resolve(null);
 
-        const res = await classReq;
+        const res = await authReq;
         if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = prevBtnText || "Mở khóa quản trị"; }
         if (!res.ok || !res.data || res.data.access !== "admin") {
           const fails = (lock.fails || 0) + 1;
@@ -6011,20 +6145,29 @@
         sessionAdminPinHash = inputHash;
         appData.settings.adminPinHash = inputHash;
         adminUnlocked = true;
-        adminSummaryLoaded = false;
         currentAdminSubTab = "personal";
-        applyClassSheetData(res.data, true, false);
-        syncDiagnostics.classStatus = "ok";
-        syncDiagnostics.classMessage = `Đồng bộ GVCN thành công (${appData.students.length} học sinh)`;
-        const tNow = new Date();
-        syncDiagnostics.lastSyncTime = `${String(tNow.getHours()).padStart(2, "0")}:${String(tNow.getMinutes()).padStart(2, "0")}`;
+
+        const isFastAuth = res.data.scope === "auth";
+        if (isFastAuth) {
+          adminCoreLoaded = false;
+          adminSummaryLoaded = false;
+        } else {
+          // Tương thích ngược nếu Apps Script đang chạy bản <= v4.2
+          adminSummaryLoaded = false;
+          applyClassSheetData(res.data, true, false);
+          adminCoreLoaded = true;
+          syncDiagnostics.classStatus = "ok";
+          syncDiagnostics.classMessage = `Đồng bộ GVCN thành công (${appData.students.length} học sinh)`;
+          const tNow = new Date();
+          syncDiagnostics.lastSyncTime = `${String(tNow.getHours()).padStart(2, "0")}:${String(tNow.getMinutes()).padStart(2, "0")}`;
+        }
 
         closeModal("adminPinModal");
         updateAdminHeaderLockUI();
         showAdminWorkspace();
         showToast("Đã mở khóa Góc GVCN!");
 
-        // Nhận kết quả Sheet cá nhân đang chạy song song & tải ngầm bảng ĐTB sau
+        // Nhận kết quả Sheet cá nhân đang chạy song song & tải ngầm dữ liệu lớp (core -> ĐTB)
         personalReq.then(pRes => {
           if (!adminUnlocked || !pRes) return;
           if (pRes.ok && pRes.data) {
@@ -6037,7 +6180,13 @@
           }
         });
         saveAppData();
-        ensureAdminSummaryLoaded(false);
+        if (isFastAuth) {
+          ensureAdminCoreLoaded(false).then(() => {
+            if (adminUnlocked && !adminSummaryLoaded) ensureAdminSummaryLoaded(false);
+          });
+        } else {
+          ensureAdminSummaryLoaded(false);
+        }
         return;
       }
 
@@ -6057,6 +6206,7 @@
       syncEpoch++;
       sessionAdminPinHash = inputHash;
       adminUnlocked = true;
+      adminCoreLoaded = true;
       adminSummaryLoaded = true;
       currentAdminSubTab = "personal";
       closeModal("adminPinModal");
@@ -6077,7 +6227,10 @@
     function lockAdminAndExit() {
       syncEpoch++;
       adminUnlocked = false;
+      adminCoreLoaded = false;
+      adminCorePromise = null;
       adminSummaryLoaded = false;
+      adminSummaryPromise = null;
       sessionAdminPinHash = "";
       currentAdminSubTab = "personal";
       updateAdminHeaderLockUI();
@@ -6143,7 +6296,9 @@
           : "flex-1 sm:flex-initial px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-blue-50";
       });
       renderAdminView();
-      if (sub === "summary" && adminUnlocked && !adminSummaryLoaded && appData.settings.scriptUrl) {
+      if ((sub === "fees" || sub === "scores") && adminUnlocked && !adminCoreLoaded && appData.settings.scriptUrl) {
+        ensureAdminCoreLoaded(true);
+      } else if (sub === "summary" && adminUnlocked && !adminSummaryLoaded && appData.settings.scriptUrl) {
         ensureAdminSummaryLoaded(true);
       } else if ((sub === "scores" || sub === "summary") && adminUnlocked && appData.settings.scriptUrl && Date.now() - lastAutoSyncTimestamp > 90000) {
         syncAllSheets(false);
@@ -6237,9 +6392,10 @@
       const tbody = document.getElementById("adminStudentTableBody");
       const mobileCards = document.getElementById("adminStudentCardsMobile");
 
+      const isLoadingCoreFees = adminUnlocked && !adminCoreLoaded && Boolean((appData.settings.scriptUrl || "").trim()) && (appData.students || []).length === 0;
       if (tbody) {
         tbody.innerHTML = filtered.length === 0
-          ? `<tr><td colspan="7" class="py-6 text-center text-slate-500 font-semibold">Không có học sinh phù hợp.</td></tr>`
+          ? `<tr><td colspan="7" class="py-6 text-center text-slate-500 font-semibold">${isLoadingCoreFees ? "⏳ Đang tải danh sách học sinh từ Google Sheet..." : "Không có học sinh phù hợp."}</td></tr>`
           : filtered.map(st => {
             const total = (st.items || []).reduce((sum, it) => sum + parseMoneySmart(it.amount), 0);
             const isPaid = normalizeFeeStatus(st.status) === "PAID";
@@ -6258,7 +6414,7 @@
 
       if (mobileCards) {
         mobileCards.innerHTML = filtered.length === 0
-          ? `<div class="p-4 text-center text-xs text-slate-500 font-semibold">Không có học sinh phù hợp.</div>`
+          ? `<div class="p-4 text-center text-xs text-slate-500 font-semibold">${isLoadingCoreFees ? "⏳ Đang tải danh sách học sinh..." : "Không có học sinh phù hợp."}</div>`
           : filtered.map(st => {
             const total = (st.items || []).reduce((sum, it) => sum + parseMoneySmart(it.amount), 0);
             const isPaid = normalizeFeeStatus(st.status) === "PAID";
