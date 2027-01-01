@@ -190,6 +190,7 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     .fade-in { animation: fadeIn 0.2s ease-out; }
+    a, button, summary { touch-action: manipulation; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -750,6 +751,7 @@
           <input type="text" id="sharedLoginUsername" autocomplete="off"
             placeholder="Nhập họ tên học sinh (không cần gõ dấu cũng nhận diện)..."
             oninput="handleStudentNameInput(this.value)"
+            onfocus="prewarmClassScript()"
             onkeydown="handleStudentNameKeydown(event)"
             class="w-full px-3.5 py-3 rounded-xl border-2 border-blue-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm sm:text-base font-bold focus:outline-none focus:border-navy-700 dark:focus:border-blue-400" />
           <div id="studentNameSuggestBox" class="hidden mt-1.5 flex flex-wrap items-center gap-1.5"></div>
@@ -762,6 +764,7 @@
           </label>
           <div class="relative">
             <input type="password" id="sharedLoginPassword" maxlength="16" placeholder="Nhập mật khẩu học sinh..."
+              onfocus="prewarmClassScript()"
               onkeydown="if(event.key==='Enter') handleSharedStudentLogin()"
               class="w-full pl-3.5 pr-11 py-3 rounded-xl border-2 border-blue-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm sm:text-base font-extrabold tracking-wider focus:outline-none focus:border-navy-700 dark:focus:border-blue-400" />
             <button type="button" onclick="toggleSecretField('sharedLoginPassword', this)" title="Hiện / Ẩn mật khẩu" aria-label="Hiện / Ẩn mật khẩu"
@@ -1166,12 +1169,26 @@
       <!-- ADMIN SUB 3: THÔNG BÁO, LỊCH TUẦN, ẢNH & CÀI ĐẶT CỔNG -->
       <div id="admin-panel-notice" class="hidden space-y-4 min-w-0">
         <!-- THÔNG BÁO GHIM -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Nội dung chữ Thông báo ghim đầu trang</h3>
-          <div class="space-y-3 max-w-3xl">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Nội dung chữ Thông báo ghim đầu trang</h3>
+              <button type="button" id="btnToggleNoticeEditor" onclick="toggleAdminNoticeEditor()" aria-expanded="false" aria-controls="adminNoticeEditorBody" title="Ẩn / mở khung nhập thông báo ghim"
+                class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-amber-300 dark:border-slate-600 text-amber-900 dark:text-amber-300 transition">
+                <svg id="adminNoticeToggleTriangle" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="4,7 20,7 12,18" />
+                </svg>
+              </button>
+            </div>
+            <span id="noticeSaveFeedback" class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400"></span>
+          </div>
+          <div id="adminNoticeEditorBody" class="hidden space-y-3 max-w-3xl pt-1">
             <div>
-              <label class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">Tiêu đề ngắn gọn:</label>
-              <input type="text" id="editNoticeTitle" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold" />
+              <label for="editNoticeTitle" class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">Tiêu đề ngắn gọn:</label>
+              <input type="text" id="editNoticeTitle" autocomplete="off"
+                placeholder="Nhập tiêu đề hoặc dán link web (http://... hoặc https://...)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold" />
+              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">💡 Có thể nhập tiêu đề chữ hoặc link web dạng <code>http://...</code> / <code>https://...</code> — bấm 1 lần để mở ngay.</p>
             </div>
             <div>
               <label class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">Nội dung gửi phụ huynh &amp; học sinh:</label>
@@ -1179,7 +1196,6 @@
             </div>
             <div class="flex items-center gap-3">
               <button onclick="savePinnedNotice()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 dark:bg-blue-600 text-white text-sm font-extrabold transition">Lưu &amp; Đăng thông báo</button>
-              <span id="noticeSaveFeedback" class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400"></span>
             </div>
           </div>
         </div>
@@ -1572,8 +1588,15 @@
             <input type="url" id="cfgScriptUrl" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-mono" />
           </div>
           <div class="md:col-span-2">
-            <label class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">2. Link Google Apps Script Cá nhân (Sheet_Ca_Nhan_GV):</label>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <label class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200">2. Link Google Apps Script Cá nhân (Sheet_Ca_Nhan_GV):</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyActivePersonalUrl()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-extrabold text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition">📋 Copy link</button>
+                <button type="button" onclick="restoreDefaultPersonalUrl(true)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 text-[11px] font-extrabold text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 transition">↩ Dùng link mặc định</button>
+              </div>
+            </div>
             <input type="url" id="cfgPersonalScriptUrl" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-mono" />
+            <p id="cfgPersonalUrlMeta" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-1"></p>
           </div>
           <div>
             <label class="block text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mb-1">Mã Ngân hàng (VietQR):</label>
@@ -1604,6 +1627,7 @@
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button onclick="saveSystemSettings()" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 dark:bg-blue-600 text-white text-sm font-extrabold transition">Lưu cấu hình</button>
           <button onclick="testSheetConnections()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition">Kiểm tra kết nối 2 Sheet</button>
+          <button onclick="clearLocalCacheKeepLinks()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 text-xs sm:text-sm font-extrabold border border-amber-300 dark:border-amber-700">Xóa cache web &amp; Tải lại</button>
           <button onclick="resetToDemoData()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-extrabold border border-slate-300 dark:border-slate-700">Khôi phục dữ liệu mẫu</button>
         </div>
         <div id="connectionDiagnosticBox" class="hidden rounded-2xl border p-4 text-xs sm:text-sm space-y-2"></div>
@@ -2523,13 +2547,40 @@
     const SAVED_PASS_KEY = "a1k64_saved_student_pass_v3";
     const SAVED_USER_KEY = "a1k64_saved_student_user_v10";
     const SAVED_REMEMBER_KEY = "a1k64_remember_student_v1";
+    const STUDENT_FAST_AUTH_KEY = "a1k64_stu_fast_v1";
+    const VERIFIED_ADMIN_HASH_KEY = "a1k64_admin_verified_hash_v1";
     const LOCKOUT_KEY = "a1k64_lookup_lockout_v20";
     const ADMIN_LOCKOUT_KEY = "a1k64_admin_lockout_v20";
     const MAX_FAILED_ATTEMPTS = 5;
     const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
 
     const DEFAULT_SCRIPT_CLASS_URL = "https://script.google.com/macros/s/AKfycbxqk5dvA9sukL088d9QFpdwNKyMQv8wck-BXEVUwSqHfkZfQt_HvDKMCFNQC-vuzuPw/exec";
-    const DEFAULT_SCRIPT_PERSONAL_URL = "https://script.google.com/macros/s/AKfycbwS6hjZUTyJksUWQ5HHiMPdz---YpSLS6yg2uLNNqi3w-pVYyCw_6W50-bz_qO94i2F/exec";
+    const DEFAULT_SCRIPT_PERSONAL_URL = "https://script.google.com/macros/s/AKfycbxxJYryCThTfl8OFtk9HNCRD4vjY8I34LCZCWEaqW59047KfzPL7j28uOk-VXsXsFbv/exec";
+    const LEGACY_SCRIPT_PERSONAL_URLS = [
+      "https://script.google.com/macros/s/AKfycbwS6hjZUTyJksUWQ5HHiMPdz---YpSLS6yg2uLNNqi3w-pVYyCw_6W50-bz_qO94i2F/exec"
+    ];
+    let lastPrewarmAt = 0;
+    function prewarmClassScript() {
+      const now = Date.now();
+      if (now - lastPrewarmAt < 45000) return;
+      const url = (appData && appData.settings && appData.settings.scriptUrl || "").trim();
+      if (!url || typeof fetch !== "function") return;
+      lastPrewarmAt = now;
+      fetchSheetJson(url, { scope: "ping" }, 5000).catch(() => {});
+    }
+    function getShortScriptId(url) {
+      const u = String(url || "").trim();
+      if (!u) return "(chưa gắn link)";
+      const m = u.match(/\/macros\/s\/([^/]+)/);
+      if (m && m[1]) {
+        const id = m[1];
+        return id.length > 12 ? `...${id.slice(-10)}` : id;
+      }
+      return u.slice(-24);
+    }
+    function isValidAppsScriptUrl(url) {
+      return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)(\?.*)?$/i.test(String(url || "").trim());
+    }
 
     const BANK_NAMES = { ICB: "VietinBank", VCB: "Vietcombank", BIDV: "BIDV", AGR: "Agribank", MB: "MB Bank", TCB: "Techcombank", ACB: "ACB", VPB: "VPBank" };
     function getBankDisplayName(bankId) { return BANK_NAMES[bankId] || bankId || "VietinBank"; }
@@ -2657,6 +2708,9 @@
     let studentExamPromise = null;
     let studentSummaryLoaded = false;
     let studentSummaryPromise = null;
+    let attemptedDefaultPersonalFallback = false;
+    let syncedRemotePersonalUrl = "";
+    let pushedWorkingPersonalUrl = false;
 
     let syncDiagnostics = {
       classStatus: "pending",
@@ -2674,7 +2728,10 @@
         const parsed = JSON.parse(raw);
         const mergedSettings = { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) };
         if (!mergedSettings.scriptUrl) mergedSettings.scriptUrl = DEFAULT_SCRIPT_CLASS_URL;
-        if (!mergedSettings.personalScriptUrl) mergedSettings.personalScriptUrl = DEFAULT_SCRIPT_PERSONAL_URL;
+        const curPersonal = String(mergedSettings.personalScriptUrl || "").trim();
+        if (!curPersonal || LEGACY_SCRIPT_PERSONAL_URLS.includes(curPersonal)) {
+          mergedSettings.personalScriptUrl = DEFAULT_SCRIPT_PERSONAL_URL;
+        }
         mergedSettings.adminPinHash = String(mergedSettings.adminPinHash || "").trim();
         const isOnlineMode = Boolean(String(mergedSettings.scriptUrl || "").trim());
         const baseDemoStudents = isOnlineMode ? [] : buildInitialStudents();
@@ -3139,16 +3196,17 @@
     }
     function removeAccents(str) { return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D"); }
     function formatTextWithSafeLinks(str) {
-      const text = String(str || ""), urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
+      const text = String(str || ""), urlRegex = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
       let result = "", lastIndex = 0, match;
       while ((match = urlRegex.exec(text)) !== null) {
         result += escapeHtml(text.slice(lastIndex, match.index));
         let rawUrl = match[0], trailing = "";
         while (/[.,!?;:)\]]$/.test(rawUrl)) { trailing = rawUrl.slice(-1) + trailing; rawUrl = rawUrl.slice(0, -1); }
+        const normalizedCandidate = /^www\./i.test(rawUrl) ? `https://${rawUrl}` : rawUrl;
         try {
-          const parsed = new URL(rawUrl);
+          const parsed = new URL(normalizedCandidate);
           if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-            result += `<a href="${escapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-blue-700 dark:text-blue-300 [overflow-wrap:anywhere]">${escapeHtml(rawUrl)}</a>`;
+            result += `<a href="${escapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="safe-link-pill inline px-2 py-0.5 rounded-lg bg-blue-100/90 hover:bg-blue-200 active:bg-blue-300 dark:bg-blue-900/70 dark:hover:bg-blue-800 text-blue-800 dark:text-blue-200 underline decoration-blue-500/70 font-extrabold cursor-pointer break-all [overflow-wrap:anywhere] transition">${escapeHtml(rawUrl)}&nbsp;<span aria-hidden="true" class="inline-block text-[11px] no-underline">↗</span></a>`;
           } else result += escapeHtml(rawUrl);
         } catch (e) { result += escapeHtml(rawUrl); }
         result += escapeHtml(trailing); lastIndex = urlRegex.lastIndex;
@@ -3600,6 +3658,51 @@
       }
     }
 
+    function computeStudentAuthHash(normNameKey, rawPass) {
+      return sha256Hex(`A1K64_STU_AUTH_2026::${normNameKey}::${String(rawPass || "").trim().toLowerCase()}`);
+    }
+
+    function saveVerifiedStudentSnapshot(studentObj, rawPass) {
+      if (!studentObj || !studentObj.name || !rawPass) return;
+      try {
+        const sttNum = Number(studentObj.stt);
+        const nameKey = normalizePersonNameKey(studentObj.name);
+        const safeStudent = { ...studentObj };
+        delete safeStudent.password;
+        const examRec = ((appData.examData && appData.examData.records) || []).find(r => Number(r.stt) === sttNum) || null;
+        const appeals = (appData.appeals || []).filter(a => Number(a.stt) === sttNum);
+        const sumData = {
+          HK1: ((appData.summaryData && appData.summaryData.HK1) || []).filter(r => Number(r.stt) === sttNum),
+          HK2: ((appData.summaryData && appData.summaryData.HK2) || []).filter(r => Number(r.stt) === sttNum),
+          CaNam: ((appData.summaryData && appData.summaryData.CaNam) || []).filter(r => Number(r.stt) === sttNum)
+        };
+        localStorage.setItem(STUDENT_FAST_AUTH_KEY, JSON.stringify({
+          stt: sttNum,
+          name: studentObj.name,
+          nameKey,
+          authHash: computeStudentAuthHash(nameKey, rawPass),
+          savedAt: Date.now(),
+          student: safeStudent,
+          examRec,
+          appeals,
+          summaryData: sumData
+        }));
+      } catch (e) {}
+    }
+
+    function tryGetVerifiedStudentSnapshot(normInputKey, rawPass) {
+      try {
+        const raw = localStorage.getItem(STUDENT_FAST_AUTH_KEY);
+        if (!raw) return null;
+        const cached = JSON.parse(raw);
+        if (!cached || !cached.student || cached.nameKey !== normInputKey) return null;
+        if (cached.authHash !== computeStudentAuthHash(normInputKey, rawPass)) return null;
+        return cached;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function handleSharedStudentLogin(autoName = "", autoPass = "", silent = false) {
       const errEl = document.getElementById("sharedLoginError");
       const submitBtn = document.getElementById("btnStudentLoginSubmit");
@@ -3637,11 +3740,9 @@
 
       const url = (appData.settings.scriptUrl || "").trim();
       let matched = null;
+      let usedFastLocalAuth = false;
 
       if (url) {
-        studentExamLoaded = false;
-        studentSummaryLoaded = false;
-        if (!silent && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Đang kiểm tra & tải dữ liệu..."; }
         const hasCachedImg = Boolean(lastImageSig && ((appData.images && (appData.images.notice || appData.images.tkb || appData.images.work)) || lastImageSig === "empty"));
         const hasPublicData = syncDiagnostics.classStatus === "ok" || Boolean(appData.tkbMain && Array.isArray(appData.tkbMain.days) && appData.tkbMain.days.length > 0);
         const preferScopedLogin = !silent || hasPublicData;
@@ -3662,23 +3763,85 @@
             loginParams.imgSig = lastImageSig;
           }
         }
-        const res = await fetchSheetJson(url, loginParams);
-        if (!silent && submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Đăng nhập & Tra cứu ngay"; }
-        if (!res.ok) {
-          if (!silent && errEl) { errEl.textContent = res.message || "Không thể kết nối máy chủ kiểm tra tài khoản."; errEl.classList.remove("hidden"); }
-          return;
-        }
-        // Bắt buộc khớp cả Họ tên học sinh ở phía Client (phòng trường hợp Apps Script chưa deploy lại)
-        if (res.data && Array.isArray(res.data.students) && res.data.students.length > 0 && res.data.lookup !== "not_found") {
-          const validNamedStudent = res.data.students.find(s => normalizePersonNameKey(s && s.name) === normInputKey);
-          if (validNamedStudent) {
-            applyClassSheetData({ ...res.data, students: [validNamedStudent] }, false, true);
-            matched = appData.students[0] || null;
-            if (matched && !preferScopedLogin) {
-              syncDiagnostics.classStatus = "ok";
-              syncDiagnostics.classMessage = "Đồng bộ thành công";
-              const tBoot = new Date();
-              syncDiagnostics.lastSyncTime = `${String(tBoot.getHours()).padStart(2, "0")}:${String(tBoot.getMinutes()).padStart(2, "0")}`;
+
+        // Mở tức thì nếu thiết bị đã xác thực đúng cặp Họ tên + Mật khẩu này trước đó, đồng thời kiểm tra & cập nhật ngầm từ Sheet
+        const fastSnap = tryGetVerifiedStudentSnapshot(normInputKey, rawPass);
+        if (fastSnap && fastSnap.student) {
+          usedFastLocalAuth = true;
+          appData.students = [fastSnap.student];
+          if (fastSnap.examRec) {
+            appData.examData = mergeRemoteExamData({
+              ...(appData.examData || {}),
+              records: [fastSnap.examRec]
+            }, true);
+            studentExamLoaded = true;
+          } else {
+            studentExamLoaded = false;
+          }
+          if (Array.isArray(fastSnap.appeals)) appData.appeals = fastSnap.appeals;
+          if (fastSnap.summaryData && ((fastSnap.summaryData.HK1 || []).length > 0 || (fastSnap.summaryData.HK2 || []).length > 0 || (fastSnap.summaryData.CaNam || []).length > 0)) {
+            appData.summaryData = {
+              HK1: ensureFullRosterInSummaryRecords(fastSnap.summaryData.HK1 || [], "HK1", appData.students, true),
+              HK2: ensureFullRosterInSummaryRecords(fastSnap.summaryData.HK2 || [], "HK2", appData.students, true),
+              CaNam: ensureFullRosterInSummaryRecords(fastSnap.summaryData.CaNam || [], "CaNam", appData.students, true)
+            };
+            studentSummaryLoaded = true;
+          } else {
+            studentSummaryLoaded = false;
+          }
+          matched = appData.students[0] || fastSnap.student;
+          const loginEpoch = syncEpoch;
+          const snapStt = Number(matched.stt);
+          fetchSheetJson(url, loginParams).then(bgRes => {
+            if (loginEpoch !== syncEpoch || adminUnlocked || Number(activeStudentStt) !== snapStt) return;
+            if (!bgRes || !bgRes.ok || !bgRes.data) return;
+            if (bgRes.data.lookup === "not_found") {
+              localStorage.removeItem(STUDENT_FAST_AUTH_KEY);
+              clearSavedStudentCode(true);
+              const errBox = document.getElementById("sharedLoginError");
+              if (errBox) {
+                errBox.textContent = "Mật khẩu hoặc thông tin học sinh đã thay đổi. Vui lòng đăng nhập lại.";
+                errBox.classList.remove("hidden");
+              }
+              return;
+            }
+            if (Array.isArray(bgRes.data.students) && bgRes.data.students.length > 0) {
+              const verifiedSt = bgRes.data.students.find(s => normalizePersonNameKey(s && s.name) === normInputKey);
+              if (verifiedSt) {
+                applyClassSheetData({ ...bgRes.data, students: [verifiedSt] }, false, true);
+                saveVerifiedStudentSnapshot(appData.students[0] || verifiedSt, rawPass);
+                saveAppData();
+                renderQuickLookupResult(appData.students[0] || verifiedSt);
+                updateUnpaidQrPollingState();
+                if (currentMainTab === "scores") renderStudentScoresView();
+              }
+            }
+          });
+        } else {
+          studentExamLoaded = false;
+          studentSummaryLoaded = false;
+          if (!silent && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Đang kiểm tra & tải dữ liệu..."; }
+          const res = await fetchSheetJson(url, loginParams);
+          if (!silent && submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Đăng nhập & Tra cứu ngay"; }
+          if (!res.ok) {
+            if (!silent && errEl) { errEl.textContent = res.message || "Không thể kết nối máy chủ kiểm tra tài khoản."; errEl.classList.remove("hidden"); }
+            return;
+          }
+          // Bắt buộc khớp cả Họ tên học sinh ở phía Client (phòng trường hợp Apps Script chưa deploy lại)
+          if (res.data && Array.isArray(res.data.students) && res.data.students.length > 0 && res.data.lookup !== "not_found") {
+            const validNamedStudent = res.data.students.find(s => normalizePersonNameKey(s && s.name) === normInputKey);
+            if (validNamedStudent) {
+              applyClassSheetData({ ...res.data, students: [validNamedStudent] }, false, true);
+              matched = appData.students[0] || null;
+              if (matched) {
+                saveVerifiedStudentSnapshot(matched, rawPass);
+                if (!preferScopedLogin) {
+                  syncDiagnostics.classStatus = "ok";
+                  syncDiagnostics.classMessage = "Đồng bộ thành công";
+                  const tBoot = new Date();
+                  syncDiagnostics.lastSyncTime = `${String(tBoot.getHours()).padStart(2, "0")}:${String(tBoot.getMinutes()).padStart(2, "0")}`;
+                }
+              }
             }
           }
         }
@@ -3725,7 +3888,7 @@
       renderQuickLookupResult(matched);
       updateSharedStudentAuthUI();
       updateUnpaidQrPollingState();
-      if (!silent) showToast(`${matched.name} đã đăng nhập thành công!`);
+      if (!silent) showToast(usedFastLocalAuth ? `${matched.name} đã đăng nhập! Đang cập nhật mới...` : `${matched.name} đã đăng nhập thành công!`);
       if (url && syncDiagnostics.classStatus !== "ok") {
         setTimeout(() => {
           if (!adminUnlocked && syncDiagnostics.classStatus !== "ok") syncAllSheets(false);
@@ -3767,6 +3930,7 @@
           if (res && res.ok && res.data && res.data.lookup !== "not_found") {
             applyClassSheetData(res.data, false, true);
             studentExamLoaded = true;
+            saveVerifiedStudentSnapshot(st, sessionStudentPass);
             saveAppData();
             if (currentMainTab === "scores") renderStudentScoresView();
           }
@@ -3794,6 +3958,7 @@
           if (res && res.ok && res.data && res.data.summaryData) {
             applyClassSheetData(res.data, false, true);
             studentSummaryLoaded = true;
+            saveVerifiedStudentSnapshot(st, sessionStudentPass);
             saveAppData();
             if (currentMainTab === "scores") renderStudentScoresView();
           }
@@ -3802,7 +3967,7 @@
       return studentSummaryPromise;
     }
 
-    function clearSavedStudentCode() {
+    function clearSavedStudentCode(silentToast = false) {
       activeStudentStt = null;
       sessionStudentPass = "";
       studentExamLoaded = false;
@@ -3812,6 +3977,7 @@
       localStorage.removeItem(SAVED_REMEMBER_KEY);
       localStorage.removeItem(SAVED_PASS_KEY);
       localStorage.removeItem(SAVED_USER_KEY);
+      localStorage.removeItem(STUDENT_FAST_AUTH_KEY);
       if ((appData.settings.scriptUrl || "").trim()) {
         appData.students = [];
         appData.examData.records = [];
@@ -3825,7 +3991,7 @@
       renderQuickLookupResult(null);
       updateSharedStudentAuthUI();
       updateUnpaidQrPollingState();
-      showToast("Đã đăng xuất tài khoản học sinh.");
+      if (!silentToast) showToast("Đã đăng xuất tài khoản học sinh.");
     }
 
     // ==================== GIAO DIỆN PH/HS: TRA CỨU ĐIỂM & PHÚC KHẢO (MỤC 3) ====================
@@ -5138,8 +5304,10 @@
       return resolvePersonalScheduleForWeek(referenceIsoDate).rows;
     }
 
-    function applyPersonalSheetData(pd) {
+    function applyPersonalSheetData(pd, sourceUrl = "") {
       if (!pd) return;
+      const activeUrl = String(sourceUrl || (appData.settings && appData.settings.personalScriptUrl) || "").trim();
+      const shortId = getShortScriptId(activeUrl);
       const incomingVersions = Array.isArray(pd.versions)
         ? pd.versions.map(v => ({
             ...v,
@@ -5147,6 +5315,7 @@
           })).filter(v => v.startDate && Array.isArray(v.rows))
         : [];
       const hasCol = (typeof pd.hasNgayApDungCol === "boolean") ? pd.hasNgayApDungCol : (incomingVersions.length > 0);
+      const scriptVer = String(pd.scriptVersion || "");
       appData.personalSchedule = {
         ...appData.personalSchedule,
         rows: Array.isArray(pd.rows) && pd.rows.length > 0 ? pd.rows : appData.personalSchedule.rows,
@@ -5154,16 +5323,40 @@
         overrides: pd.overrides || appData.personalSchedule.overrides || {},
         versions: incomingVersions,
         hasNgayApDungCol: hasCol,
-        scriptVersion: String(pd.scriptVersion || ""),
+        scriptVersion: scriptVer,
+        lastUrlShort: shortId,
         rates: pd.rates || appData.personalSchedule.rates || {}
       };
       syncDiagnostics.personalStatus = "ok";
       syncDiagnostics.personalMessage = incomingVersions.length > 0
-        ? `Đồng bộ thành công (Script v${pd.scriptVersion || "?"}, ${incomingVersions.length} mốc NgayApDung)`
-        : `Đã tải ${appData.personalSchedule.rows.length} dòng TKB (Script v${pd.scriptVersion || "cũ"}, chưa có versions)`;
+        ? `Đồng bộ thành công (Script v${scriptVer || "?"}, ${incomingVersions.length} mốc NgayApDung, ID ${shortId})`
+        : `Đã tải ${appData.personalSchedule.rows.length} dòng TKB (Script v${scriptVer || "cũ"}, chưa có versions, ID ${shortId})`;
       saveAppData();
       if (adminUnlocked && currentAdminSubTab === "personal") renderPersonalSchedule();
       renderDiagnosticBox();
+      if (typeof renderSettingsForm === "function") renderSettingsForm();
+
+      // Tự phục hồi 1: Nếu thiết bị đang kẹt URL cũ trong localStorage nhưng link mặc định là bản mới v3.4+ -> tự chuyển về link mặc định
+      if (adminUnlocked && sessionAdminPinHash && !hasCol && incomingVersions.length === 0 && activeUrl && activeUrl !== DEFAULT_SCRIPT_PERSONAL_URL && !attemptedDefaultPersonalFallback) {
+        attemptedDefaultPersonalFallback = true;
+        fetchSheetJson(DEFAULT_SCRIPT_PERSONAL_URL, { pinHash: sessionAdminPinHash, fresh: "1" }).then(fbRes => {
+          if (!adminUnlocked || !fbRes || !fbRes.ok || !fbRes.data) return;
+          const fbHasCol = fbRes.data.hasNgayApDungCol === true || (Array.isArray(fbRes.data.versions) && fbRes.data.versions.length > 0);
+          if (fbHasCol) {
+            appData.settings.personalScriptUrl = DEFAULT_SCRIPT_PERSONAL_URL;
+            saveAppData();
+            applyPersonalSheetData(fbRes.data, DEFAULT_SCRIPT_PERSONAL_URL);
+            showToast("Đã tự chuyển sang Link Sheet cá nhân bản mới nhất!");
+          }
+        });
+      }
+
+      // Tự đồng bộ lên Sheet Lớp (cột K) nếu thiết bị này chạy bản mới v3.4+ và Sheet Lớp chưa lưu link này
+      if (adminUnlocked && sessionAdminPinHash && hasCol && incomingVersions.length > 0 && isValidAppsScriptUrl(activeUrl) && syncedRemotePersonalUrl !== activeUrl && !pushedWorkingPersonalUrl && (appData.settings.scriptUrl || "").trim()) {
+        pushedWorkingPersonalUrl = true;
+        syncedRemotePersonalUrl = activeUrl;
+        postToClassSheet("savePersonalScriptUrl", { personalScriptUrl: activeUrl });
+      }
     }
 
     function shiftClassTkbWeek(delta) { classTkbWeekOffset += delta; renderScheduleView(); }
@@ -5416,6 +5609,27 @@
       if (Array.isArray(d.studentNames) && d.studentNames.length > 0) {
         appData.studentNames = d.studentNames.map(n => String(n || "").trim()).filter(Boolean);
       }
+      if (isAdminPayload && d.personalScriptUrl && isValidAppsScriptUrl(d.personalScriptUrl)) {
+        const remotePersonalUrl = String(d.personalScriptUrl).trim();
+        syncedRemotePersonalUrl = remotePersonalUrl;
+        const localUrl = (appData.settings.personalScriptUrl || "").trim();
+        const localPs = appData.personalSchedule || {};
+        const localIsHealthy = localPs.hasNgayApDungCol === true && Array.isArray(localPs.versions) && localPs.versions.length > 0 && syncDiagnostics.personalStatus === "ok";
+        if (remotePersonalUrl !== localUrl && !localIsHealthy) {
+          appData.settings.personalScriptUrl = remotePersonalUrl;
+          saveAppData();
+          const inp = document.getElementById("cfgPersonalScriptUrl");
+          if (inp) inp.value = remotePersonalUrl;
+          if (adminUnlocked && sessionAdminPinHash) {
+            fetchSheetJson(remotePersonalUrl, { pinHash: sessionAdminPinHash, fresh: "1" }).then(pRes2 => {
+              if (adminUnlocked && pRes2 && pRes2.ok && pRes2.data) {
+                applyPersonalSheetData(pRes2.data, remotePersonalUrl);
+                showToast("Đã đồng bộ Link Sheet cá nhân từ cấu hình lớp!");
+              }
+            });
+          }
+        }
+      }
       if (isAdminPayload && d.scope === "auth") return;
       if (isAdminPayload && d.scope === "summary") {
         if (d.summaryData) {
@@ -5568,7 +5782,7 @@
           if (mustBypassCache) pParams.fresh = "1";
           const personalTask = fetchSheetJson(personalUrl, pParams).then(pRes => {
             if (pRes.ok && pRes.data) {
-              applyPersonalSheetData(pRes.data);
+              applyPersonalSheetData(pRes.data, personalUrl);
             } else {
               syncDiagnostics.personalStatus = "error";
               syncDiagnostics.personalMessage = pRes.message || "Không thể kết nối Sheet cá nhân";
@@ -5710,7 +5924,7 @@
               <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-xs font-extrabold uppercase">THÔNG BÁO GHIM</span>
               <span class="text-xs font-bold text-amber-900 dark:text-amber-300">${notice.date ? `Cập nhật: ${escapeHtml(notice.date)}` : ""}</span>
             </div>
-            ${notice.title ? `<h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">${escapeHtml(notice.title)}</h3>` : ""}
+            ${notice.title ? `<h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white leading-snug">${formatTextWithSafeLinks(notice.title)}</h3>` : ""}
             ${formattedLinesHtml}
             ${noticeImgSrc ? `<div class="mt-3 pt-2.5 border-t border-amber-200 text-center"><img src="${noticeImgSrc}" onclick="openImageZoomModal('notice')" class="max-h-80 w-auto max-w-full mx-auto rounded-xl cursor-pointer object-contain" /></div>` : ""}
           </div>`;
@@ -5725,7 +5939,7 @@
               <span>📜 Xem lại ${hist.length} thông báo gần đây</span><span>&#9660;</span>
             </summary>
             <div class="mt-2.5 pt-2 border-t border-amber-100 dark:border-slate-800 space-y-2">
-              ${hist.map(h => `<div class="text-xs text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">${escapeHtml(h.title || "Thông báo")}</strong> ${h.date ? `(${escapeHtml(h.date)})` : ""}${h.content ? `<div class="text-slate-600 dark:text-slate-400 mt-0.5 whitespace-pre-line">${formatTextWithSafeLinks(h.content)}</div>` : ""}</div>`).join("")}
+              ${hist.map(h => `<div class="text-xs text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">${formatTextWithSafeLinks(h.title || "Thông báo")}</strong> ${h.date ? `(${escapeHtml(h.date)})` : ""}${h.content ? `<div class="text-slate-600 dark:text-slate-400 mt-0.5 whitespace-pre-line">${formatTextWithSafeLinks(h.content)}</div>` : ""}</div>`).join("")}
             </div>
           </details>`;
       }
@@ -6057,6 +6271,7 @@
         errEl.className = "hidden text-xs sm:text-sm font-bold text-rose-600 text-center";
       }
       document.getElementById("adminPinModal").classList.remove("hidden");
+      prewarmClassScript();
       setTimeout(() => pinInp.focus(), 100);
     }
 
@@ -6122,14 +6337,78 @@
       const personalUrl = (appData.settings.personalScriptUrl || "").trim();
 
       if (classUrl) {
+        const localVerifiedHash = String(localStorage.getItem(VERIFIED_ADMIN_HASH_KEY) || "").trim();
+        const personalReq = personalUrl ? fetchSheetJson(personalUrl, { pinHash: inputHash, fresh: "1" }) : Promise.resolve(null);
+
+        // Mở khóa tức thì (~0ms) nếu thiết bị đã xác thực PIN này thành công trước đó, đồng thời xác thực lại & tải dữ liệu ngầm
+        if (localVerifiedHash && localVerifiedHash === inputHash) {
+          setAdminLockoutState({ fails: 0, until: 0 });
+          syncEpoch++;
+          const myFastEpoch = syncEpoch;
+          lastAutoSyncTimestamp = Date.now();
+          sessionAdminPinHash = inputHash;
+          appData.settings.adminPinHash = inputHash;
+          adminUnlocked = true;
+          currentAdminSubTab = "personal";
+          adminCoreLoaded = false;
+          adminSummaryLoaded = false;
+
+          closeModal("adminPinModal");
+          updateAdminHeaderLockUI();
+          showAdminWorkspace();
+          showToast("Đã mở khóa Góc GVCN! Đang đồng bộ...");
+
+          personalReq.then(pRes => {
+            if (!adminUnlocked || myFastEpoch !== syncEpoch || !pRes) return;
+            if (pRes.ok && pRes.data) {
+              applyPersonalSheetData(pRes.data, personalUrl);
+            } else if (pRes.message) {
+              syncDiagnostics.personalStatus = "error";
+              syncDiagnostics.personalMessage = pRes.message;
+              if (currentAdminSubTab === "personal") renderPersonalSchedule();
+              renderDiagnosticBox();
+            }
+          });
+
+          adminCorePromise = fetchSheetJson(classUrl, { pinHash: inputHash, scope: "core", lite: "1", skipImages: "1", skipSummary: "1" })
+            .then(coreRes => {
+              if (myFastEpoch !== syncEpoch || !adminUnlocked) return;
+              if (!coreRes || !coreRes.ok || !coreRes.data || coreRes.data.access !== "admin") {
+                const msg = (coreRes && coreRes.message) || "";
+                if (msg && !/^Lỗi kết nối/i.test(msg)) {
+                  localStorage.removeItem(VERIFIED_ADMIN_HASH_KEY);
+                  appData.settings.adminPinHash = "";
+                  saveAppData();
+                  lockAdminAndExit();
+                  openAdminGate();
+                  const eEl = document.getElementById("pinErrorText");
+                  if (eEl) { eEl.textContent = msg; eEl.classList.remove("hidden"); }
+                }
+                return;
+              }
+              applyClassSheetData(coreRes.data, true, false);
+              adminCoreLoaded = true;
+              syncDiagnostics.classStatus = "ok";
+              syncDiagnostics.classMessage = `Đồng bộ GVCN thành công (${appData.students.length} học sinh)`;
+              const tNow = new Date();
+              syncDiagnostics.lastSyncTime = `${String(tNow.getHours()).padStart(2, "0")}:${String(tNow.getMinutes()).padStart(2, "0")}`;
+              saveAppData();
+              renderAdminView();
+              renderDiagnosticBox();
+              if (typeof renderStatusBar === "function") renderStatusBar();
+              ensureAdminSummaryLoaded(false);
+            })
+            .finally(() => { adminCorePromise = null; });
+          saveAppData();
+          return;
+        }
+
         const verifyBtn = document.querySelector("#adminPinModal button[onclick='verifyAdminPin()']");
         const prevBtnText = verifyBtn ? verifyBtn.textContent : "";
         if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.textContent = "Đang xác thực PIN..."; }
 
         // Gửi song song: xác thực PIN siêu tốc (< 0.5s) + Sheet lịch dạy cá nhân GV
         const authReq = fetchSheetJson(classUrl, { pinHash: inputHash, scope: "auth" });
-        const personalReq = personalUrl ? fetchSheetJson(personalUrl, { pinHash: inputHash, fresh: "1" }) : Promise.resolve(null);
-
         const res = await authReq;
         if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = prevBtnText || "Mở khóa quản trị"; }
         if (!res.ok || !res.data || res.data.access !== "admin") {
@@ -6139,6 +6418,7 @@
           errEl.classList.remove("hidden"); return;
         }
 
+        localStorage.setItem(VERIFIED_ADMIN_HASH_KEY, inputHash);
         setAdminLockoutState({ fails: 0, until: 0 });
         syncEpoch++;
         lastAutoSyncTimestamp = Date.now();
@@ -6171,7 +6451,7 @@
         personalReq.then(pRes => {
           if (!adminUnlocked || !pRes) return;
           if (pRes.ok && pRes.data) {
-            applyPersonalSheetData(pRes.data);
+            applyPersonalSheetData(pRes.data, personalUrl);
           } else if (pRes.message) {
             syncDiagnostics.personalStatus = "error";
             syncDiagnostics.personalMessage = pRes.message;
@@ -6231,6 +6511,8 @@
       adminCorePromise = null;
       adminSummaryLoaded = false;
       adminSummaryPromise = null;
+      attemptedDefaultPersonalFallback = false;
+      pushedWorkingPersonalUrl = false;
       sessionAdminPinHash = "";
       currentAdminSubTab = "personal";
       updateAdminHeaderLockUI();
@@ -6684,8 +6966,12 @@
           syncBadge.className = "text-[11px] sm:text-xs text-blue-700 dark:text-blue-300 font-semibold mt-0.5";
           syncBadge.textContent = "⏳ Đang đồng bộ TKB mới nhất từ Sheet_Ca_Nhan_GV...";
         } else if (weekResolved.missingNgayApDungFromScript) {
+          const curPUrl = (appData.settings && appData.settings.personalScriptUrl || "").trim();
+          const curId = getShortScriptId(curPUrl);
+          const isCustomUrl = Boolean(curPUrl && curPUrl !== DEFAULT_SCRIPT_PERSONAL_URL);
+          const curVer = (ps && ps.scriptVersion) ? `v${ps.scriptVersion}` : "bản cũ";
           syncBadge.className = "text-[11px] sm:text-xs text-amber-700 dark:text-amber-300 font-bold mt-0.5 flex flex-wrap items-center gap-1.5";
-          syncBadge.innerHTML = `<span>⚠ ${baseSync ? baseSync + " • " : ""}URL đang gắn vẫn trả về bản cũ (chưa đọc cột NgayApDung). Hãy cập nhật Sheet_Ca_Nhan_GV_Code.gs v3.4 &amp; chọn Phiên bản mới khi Triển khai!</span><button type="button" onclick="switchAdminSubTab('settings')" class="underline font-extrabold text-indigo-700 dark:text-indigo-300">Kiểm tra link &rarr;</button>`;
+          syncBadge.innerHTML = `<span>⚠ ${baseSync ? baseSync + " • " : ""}URL (${escapeHtml(curId)}) đang trả ${escapeHtml(curVer)} (chưa đọc NgayApDung). Nếu máy khác đã xem được, bấm <b>Khôi phục link mặc định</b> hoặc copy link từ máy kia dán vào Cài đặt!</span>${isCustomUrl ? `<button type="button" onclick="restoreDefaultPersonalUrl(true)" class="px-2 py-0.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-[11px] whitespace-nowrap">🔄 Dùng link mặc định</button>` : ""}<button type="button" onclick="switchAdminSubTab('settings')" class="underline font-extrabold text-indigo-700 dark:text-indigo-300">Kiểm tra link &rarr;</button>`;
         } else {
           syncBadge.className = "text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5";
           const verLabel = weekResolved.appliedStartDate
@@ -6871,9 +7157,23 @@
     }
 
     // ==================== ADMIN TAB 3: THÔNG BÁO & LỊCH TUẦN ====================
+    let adminNoticeEditorOpen = false;
+    function setAdminNoticeEditorOpen(isOpen) {
+      adminNoticeEditorOpen = Boolean(isOpen);
+      const body = document.getElementById("adminNoticeEditorBody");
+      const btn = document.getElementById("btnToggleNoticeEditor");
+      const tri = document.getElementById("adminNoticeToggleTriangle");
+      if (body) body.classList.toggle("hidden", !adminNoticeEditorOpen);
+      if (btn) btn.setAttribute("aria-expanded", adminNoticeEditorOpen ? "true" : "false");
+      if (tri) tri.classList.toggle("rotate-180", adminNoticeEditorOpen);
+    }
+    function toggleAdminNoticeEditor() {
+      setAdminNoticeEditorOpen(!adminNoticeEditorOpen);
+    }
     function renderAdminNoticeForm() {
       document.getElementById("editNoticeTitle").value = appData.pinnedNotice.title || "";
       document.getElementById("editNoticeContent").value = appData.pinnedNotice.content || "";
+      setAdminNoticeEditorOpen(adminNoticeEditorOpen);
     }
     async function savePinnedNotice() {
       appData.pinnedNotice = { date: getTodayFormattedDate(), title: document.getElementById("editNoticeTitle").value.trim(), content: document.getElementById("editNoticeContent").value.trim() };
@@ -7114,18 +7414,68 @@
     function renderSettingsForm() {
       document.getElementById("cfgScriptUrl").value = appData.settings.scriptUrl || "";
       document.getElementById("cfgPersonalScriptUrl").value = appData.settings.personalScriptUrl || "";
+      const metaEl = document.getElementById("cfgPersonalUrlMeta");
+      if (metaEl) {
+        const curP = (appData.settings.personalScriptUrl || "").trim();
+        const ps = appData.personalSchedule || {};
+        const isDefault = curP === DEFAULT_SCRIPT_PERSONAL_URL;
+        const verTxt = ps.scriptVersion ? `v${ps.scriptVersion}` : (ps.hasNgayApDungCol ? "v3.4+" : "chưa rõ/bản cũ");
+        metaEl.innerHTML = `ID đang dùng: <span class="font-mono font-extrabold text-navy-900 dark:text-blue-300">${escapeHtml(getShortScriptId(curP))}</span> (${escapeHtml(verTxt)}) • ${isDefault ? `<span class="text-emerald-700 dark:text-emerald-300">Khớp link mặc định trong web</span>` : `<span class="text-amber-700 dark:text-amber-300">⚠ Khác link mặc định (${escapeHtml(getShortScriptId(DEFAULT_SCRIPT_PERSONAL_URL))}) — thiết bị khác sẽ không tự có link này nếu chưa đồng bộ</span>`}`;
+      }
       document.getElementById("cfgBankId").value = appData.settings.bankId || "ICB";
       document.getElementById("cfgAccountNo").value = appData.settings.accountNo || "";
       document.getElementById("cfgAccountHolder").value = appData.settings.accountHolder || "";
       document.getElementById("cfgAdminPin").value = "";
     }
+    async function copyActivePersonalUrl() {
+      const u = (document.getElementById("cfgPersonalScriptUrl") && document.getElementById("cfgPersonalScriptUrl").value.trim()) || (appData.settings.personalScriptUrl || "").trim();
+      if (!u) { showToast("Chưa có link Sheet cá nhân để sao chép."); return; }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(u);
+        showToast(`Đã copy link (${getShortScriptId(u)})!`);
+      } catch (e) {
+        showToast(`Link đang dùng: ${u}`);
+      }
+    }
+    async function restoreDefaultPersonalUrl(autoReSync = true) {
+      appData.settings.personalScriptUrl = DEFAULT_SCRIPT_PERSONAL_URL;
+      attemptedDefaultPersonalFallback = false;
+      pushedWorkingPersonalUrl = false;
+      const inp = document.getElementById("cfgPersonalScriptUrl");
+      if (inp) inp.value = DEFAULT_SCRIPT_PERSONAL_URL;
+      saveAppData();
+      renderSettingsForm();
+      showToast(`Đã khôi phục link mặc định (${getShortScriptId(DEFAULT_SCRIPT_PERSONAL_URL)}).`);
+      if (autoReSync) await syncAllSheets(true, true);
+    }
+    async function clearLocalCacheKeepLinks() {
+      const keep = {
+        scriptUrl: appData.settings.scriptUrl || DEFAULT_SCRIPT_CLASS_URL,
+        personalScriptUrl: appData.settings.personalScriptUrl || DEFAULT_SCRIPT_PERSONAL_URL,
+        adminPinHash: appData.settings.adminPinHash || ""
+      };
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      Object.assign(appData.settings, keep);
+      attemptedDefaultPersonalFallback = false;
+      pushedWorkingPersonalUrl = false;
+      adminCoreLoaded = false;
+      adminSummaryLoaded = false;
+      saveAppData();
+      renderAll();
+      showToast("Đã xóa bộ nhớ tạm & đang tải lại dữ liệu mới nhất...");
+      await syncAllSheets(true, true);
+    }
     function handleBankSelectChange() { appData.settings.bankId = document.getElementById("cfgBankId").value; }
     async function saveSystemSettings() {
+      const prevPersonalUrl = (appData.settings.personalScriptUrl || "").trim();
       appData.settings.scriptUrl = document.getElementById("cfgScriptUrl").value.trim();
       appData.settings.personalScriptUrl = document.getElementById("cfgPersonalScriptUrl").value.trim();
       appData.settings.bankId = document.getElementById("cfgBankId").value;
       appData.settings.accountNo = document.getElementById("cfgAccountNo").value.trim();
       appData.settings.accountHolder = document.getElementById("cfgAccountHolder").value.trim().toUpperCase();
+      attemptedDefaultPersonalFallback = false;
+      if (appData.settings.personalScriptUrl !== prevPersonalUrl) pushedWorkingPersonalUrl = false;
       const newPin = document.getElementById("cfgAdminPin").value.trim();
       if (newPin) {
         if (newPin.length < 4 || newPin.length > 16) { showToast("Mã PIN mới phải từ 4–16 ký tự."); return; }
@@ -7138,10 +7488,19 @@
           await postToPersonalSheet("changeAdminPin", { newPin });
         }
         appData.settings.adminPinHash = newPinHash;
+        localStorage.setItem(VERIFIED_ADMIN_HASH_KEY, newPinHash);
         sessionAdminPinHash = newPinHash;
         document.getElementById("cfgAdminPin").value = "";
       }
+      if (appData.settings.scriptUrl && sessionAdminPinHash && appData.settings.personalScriptUrl !== prevPersonalUrl && isValidAppsScriptUrl(appData.settings.personalScriptUrl)) {
+        const sUrlRes = await postToClassSheet("savePersonalScriptUrl", { personalScriptUrl: appData.settings.personalScriptUrl });
+        if (sUrlRes && sUrlRes.ok) {
+          syncedRemotePersonalUrl = appData.settings.personalScriptUrl;
+          pushedWorkingPersonalUrl = true;
+        }
+      }
       saveAppData(); renderAll(); showToast(newPin ? "Đã lưu cấu hình & đồng bộ mã PIN mới!" : "Đã lưu cấu hình hệ thống!");
+      if (appData.settings.personalScriptUrl !== prevPersonalUrl) await syncAllSheets(true, true);
     }
     function resetToDemoData() {
       const keep = { scriptUrl: appData.settings.scriptUrl, personalScriptUrl: appData.settings.personalScriptUrl, adminPinHash: appData.settings.adminPinHash };
