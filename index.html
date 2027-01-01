@@ -2,9 +2,14 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lớp A1K64 – Trường THPT Thanh Chương 1 (V2.0)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lớp A1K64 – Trường THPT Thanh Chương 1 (V3.0)</title>
   <meta name="description" content="Lớp A1K64 – Thời khóa biểu, lịch công tác tuần, thông báo, tra cứu khoản thu và tra cứu điểm thi của lớp." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lớp A1K64" />
+  <meta name="theme-color" id="metaThemeColor" content="#1e3a8a" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:title" content="Lớp A1K64 – Cổng thông tin lớp chủ nhiệm" />
@@ -16,6 +21,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="https://hungtc1.github.io/A1K64/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="https://hungtc1.github.io/A1K64/favicon.png?v=2" />
+  <script>
+    if (window.location && window.location.protocol !== "file:") {
+      const m = document.createElement("link");
+      m.rel = "manifest";
+      m.href = "./manifest.webmanifest";
+      document.head.appendChild(m);
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,8 +144,45 @@
     html.dark .custom-scroll::-webkit-scrollbar-track { background: #1e293b; }
     html.dark .custom-scroll::-webkit-scrollbar-thumb { background: #64748b; border-color: #1e293b; }
     .custom-scroll { scrollbar-width: auto; scrollbar-color: #64748b #e2e8f0; }
-    .modal-overlay { align-items: flex-start !important; overflow-y: auto; overscroll-behavior: contain; }
-    .modal-overlay > div { margin-top: 1rem; margin-bottom: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+    .modal-overlay { overflow-y: auto; overscroll-behavior: contain; }
+    @media (min-width: 640px) {
+      .modal-overlay { align-items: center !important; }
+      .modal-overlay > div { margin-top: auto; margin-bottom: auto; max-height: calc(100dvh - 2rem); overflow-y: auto; }
+    }
+    @media (max-width: 639px) {
+      .modal-overlay:not(.modal-center-only) { align-items: flex-end !important; justify-content: center !important; padding: 0 !important; }
+      .modal-overlay:not(.modal-center-only) > div {
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 90dvh !important;
+        overflow-y: auto;
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+        border-top-left-radius: 1.5rem !important;
+        border-top-right-radius: 1.5rem !important;
+        border-left-width: 0 !important;
+        border-right-width: 0 !important;
+        border-bottom-width: 0 !important;
+        padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)) !important;
+        animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .modal-overlay.modal-center-only { align-items: center !important; }
+      .modal-overlay.modal-center-only > div { margin: auto 0; max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
+    }
+    @keyframes sheetSlideUp {
+      from { opacity: 0.72; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* ==================== DESKTOP SIDEBAR & MOBILE NATIVE CHROME V3.0 ==================== */
+    #desktopSidebar { width: 244px; transition: width 0.2s ease; }
+    #desktopSidebar.sidebar-collapsed { width: 78px; }
+    #desktopSidebar.sidebar-collapsed .sidebar-label { display: none !important; }
+    #desktopSidebar.sidebar-collapsed .sidebar-brand-wrap { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+    #desktopSidebar.sidebar-collapsed .sidebar-nav-btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+    #desktopSidebar.sidebar-collapsed .sidebar-footer-btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+    .safe-bottom-bar { padding-bottom: max(0.35rem, env(safe-area-inset-bottom)); }
+    .safe-top-bar { padding-top: max(0.45rem, env(safe-area-inset-top)); }
     body {
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       font-weight: 500;
@@ -305,110 +355,178 @@
     }
   </style>
 </head>
-<body class="w-full min-h-[100dvh] flex flex-col bg-slate-100/90 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<body class="w-full min-h-[100dvh] flex flex-col lg:flex-row bg-slate-100/90 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
 
-  <!-- ==================== HEADER (CẤU TRÚC 3 DÒNG) ==================== -->
-  <header class="w-full bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 text-white shadow-md sticky top-0 z-30 border-b border-white/15">
-    <!-- DÒNG 1: HEADER LỚP -->
-    <div class="w-full max-w-[1920px] mx-auto px-2.5 sm:px-4 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center font-extrabold text-base sm:text-lg tracking-tight shrink-0 shadow-inner">
-          A1
+  <!-- ==================== DESKTOP LEFT SIDEBAR (V3.0, >= 1024px) ==================== -->
+  <aside id="desktopSidebar" class="hidden lg:flex flex-col justify-between sticky top-0 h-[100dvh] shrink-0 z-30 bg-gradient-to-b from-navy-900 via-navy-900 to-slate-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 text-white border-r border-navy-800/80 dark:border-slate-800 shadow-xl select-none">
+    <!-- TOP: BRAND & NAV -->
+    <div class="flex flex-col min-h-0 overflow-y-auto custom-scroll">
+      <div class="sidebar-brand-wrap px-3.5 py-3.5 border-b border-white/10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-base tracking-tight shrink-0 shadow-inner">
+            A1
+          </div>
+          <div class="sidebar-label min-w-0">
+            <div class="font-extrabold text-sm leading-tight truncate">LỚP A1K64</div>
+            <div class="text-[11px] text-blue-200/90 font-semibold truncate">THPT Thanh Chương 1</div>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 class="font-extrabold text-sm sm:text-lg leading-snug truncate">
-            LỚP A1K64 <span class="hidden sm:inline">– THPT THANH CHƯƠNG 1</span>
-          </h1>
-          <p class="text-[11px] sm:text-xs text-blue-100 dark:text-slate-300 font-semibold flex flex-wrap items-center gap-x-2 gap-y-0.5 truncate">
-            <span id="currentDateLabel"></span>
-            <span id="connectionStatusLabel" class="inline-flex items-center gap-1 text-emerald-200 dark:text-emerald-300 font-semibold"></span>
-          </p>
+        <button type="button" onclick="toggleDesktopSidebar()" id="btnSidebarToggle" title="Thu gọn / Mở rộng thanh bên" aria-label="Thu gọn / Mở rộng thanh bên"
+          class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-blue-100 transition shrink-0">
+          <svg id="sidebarCollapseIcon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- ROLE BADGE -->
+      <div class="sidebar-label px-3.5 pt-3 pb-1">
+        <div id="sidebarRolePill" class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-extrabold text-blue-100 uppercase tracking-wider flex items-center justify-between">
+          <span>Cổng Phụ huynh &amp; HS</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button onclick="syncAllSheets(true)" id="btnSync" title="Làm mới dữ liệu từ Google Sheets" aria-label="Làm mới dữ liệu"
-          class="p-2 sm:p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition flex items-center gap-1.5 text-xs font-bold">
-          <svg id="syncIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span class="hidden md:inline">Cập nhật</span>
+      <!-- SIDEBAR MENU: PH/HS -->
+      <nav id="sidebarParentNav" class="px-2.5 py-2.5 space-y-1.5" aria-label="Điều hướng chính">
+        <button type="button" onclick="handleNavTabClick('today')" id="sidebar-nav-today" title="Hôm nay"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span class="sidebar-label truncate">Hôm nay</span>
         </button>
+        <button type="button" onclick="handleNavTabClick('schedule')" id="sidebar-nav-schedule" title="Lịch & TKB"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          <span class="sidebar-label truncate">Lịch &amp; TKB</span>
+        </button>
+        <button type="button" onclick="handleNavTabClick('fees')" id="sidebar-nav-fees" title="Khoản thu QR"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+          <span class="sidebar-label truncate">Khoản thu QR</span>
+        </button>
+        <button type="button" onclick="handleNavTabClick('scores')" id="sidebar-nav-scores" title="Tra cứu điểm"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          <span class="sidebar-label truncate">Tra cứu điểm</span>
+        </button>
+      </nav>
 
-        <button onclick="toggleDarkMode()" id="btnDarkMode" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối"
-          class="p-2 sm:p-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-amber-200 transition flex items-center justify-center">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
+      <!-- SIDEBAR MENU: GVCN -->
+      <nav id="sidebarAdminNav" class="hidden px-2.5 py-2.5 space-y-1.5" aria-label="Điều hướng GVCN">
+        <button type="button" onclick="switchAdminGroup('personal')" id="sidebar-admin-group-personal" title="Lịch dạy GV"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          <span class="sidebar-label truncate">Lịch dạy GV</span>
         </button>
-
-        <!-- Nút Góc GVCN: tự động chuyển trạng thái ổ khóa đóng (PH/HS) <-> mở (GVCN) -->
-        <button onclick="handleAdminHeaderToggle()" id="btnAdminHeader" title="Mở / Khóa Góc GVCN"
-          class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 whitespace-nowrap">
-          <!-- Icon ổ khóa ĐÓNG (chế độ PH/HS) -->
-          <svg id="iconAdminLocked" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <!-- Icon ổ khóa MỞ (chế độ GVCN) -->
-          <svg id="iconAdminUnlocked" class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
-          </svg>
-          <span class="sm:hidden">GVCN</span>
-          <span class="hidden sm:inline">Góc GVCN</span>
+        <button type="button" onclick="switchAdminGroup('notice')" id="sidebar-admin-group-notice" title="Thông báo & TKB"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+          <span class="sidebar-label truncate">Thông báo &amp; TKB</span>
         </button>
-      </div>
+        <button type="button" onclick="switchAdminGroup('grades')" id="sidebar-admin-group-grades" title="Điểm & Phúc khảo"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          <span class="sidebar-label truncate">Điểm &amp; Phúc khảo</span>
+        </button>
+        <button type="button" onclick="switchAdminGroup('finance')" id="sidebar-admin-group-finance" title="Khoản thu & Cài đặt"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span class="sidebar-label truncate">Khoản thu &amp; Cài đặt</span>
+        </button>
+      </nav>
     </div>
 
-    <!-- DÒNG 2: MENU PH/HS (ẨN HOÀN TOÀN KHI GVCN ĐĂNG NHẬP, BỎ HẲN NÚT KHÓA) -->
-    <nav id="parentMainNav" class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-      <div class="w-full max-w-[1920px] mx-auto px-1.5 sm:px-4 lg:px-6 py-1.5 sm:py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-2.5 overflow-x-auto">
-        <button onclick="handleNavTabClick('today')" id="nav-today"
-          class="flex-1 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap border-2 transition shrink-0">
-          HÔM NAY
-        </button>
-        <button onclick="handleNavTabClick('schedule')" id="nav-schedule"
-          class="flex-1 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap border-2 transition shrink-0">
-          LỊCH &amp; TKB
-        </button>
-        <button onclick="handleNavTabClick('fees')" id="nav-fees"
-          class="flex-1 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap border-2 transition shrink-0">
-          KHOẢN THU
-        </button>
-        <button onclick="handleNavTabClick('scores')" id="nav-scores"
-          class="flex-1 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap border-2 transition shrink-0">
-          ĐIỂM
-        </button>
+    <!-- BOTTOM: SYNC STATUS, THEME & GVCN LOCK -->
+    <div class="p-2.5 border-t border-white/10 space-y-2 bg-black/15">
+      <div class="sidebar-label px-2 pt-0.5 space-y-0.5">
+        <div id="sidebarDateLabel" class="text-[11px] font-bold text-blue-100/90 truncate"></div>
+        <div id="sidebarConnectionStatusLabel" class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5 truncate"></div>
       </div>
-    </nav>
 
-    <!-- DÒNG 3: MENU QUẢN TRỊ GVCN (GOM 4 NHÓM GỌN CHO CẢ MOBILE 390PX LẪN DESKTOP) -->
-    <div id="adminStickySubNav" class="hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs">
-      <div class="w-full max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 py-2 grid grid-cols-2 sm:flex sm:items-center sm:justify-center gap-1.5 sm:gap-2">
-        <button onclick="switchAdminGroup('personal')" id="admin-group-personal"
-          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
-          📅 Lịch dạy GV
-        </button>
-        <button onclick="switchAdminGroup('notice')" id="admin-group-notice"
-          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
-          📢 Thông báo &amp; TKB
-        </button>
-        <button onclick="switchAdminGroup('grades')" id="admin-group-grades"
-          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
-          📊 Điểm &amp; Phúc khảo
-        </button>
-        <button onclick="switchAdminGroup('finance')" id="admin-group-finance"
-          class="min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition">
-          💰 Khoản thu &amp; Cài đặt
-        </button>
-      </div>
+      <button type="button" onclick="syncAllSheets(true)" title="Cập nhật dữ liệu từ Google Sheets"
+        class="sidebar-footer-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-white transition">
+        <svg id="sidebarSyncIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span class="sidebar-label truncate">Cập nhật dữ liệu</span>
+      </button>
+
+      <button type="button" onclick="toggleDarkMode()" title="Chuyển giao diện Sáng / Tối"
+        class="sidebar-footer-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-amber-200 transition">
+        <svg class="w-4 h-4 shrink-0 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+        <svg class="w-4 h-4 shrink-0 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span id="sidebarDarkLabel" class="sidebar-label truncate">Giao diện Tối / Sáng</span>
+      </button>
+
+      <button type="button" onclick="handleAdminHeaderToggle()" id="sidebarBtnAdminHeader" title="Mở / Khóa Góc GVCN"
+        class="sidebar-footer-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs font-extrabold transition">
+        <svg id="sidebarIconAdminLocked" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <svg id="sidebarIconAdminUnlocked" class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+        </svg>
+        <span id="sidebarAdminLabel" class="sidebar-label truncate">Mở khóa GVCN</span>
+      </button>
     </div>
-  </header>
+  </aside>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 w-full min-w-0 max-w-[1920px] mx-auto px-2 sm:px-4 lg:px-6 pt-2 pb-5 sm:pt-3.5 sm:pb-6 space-y-3 sm:space-y-4 flex flex-col justify-start overflow-x-hidden">
+  <!-- ==================== APP WORKSPACE WRAPPER ==================== -->
+  <div id="appContentWrapper" class="flex-1 min-w-0 flex flex-col min-h-[100dvh]">
+
+    <!-- MOBILE SLIM TOP APP BAR (< 1024px) -->
+    <header id="mobileTopHeader" class="lg:hidden w-full bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 text-white shadow-sm sticky top-0 z-30 border-b border-white/15 safe-top-bar">
+      <div class="w-full max-w-[1920px] mx-auto px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow-inner">
+            A1
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-[15px] leading-tight truncate">LỚP A1K64</h1>
+            <p class="text-[11px] text-blue-100 dark:text-slate-300 font-semibold flex items-center gap-1.5 min-w-0">
+              <span id="currentDateLabel" class="truncate"></span>
+              <span id="connectionStatusLabel" class="inline-flex items-center gap-1 text-emerald-200 dark:text-emerald-300 font-semibold shrink-0"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="syncAllSheets(true)" id="btnSync" title="Làm mới dữ liệu từ Google Sheets" aria-label="Làm mới dữ liệu"
+            class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white transition flex items-center justify-center">
+            <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="toggleDarkMode()" id="btnDarkMode" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối"
+            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-amber-200 transition flex items-center justify-center">
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </button>
+
+          <button type="button" onclick="handleAdminHeaderToggle()" id="btnAdminHeader" title="Mở / Khóa Góc GVCN"
+            class="h-9 px-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs font-extrabold transition flex items-center gap-1 whitespace-nowrap">
+            <svg id="iconAdminLocked" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <svg id="iconAdminUnlocked" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+            </svg>
+            <span id="mobileAdminBtnText">GVCN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full min-w-0 max-w-[1920px] mx-auto px-2.5 sm:px-4 lg:px-6 pt-2.5 pb-6 lg:pt-4 lg:pb-6 space-y-3 sm:space-y-4 flex flex-col justify-start overflow-x-hidden">
 
     <!-- ==================== TAB 1: HÔM NAY ==================== -->
     <section id="view-today" class="min-w-0 w-full max-w-full overflow-x-hidden space-y-3 sm:space-y-5 fade-in">
@@ -1463,17 +1581,87 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-10">
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-6 mb-20 lg:mb-0">
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
-      <span>&copy; 2026 Lớp A1K64 – Trường THPT Thanh Chương 1 (Phiên bản V2.0)</span>
-      <span>Bảo mật thông tin học sinh • Siêu mượt trên Mobile</span>
+      <span>&copy; 2026 Lớp A1K64 – Trường THPT Thanh Chương 1 (Phiên bản V3.0)</span>
+      <span>Bảo mật thông tin học sinh • Giao diện App Mobile &amp; Desktop</span>
     </div>
   </footer>
+  </div><!-- /#appContentWrapper -->
 
-  <!-- ==================== MODALS ==================== -->
+  <!-- ==================== MOBILE FROSTED BOTTOM TAB BAR (< 1024px) ==================== -->
+  <nav id="mobileBottomBar" aria-label="Thanh điều hướng nhanh"
+    class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/92 dark:bg-slate-900/92 backdrop-blur-lg border-t border-slate-200/90 dark:border-slate-800 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] safe-bottom-bar">
+    <!-- BỘ TAB PH/HS -->
+    <div id="mobileParentBottomTabs" class="w-full max-w-lg mx-auto px-1.5 pt-1 flex items-center justify-around gap-0.5">
+      <button type="button" onclick="handleNavTabClick('today')" id="nav-today"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Hôm nay</span>
+      </button>
+      <button type="button" onclick="handleNavTabClick('schedule')" id="nav-schedule"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Lịch</span>
+      </button>
+      <button type="button" onclick="handleNavTabClick('fees')" id="nav-fees"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Khoản thu</span>
+      </button>
+      <button type="button" onclick="handleNavTabClick('scores')" id="nav-scores"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Điểm</span>
+      </button>
+    </div>
+
+    <!-- BỘ TAB GVCN -->
+    <div id="mobileAdminBottomTabs" class="hidden w-full max-w-lg mx-auto px-1.5 pt-1 flex items-center justify-around gap-0.5">
+      <button type="button" onclick="switchAdminGroup('personal')" id="admin-group-personal"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Lịch dạy</span>
+      </button>
+      <button type="button" onclick="switchAdminGroup('notice')" id="admin-group-notice"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Thông báo</span>
+      </button>
+      <button type="button" onclick="switchAdminGroup('grades')" id="admin-group-grades"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Điểm</span>
+      </button>
+      <button type="button" onclick="switchAdminGroup('finance')" id="admin-group-finance"
+        class="flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </span>
+        <span class="text-[10.5px] font-extrabold leading-none truncate">Khoản thu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS (MOBILE BOTTOM SHEETS + DESKTOP DIALOGS) ==================== -->
   <!-- MODAL 1: ZOOM & DOWNLOAD QR -->
-  <div id="qrZoomModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="qrZoomModal" onclick="if(event.target===this) closeModal('qrZoomModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-4 sm:p-5 shadow-2xl space-y-3.5 text-center border-2 border-emerald-300 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="relative flex items-center justify-center border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">MÃ QR CHUYỂN KHOẢN</h3>
         <button onclick="closeModal('qrZoomModal')" aria-label="Đóng" class="absolute right-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold text-lg">&times;</button>
@@ -1497,8 +1685,9 @@
   </div>
 
   <!-- MODAL 2: ADMIN PIN GATE -->
-  <div id="adminPinModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="adminPinModal" onclick="if(event.target===this) closeModal('adminPinModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 border-2 border-amber-300 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between">
         <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">XÁC THỰC GÓC GVCN</h3>
         <button onclick="closeModal('adminPinModal')" aria-label="Đóng" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold">&times;</button>
@@ -1519,8 +1708,9 @@
   </div>
 
   <!-- MODAL 3: ĐỔI MẬT KHẨU DÙNG CHUNG PH/HS (BẮT BUỘC NHẬP MẬT KHẨU CŨ) -->
-  <div id="changePassModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="changePassModal" onclick="if(event.target===this) closeModal('changePassModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 border-2 border-blue-200 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">ĐỔI MẬT KHẨU TÀI KHOẢN</h3>
         <button onclick="closeModal('changePassModal')" aria-label="Đóng" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold">&times;</button>
@@ -1556,8 +1746,9 @@
   </div>
 
   <!-- MODAL 4: ZALO REMINDER -->
-  <div id="zaloModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="zaloModal" onclick="if(event.target===this) closeModal('zaloModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border-2 border-blue-200 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">TIN NHẮN NHẮC PHỤ HUYNH (ZALO)</h3>
         <button onclick="closeModal('zaloModal')" aria-label="Đóng" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold">&times;</button>
@@ -1571,7 +1762,7 @@
   </div>
 
   <!-- MODAL 5: FULLSCREEN IMAGE PREVIEW -->
-  <div id="sourceImageModal" onclick="if(event.target===this) closeModal('sourceImageModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
+  <div id="sourceImageModal" onclick="if(event.target===this) closeModal('sourceImageModal')" class="modal-overlay modal-center-only hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-4xl w-full p-3.5 sm:p-5 shadow-2xl space-y-3 border-2 border-indigo-200 dark:border-slate-700 fade-in">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
         <h3 id="sourceImageTitle" class="text-sm sm:text-base font-extrabold truncate pr-2">XEM ẢNH CHI TIẾT</h3>
@@ -1582,8 +1773,9 @@
   </div>
 
   <!-- MODAL 6: WEEKLY CELL ACTION -->
-  <div id="weeklyCellActionModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="weeklyCellActionModal" onclick="if(event.target===this) closeModal('weeklyCellActionModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border-2 border-indigo-300 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Thao tác nhanh trên TKB tuần</span>
@@ -1640,8 +1832,9 @@
   </div>
 
   <!-- MODAL 7: ARCHIVE BATCH -->
-  <div id="archiveBatchModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="archiveBatchModal" onclick="if(event.target===this) closeModal('archiveBatchModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border-2 border-blue-200 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between border-b pb-3">
         <h3 class="text-base font-extrabold">CHỐT ĐỢT THU VÀO LỊCH SỬ</h3>
         <button onclick="closeModal('archiveBatchModal')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold">&times;</button>
@@ -1671,8 +1864,9 @@
   </div>
 
   <!-- MODAL 8: EDIT BATCH FEES -->
-  <div id="editBatchFeesModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="editBatchFeesModal" onclick="if(event.target===this) closeModal('editBatchFeesModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4 border-2 border-amber-300 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between border-b pb-3">
         <h3 class="text-base font-extrabold">SỬA MỨC THU ĐỢT HIỆN TẠI</h3>
         <button onclick="closeModal('editBatchFeesModal')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-extrabold">&times;</button>
@@ -1697,8 +1891,9 @@
   </div>
 
   <!-- MODAL 9: NHẬP EXCEL ĐIỂM THI / ĐTB HÀNG LOẠT -->
-  <div id="excelImportModal" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+  <div id="excelImportModal" onclick="if(event.target===this) closeModal('excelImportModal')" class="modal-overlay hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full p-5 shadow-2xl space-y-4 border-2 border-violet-300 dark:border-slate-700 fade-in">
+      <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto -mt-1 mb-1 sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
           <h3 id="excelImportTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">NHẬP ĐIỂM TỪ FILE EXCEL (.XLSX)</h3>
@@ -1731,7 +1926,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="hidden pointer-events-none fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 mx-auto sm:mx-0 z-50 bg-slate-900 dark:bg-blue-600 text-white text-xs sm:text-sm font-extrabold px-4 py-3 rounded-xl shadow-xl border border-white/15 max-w-sm text-center sm:text-left"></div>
+  <div id="toast" class="hidden pointer-events-none fixed bottom-[calc(4.6rem+env(safe-area-inset-bottom))] lg:bottom-5 left-3 right-3 lg:left-auto lg:right-5 mx-auto lg:mx-0 z-50 bg-slate-900 dark:bg-blue-600 text-white text-xs sm:text-sm font-extrabold px-4 py-3 rounded-xl shadow-xl border border-white/15 max-w-sm text-center lg:text-left"></div>
 
   <script>
     // ==================== BẢO MẬT MÃ PIN GVCN (SHA-256) ====================
@@ -2878,7 +3073,7 @@
         try {
           const parsed = new URL(rawUrl);
           if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-            result += `<a href="${escapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-blue-700 dark:text-blue-300 break-all">${escapeHtml(rawUrl)}</a>`;
+            result += `<a href="${escapeHtml(parsed.href)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-blue-700 dark:text-blue-300 [overflow-wrap:anywhere]">${escapeHtml(rawUrl)}</a>`;
           } else result += escapeHtml(rawUrl);
         } catch (e) { result += escapeHtml(rawUrl); }
         result += escapeHtml(trailing); lastIndex = urlRegex.lastIndex;
@@ -2922,8 +3117,12 @@
 
       const navFees = document.getElementById("nav-fees");
       const navScores = document.getElementById("nav-scores");
+      const sbFees = document.getElementById("sidebar-nav-fees");
+      const sbScores = document.getElementById("sidebar-nav-scores");
       if (navFees) navFees.classList.toggle("hidden", !showFees);
       if (navScores) navScores.classList.toggle("hidden", !showScores);
+      if (sbFees) sbFees.classList.toggle("hidden", !showFees);
+      if (sbScores) sbScores.classList.toggle("hidden", !showScores);
 
       // Ẩn/hiện thẻ trên Tab Hôm nay tương ứng
       const todayFeeCard = document.getElementById("todayFeeCard");
@@ -3040,33 +3239,95 @@
       showToast("Đã cập nhật thứ tự hiển thị tại Tab Hôm nay!");
     }
 
-    // ==================== ĐIỀU HƯỚNG & TRẠNG THÁI NÚT GÓC GVCN (Ổ KHÓA ĐÓNG / MỞ) ====================
+    // ==================== ĐIỀU HƯỚNG V3.0: SIDEBAR DESKTOP + BOTTOM BAR MOBILE + KHÓA GVCN ====================
+    const SIDEBAR_COLLAPSED_KEY = "a1k64_sidebar_collapsed";
+
+    function applyDesktopSidebarCollapsedUI(collapsed) {
+      const aside = document.getElementById("desktopSidebar");
+      const icon = document.getElementById("sidebarCollapseIcon");
+      if (aside) aside.classList.toggle("sidebar-collapsed", Boolean(collapsed));
+      if (icon) icon.classList.toggle("rotate-180", Boolean(collapsed));
+    }
+
+    function initDesktopSidebarState() {
+      applyDesktopSidebarCollapsedUI(localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1");
+    }
+
+    function toggleDesktopSidebar() {
+      const aside = document.getElementById("desktopSidebar");
+      if (!aside) return;
+      const collapsed = aside.classList.toggle("sidebar-collapsed");
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapsed ? "1" : "0");
+      applyDesktopSidebarCollapsedUI(collapsed);
+    }
+
     function updateAdminHeaderLockUI() {
       const btn = document.getElementById("btnAdminHeader");
       const iconLocked = document.getElementById("iconAdminLocked");
       const iconUnlocked = document.getElementById("iconAdminUnlocked");
-      const parentNav = document.getElementById("parentMainNav");
-      const adminSubNav = document.getElementById("adminStickySubNav");
+      const mobileBtnText = document.getElementById("mobileAdminBtnText");
+
+      const sbBtn = document.getElementById("sidebarBtnAdminHeader");
+      const sbIconLocked = document.getElementById("sidebarIconAdminLocked");
+      const sbIconUnlocked = document.getElementById("sidebarIconAdminUnlocked");
+      const sbLabel = document.getElementById("sidebarAdminLabel");
+      const sbRolePill = document.getElementById("sidebarRolePill");
+
+      const mobileParentTabs = document.getElementById("mobileParentBottomTabs");
+      const mobileAdminTabs = document.getElementById("mobileAdminBottomTabs");
+      const sbParentNav = document.getElementById("sidebarParentNav");
+      const sbAdminNav = document.getElementById("sidebarAdminNav");
 
       if (adminUnlocked) {
         if (iconLocked) iconLocked.classList.add("hidden");
         if (iconUnlocked) iconUnlocked.classList.remove("hidden");
+        if (mobileBtnText) mobileBtnText.textContent = "Thoát";
         if (btn) {
-          btn.className = "px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/80 text-emerald-100 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 whitespace-nowrap";
+          btn.className = "h-9 px-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/80 text-emerald-100 text-xs font-extrabold transition flex items-center gap-1 whitespace-nowrap";
           btn.title = "Bấm để khóa Góc GVCN và quay về giao diện PH/HS";
         }
-        // Khi GVCN đăng nhập: ẨN TOÀN BỘ DÒNG 2, hiện DÒNG 3 sát dưới DÒNG 1
-        if (parentNav) parentNav.classList.add("hidden");
-        if (adminSubNav) adminSubNav.classList.remove("hidden");
+
+        if (sbIconLocked) sbIconLocked.classList.add("hidden");
+        if (sbIconUnlocked) sbIconUnlocked.classList.remove("hidden");
+        if (sbLabel) sbLabel.textContent = "Khóa Góc GVCN";
+        if (sbBtn) {
+          sbBtn.className = "sidebar-footer-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/80 text-emerald-100 text-xs font-extrabold transition";
+          sbBtn.title = "Bấm để khóa Góc GVCN và quay về giao diện PH/HS";
+        }
+        if (sbRolePill) {
+          sbRolePill.innerHTML = `<span class="text-emerald-200">● Chế độ Giáo viên (GVCN)</span>`;
+          sbRolePill.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-300/40 text-[11px] font-extrabold uppercase tracking-wider flex items-center justify-between";
+        }
+
+        if (mobileParentTabs) mobileParentTabs.classList.add("hidden");
+        if (mobileAdminTabs) mobileAdminTabs.classList.remove("hidden");
+        if (sbParentNav) sbParentNav.classList.add("hidden");
+        if (sbAdminNav) sbAdminNav.classList.remove("hidden");
       } else {
         if (iconLocked) iconLocked.classList.remove("hidden");
         if (iconUnlocked) iconUnlocked.classList.add("hidden");
+        if (mobileBtnText) mobileBtnText.textContent = "GVCN";
         if (btn) {
-          btn.className = "px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 whitespace-nowrap";
+          btn.className = "h-9 px-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs font-extrabold transition flex items-center gap-1 whitespace-nowrap";
           btn.title = "Bấm để mở khóa Góc GVCN";
         }
-        if (parentNav) parentNav.classList.remove("hidden");
-        if (adminSubNav) adminSubNav.classList.add("hidden");
+
+        if (sbIconLocked) sbIconLocked.classList.remove("hidden");
+        if (sbIconUnlocked) sbIconUnlocked.classList.add("hidden");
+        if (sbLabel) sbLabel.textContent = "Mở khóa GVCN";
+        if (sbBtn) {
+          sbBtn.className = "sidebar-footer-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/60 text-amber-200 text-xs font-extrabold transition";
+          sbBtn.title = "Bấm để mở khóa Góc GVCN";
+        }
+        if (sbRolePill) {
+          sbRolePill.innerHTML = `<span>Cổng Phụ huynh &amp; HS</span>`;
+          sbRolePill.className = "px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-extrabold text-blue-100 uppercase tracking-wider flex items-center justify-between";
+        }
+
+        if (mobileParentTabs) mobileParentTabs.classList.remove("hidden");
+        if (mobileAdminTabs) mobileAdminTabs.classList.add("hidden");
+        if (sbParentNav) sbParentNav.classList.remove("hidden");
+        if (sbAdminNav) sbAdminNav.classList.add("hidden");
       }
     }
 
@@ -3088,12 +3349,28 @@
       ["today", "schedule", "fees", "scores"].forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         const navEl = document.getElementById(`nav-${t}`);
-        if (viewEl) viewEl.classList.toggle("hidden", t !== tab);
+        const sbNavEl = document.getElementById(`sidebar-nav-${t}`);
+        const isActive = t === tab;
+        const isHiddenTab = (t === "fees" && !appData.settings.showFeesTab) || (t === "scores" && !isScoresTabEffectivelyVisible());
+
+        if (viewEl) viewEl.classList.toggle("hidden", !isActive);
+
         if (navEl) {
-          const isHiddenTab = (t === "fees" && !appData.settings.showFeesTab) || (t === "scores" && !isScoresTabEffectivelyVisible());
-          navEl.className = (t === tab
-            ? "flex-1 min-w-0 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap transition bg-navy-800 dark:bg-blue-600 text-white border-2 border-navy-800 dark:border-blue-500 shadow-sm"
-            : "flex-1 min-w-0 sm:flex-initial sm:min-w-[125px] px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold uppercase whitespace-nowrap transition bg-blue-50/90 dark:bg-slate-800 text-navy-900 dark:text-slate-100 border-2 border-blue-300 dark:border-slate-600 hover:bg-blue-100 dark:hover:bg-slate-700 shadow-2xs") + (isHiddenTab ? " hidden" : "");
+          navEl.className = (isActive
+            ? "flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition text-navy-800 dark:text-blue-300"
+            : "flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition text-slate-500 dark:text-slate-400 hover:text-navy-800 dark:hover:text-slate-200") + (isHiddenTab ? " hidden" : "");
+          const iconWrap = navEl.querySelector(".nav-icon-wrap");
+          if (iconWrap) {
+            iconWrap.className = isActive
+              ? "nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition bg-blue-100 dark:bg-blue-900/70 text-navy-800 dark:text-blue-200"
+              : "nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition bg-transparent";
+          }
+        }
+
+        if (sbNavEl) {
+          sbNavEl.className = (isActive
+            ? "sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition bg-white text-navy-900 dark:bg-blue-600 dark:text-white shadow-sm"
+            : "sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition text-blue-100/85 hover:bg-white/10 hover:text-white") + (isHiddenTab ? " hidden" : "");
         }
       });
       const adminView = document.getElementById("view-admin");
@@ -4805,13 +5082,22 @@
       document.getElementById("sourceImageModal").classList.remove("hidden");
     }
 
+    function updateThemeMetaUI(isDark) {
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", isDark ? "#0f172a" : "#1e3a8a");
+      const sbLbl = document.getElementById("sidebarDarkLabel");
+      if (sbLbl) sbLbl.textContent = isDark ? "Chuyển Giao diện Sáng" : "Chuyển Giao diện Tối";
+    }
+
     function initTheme() {
-      if (localStorage.getItem(THEME_KEY) === "dark") document.documentElement.classList.add("dark");
-      else document.documentElement.classList.remove("dark");
+      const isDark = localStorage.getItem(THEME_KEY) === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      updateThemeMetaUI(isDark);
     }
     function toggleDarkMode() {
       const isDark = document.documentElement.classList.toggle("dark");
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      updateThemeMetaUI(isDark);
       showToast(isDark ? "Đã chuyển sang Giao diện Tối" : "Đã chuyển sang Giao diện Sáng");
     }
 
@@ -4968,9 +5254,13 @@
       const classUrl = (appData.settings.scriptUrl || "").trim();
       const personalUrl = (appData.settings.personalScriptUrl || "").trim();
       const icon = document.getElementById("syncIcon");
+      const sbIcon = document.getElementById("sidebarSyncIcon");
       const statusEl = document.getElementById("connectionStatusLabel");
+      const sbStatusEl = document.getElementById("sidebarConnectionStatusLabel");
       if (icon) icon.classList.add("animate-spin");
-      if (statusEl) statusEl.textContent = "• Đang đồng bộ...";
+      if (sbIcon) sbIcon.classList.add("animate-spin");
+      if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse shrink-0"></span><span class="hidden sm:inline">Đang đồng bộ...</span><span class="sm:hidden">Đang tải...</span>`;
+      if (sbStatusEl) sbStatusEl.textContent = "• Đang đồng bộ...";
       lastAutoSyncTimestamp = Date.now();
       const myEpoch = syncEpoch;
       const wasAdminReq = Boolean(adminUnlocked && sessionAdminPinHash);
@@ -5051,9 +5341,11 @@
         const now = new Date();
         syncDiagnostics.lastSyncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
         renderDiagnosticBox(); updateUnpaidQrPollingState();
-        if (typeof renderHeaderMeta === "function") renderHeaderMeta();
+        if (typeof renderStatusBar === "function") renderStatusBar();
+        else if (typeof renderHeaderMeta === "function") renderHeaderMeta();
         else if (statusEl) statusEl.textContent = syncDiagnostics.classStatus === "ok" ? `• Đã đồng bộ (${syncDiagnostics.lastSyncTime})` : "• Dữ liệu lưu tạm";
         if (icon) icon.classList.remove("animate-spin");
+        if (sbIcon) sbIcon.classList.remove("animate-spin");
         if (manual) showToast(syncDiagnostics.classStatus === "ok" ? "Đã cập nhật dữ liệu mới nhất!" : "Dùng dữ liệu lưu sẵn trên máy.");
       };
 
@@ -5140,12 +5432,22 @@
     function renderStatusBar() {
       const activeTkb = getEffectiveClassTkb();
       const dayName = isSundayToday() ? "Chủ nhật" : ((activeTkb.days[getTodaySchoolDayIndex()] && activeTkb.days[getTodaySchoolDayIndex()].name) || "Hôm nay");
+      const dateStr = `${dayName}, ${getTodayFormattedDate()}`;
       const dateEl = document.getElementById("currentDateLabel");
-      if (dateEl) dateEl.textContent = `${dayName}, ${getTodayFormattedDate()}`;
+      const sbDateEl = document.getElementById("sidebarDateLabel");
+      if (dateEl) dateEl.textContent = dateStr;
+      if (sbDateEl) sbDateEl.textContent = dateStr;
+
+      const mobileStatusHtml = syncDiagnostics.classStatus === "ok"
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span class="hidden sm:inline">Đã đồng bộ</span><span>${syncDiagnostics.lastSyncTime}</span>`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span><span class="hidden sm:inline">Sẵn sàng</span><span class="sm:hidden">Sẵn</span>`;
+      const statusHtml = syncDiagnostics.classStatus === "ok"
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span>Đã đồng bộ (${syncDiagnostics.lastSyncTime})</span>`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span><span>Sẵn sàng</span>`;
       const statusEl = document.getElementById("connectionStatusLabel");
-      if (!statusEl) return;
-      if (syncDiagnostics.classStatus === "ok") statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Đã đồng bộ (${syncDiagnostics.lastSyncTime})</span>`;
-      else statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span><span>Sẵn sàng</span>`;
+      const sbStatusEl = document.getElementById("sidebarConnectionStatusLabel");
+      if (statusEl) statusEl.innerHTML = mobileStatusHtml;
+      if (sbStatusEl) sbStatusEl.innerHTML = statusHtml;
     }
 
     function renderTodayView() {
@@ -5672,10 +5974,25 @@
 
       const activeGroup = (sub === "scores" || sub === "summary") ? "grades" : (sub === "fees" || sub === "settings") ? "finance" : sub;
       ["personal", "notice", "grades", "finance"].forEach(g => {
+        const isActiveGroup = g === activeGroup;
         const grpBtn = document.getElementById(`admin-group-${g}`);
-        if (grpBtn) grpBtn.className = g === activeGroup
-          ? "min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition bg-navy-800 dark:bg-blue-600 text-white shadow-xs"
-          : "min-w-0 px-1.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap truncate transition bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-blue-50";
+        const sbGrpBtn = document.getElementById(`sidebar-admin-group-${g}`);
+        if (grpBtn) {
+          grpBtn.className = isActiveGroup
+            ? "flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition text-indigo-700 dark:text-blue-300"
+            : "flex-1 min-w-0 py-1 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition text-slate-500 dark:text-slate-400 hover:text-indigo-700 dark:hover:text-slate-200";
+          const iconWrap = grpBtn.querySelector(".nav-icon-wrap");
+          if (iconWrap) {
+            iconWrap.className = isActiveGroup
+              ? "nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-blue-200"
+              : "nav-icon-wrap w-10 h-6 rounded-full flex items-center justify-center transition bg-transparent";
+          }
+        }
+        if (sbGrpBtn) {
+          sbGrpBtn.className = isActiveGroup
+            ? "sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition bg-white text-navy-900 dark:bg-blue-600 dark:text-white shadow-sm"
+            : "sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-extrabold transition text-blue-100/85 hover:bg-white/10 hover:text-white";
+        }
       });
 
       const gradesBar = document.getElementById("adminSubGroupGradesBar");
@@ -6901,8 +7218,16 @@
       return match && match[1] ? decodeURIComponent(match[1]).trim() : "";
     }
 
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const openModals = Array.from(document.querySelectorAll(".modal-overlay:not(.hidden)"));
+        if (openModals.length > 0) closeModal(openModals[openModals.length - 1].id);
+      }
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       initTheme();
+      initDesktopSidebarState();
       initAdminTableResizers();
       adminUnlocked = false;
       sessionAdminPinHash = "";

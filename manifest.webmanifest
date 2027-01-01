@@ -1,0 +1,26 @@
+{
+  "name": "Lớp A1K64 – Trường THPT Thanh Chương 1",
+  "short_name": "Lớp A1K64",
+  "description": "Cổng thông tin lớp chủ nhiệm A1K64: Thời khóa biểu, lịch công tác tuần, thông báo, tra cứu khoản thu VietQR và điểm thi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1e3a8a",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "https://hungtc1.github.io/A1K64/favicon.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://hungtc1.github.io/A1K64/favicon.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
